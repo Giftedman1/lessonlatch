@@ -62,7 +62,7 @@ export function LearningWorkspace({
   access: "allowed" | "unavailable" | "locked" | "sign_in";
   account: Account;
   result?: string;
-  complete: (form: FormData) => Promise<void>;
+  complete?: (form: FormData) => Promise<void>;
   supplement?: (id: string) => ReactNode;
 }) {
   const preview = checkpoint.key === curriculum.previewKey;
@@ -325,8 +325,9 @@ export function LearningWorkspace({
                 <p className="tag">Checkpoint complete</p>
               ) : (
                 <p className="muted">
-                  Mark the checkpoint complete when you have finished its
-                  lessons and exercises.
+                  {complete
+                    ? "Mark the checkpoint complete after finishing its lessons and exercises."
+                    : "Checkpoint progress is read-only."}
                 </p>
               )}
               {result === "rejected" && (
@@ -345,12 +346,12 @@ export function LearningWorkspace({
                     Replay lessons
                   </a>
                 )}
-                {!isComplete && !account && preview && (
+                {complete && !isComplete && !account && preview && (
                   <Link className="inline-link" href="/account#progress">
                     Sign in to save preview completion
                   </Link>
                 )}
-                {!isComplete && account?.progress && (
+                {complete && !isComplete && account?.progress && (
                   <form action={complete}>
                     <input
                       type="hidden"

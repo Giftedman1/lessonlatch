@@ -1,3 +1,4 @@
+import { accountWritesEnabled } from "../../lib/config";
 import { CourseArtwork } from "../course-artwork";
 import Link from "next/link";
 import type { accountData } from "../../lib/account-data";
@@ -309,8 +310,7 @@ export function CourseDetails({
             <h2 id="curriculum-heading">Course curriculum</h2>
             <p className="muted">
               Preview the opening lesson and explore the paid checkpoints.
-              Purchases unlock lessons. You mark each checkpoint complete
-              separately.
+              Purchases unlock lessons. Learning progress is tracked separately.
             </p>
             <ol>
               {course.checkpoints.map((cp) => {
@@ -390,25 +390,29 @@ export function CourseDetails({
                               .map((id) => (
                                 <ReplayAsset assetId={id} key={id} />
                               ))}
-                            {!completion.has(cp.id) && (
-                              <>
-                                <form action={completeOwnedCheckpoint}>
-                                  <input
-                                    type="hidden"
-                                    name="checkpoint"
-                                    value={cp.id}
-                                  />
-                                  <input
-                                    type="hidden"
-                                    name="course"
-                                    value={course.slug}
-                                  />
-                                  <button className="inline-link" type="submit">
-                                    Mark checkpoint complete
-                                  </button>
-                                </form>
-                              </>
-                            )}
+                            {accountWritesEnabled() &&
+                              !completion.has(cp.id) && (
+                                <>
+                                  <form action={completeOwnedCheckpoint}>
+                                    <input
+                                      type="hidden"
+                                      name="checkpoint"
+                                      value={cp.id}
+                                    />
+                                    <input
+                                      type="hidden"
+                                      name="course"
+                                      value={course.slug}
+                                    />
+                                    <button
+                                      className="inline-link"
+                                      type="submit"
+                                    >
+                                      Mark checkpoint complete
+                                    </button>
+                                  </form>
+                                </>
+                              )}
                           </>
                         ) : (
                           <>

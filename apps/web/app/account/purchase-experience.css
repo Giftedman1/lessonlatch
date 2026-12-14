@@ -159,3 +159,15 @@
     min-height: 44px;
   }
 }
+
+@media (max-width: 639px) {
+  .purchase-shell.purchase-receipt .details-list {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4px;
+  }
+  .purchase-receipt .details-list dd {
+    margin: 0 0 8px;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+}

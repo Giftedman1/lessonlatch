@@ -21,7 +21,7 @@ export function ReceiptView({
 }) {
   const testnet = receipt.mode === "pudge";
   return (
-    <article className="purchase-shell stack">
+    <article className="purchase-shell purchase-receipt stack">
       <Link href="/account#history" className="inline-link">
         ← Purchase history
       </Link>

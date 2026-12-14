@@ -1,6 +1,7 @@
 import { completeOwnedCheckpoint } from "./account/actions";
 import { LearningWorkspace } from "./learning-workspace";
 import { ChurnLessonSupplement } from "./churn-lesson-supplement";
+import { accountWritesEnabled } from "../lib/config";
 import { accountData } from "../lib/account-data";
 import { readCatalog } from "../lib/catalog";
 import {
@@ -48,7 +49,7 @@ export async function LessonReader({
           : []
       }
       result={result}
-      complete={completeOwnedCheckpoint}
+      complete={accountWritesEnabled() ? completeOwnedCheckpoint : undefined}
       supplement={(id) => (
         <ChurnLessonSupplement
           courseId={release.course.id}

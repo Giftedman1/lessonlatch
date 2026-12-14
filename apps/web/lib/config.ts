@@ -19,7 +19,7 @@ export function sameOrigin(request: Request) {
   return false;
 }
 
-export function budgetWritesEnabled() {
+export function accountWritesEnabled() {
   return (
     process.env.LESSONLATCH_HOSTED_READ_ONLY !== "1" &&
     Boolean(process.env.LESSONLATCH_DATABASE_URL)

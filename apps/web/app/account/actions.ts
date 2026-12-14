@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { shannons } from "@lessonlatch/validation";
 import { simulationQuery } from "@lessonlatch/database/connection";
-import { budgetWritesEnabled } from "../../lib/config";
+import { accountWritesEnabled } from "../../lib/config";
 import { serverSupabase } from "../../lib/supabase";
 import { readCatalog } from "../../lib/catalog";
 import {
@@ -23,7 +23,7 @@ export async function signOut(form?: FormData) {
 }
 
 export async function authorizeBudget(form: FormData) {
-  if (!budgetWritesEnabled()) redirect("/account?budget=closed#budget");
+  if (!accountWritesEnabled()) redirect("/account?budget=closed#budget");
   const limit = shannons.safeParse(form.get("limit"));
   if (form.get("authorized") !== "yes" || !limit.success)
     redirect("/account?budget=invalid");
@@ -42,6 +42,7 @@ export async function authorizeBudget(form: FormData) {
 }
 
 export async function completeOwnedCheckpoint(form: FormData) {
+  if (!accountWritesEnabled()) redirect("/account?progress=closed#progress");
   const checkpoint = z.uuid().safeParse(form.get("checkpoint"));
   const slug = z
     .string()
@@ -51,7 +52,8 @@ export async function completeOwnedCheckpoint(form: FormData) {
     redirect("/account?progress=rejected");
 
   const client = await serverSupabase();
-  if (!client || !(await client.auth.getUser()).data.user) redirect("/sign-in");
+  const user = client ? (await client.auth.getUser()).data.user : null;
+  if (!user) redirect("/sign-in");
   const [catalogue, release] = await Promise.all([
     readCatalog(),
     readCourseRelease(slug.data),
@@ -74,10 +76,12 @@ export async function completeOwnedCheckpoint(form: FormData) {
   )
     redirect("/account?progress=rejected");
 
-  const { error } = await client.rpc("set_checkpoint_progress", {
-    checkpoint: checkpoint.data,
-    completed: true,
-  });
+  let error = false;
+  try {
+    await simulationQuery("setCheckpointProgress", [user.id, checkpoint.data]);
+  } catch {
+    error = true;
+  }
   const state = error ? "?progress=rejected" : "?progress=saved";
   if (fromAccount)
     redirect(

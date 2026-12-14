@@ -8,7 +8,7 @@ import { PurchaseHistory } from "./purchase-history";
 import { SpendingBudget } from "./spending-budget";
 import { receiptSchema } from "../../lib/library";
 import { serverSupabase } from "../../lib/supabase";
-import { budgetWritesEnabled } from "../../lib/config";
+import { accountWritesEnabled } from "../../lib/config";
 import { authorizeBudget, completeOwnedCheckpoint, signOut } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -25,6 +25,7 @@ export default async function Account({
   ]);
   if (!account) redirect("/sign-in");
   const { library, activity, earnings, pudgeEarnings } = account;
+  const canUpdateAccount = accountWritesEnabled();
   const previews = courses.flatMap((course) =>
     course.checkpoints
       .filter((part) => part.preview)
@@ -102,7 +103,7 @@ export default async function Account({
       <div className="split two section">
         <SpendingBudget
           account={account}
-          authorize={budgetWritesEnabled() ? authorizeBudget : undefined}
+          authorize={canUpdateAccount ? authorizeBudget : undefined}
           next={query.next}
           result={query.budget}
           courseHref={featured && "/courses/" + featured.slug}
@@ -124,7 +125,7 @@ export default async function Account({
                   (entry) => entry.checkpointId === part.id && entry.completed,
                 ) ? (
                   <p className="tag">✓ Free preview completed</p>
-                ) : (
+                ) : canUpdateAccount ? (
                   <form action={completeOwnedCheckpoint}>
                     <input type="hidden" name="course" value={course.slug} />
                     <input type="hidden" name="checkpoint" value={part.id} />
@@ -133,9 +134,16 @@ export default async function Account({
                       Mark free preview complete
                     </button>
                   </form>
+                ) : (
+                  <p className="muted">Free preview completion is read-only.</p>
                 )}
               </div>
             ))
+          )}
+          {query.progress === "closed" && (
+            <p className="notice" role="status">
+              Progress updates are closed.
+            </p>
           )}
           {query.progress === "rejected" && (
             <p className="notice error" role="alert">
