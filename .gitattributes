@@ -1,0 +1,3 @@
+# Published course seals cover the exact resource bytes.
+content/customer-churn/v1.0.0/** -text
+content/fiber-micropayments/v1.0.0/** -text
