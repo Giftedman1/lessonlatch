@@ -24,6 +24,7 @@
     "test:db": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/database/run.ps1"
   },
   "devDependencies": {
+    "@netlify/plugin-nextjs": "5.16.11",
     "@types/node": "22.19.15",
     "@types/pg": "8.23.1",
     "@types/react": "19.3.3",

@@ -1,0 +1,9 @@
+[build]
+command = "npm --workspace @lessonlatch/web run build"
+publish = "apps/web/.next"
+
+[[plugins]]
+package = "@netlify/plugin-nextjs"
+
+[[plugins]]
+package = "/infrastructure/netlify/verify-next-output"
