@@ -1,0 +1,46 @@
+[
+  {
+    "id": "setup",
+    "title": "Setting up a Testnet environment",
+    "minutes": 30,
+    "objectives": [
+      "Write a Pudge-only preflight for two independently owned nodes.",
+      "Decide whether to continue with the offline trace or the optional live lab."
+    ],
+    "explanation": [
+      "The reliable course path is offline. It lets you inspect representative preflight fields and historical observations without exposing a node or needing faucet funds. The optional path starts only in your own disposable environment, with explicitly reviewed inputs, separate local identities and no connection to a shared working lab.",
+      "Pin Fiber to v0.10.1 and record the image digest and node version. A version tag is helpful; a digest identifies the image bytes you actually pulled. Host exposure is unnecessary for a two-node Docker lab. Use a dedicated Compose project, reviewed Pudge config files, distinct persistent paths and container-local RPC. Disable public bootnode dialing, address announcements and native CKB auto-accept in both configs. The public CKB endpoint is only for chain queries.",
+      "A funded route needs confirmed inputs and an agreed proposal, both peers’ ready state, sufficient local sending liquidity and a reviewed fee cap. On-chain funding fees are different from routing fees. A stalled channel opening is a troubleshooting event; repeated proposals can create additional liabilities."
+    ],
+    "steps": [
+      "Read the Version-pinned Testnet setup and sanitized Docker example before running anything. Build a role inventory with Pudge, version, independent identities, peer direction and private RPC.",
+      "Use the supplied offline observations to practice ready/no-route choices. For the optional live lane, complete the preflight using learner-owned nodes; if any value is unknown, stay offline.",
+      "Knowledge check: can the chain endpoint substitute for the merchant's Fiber RPC? What must you confirm before treating a channel as ready?",
+      "Resources for this lesson: Version-pinned Testnet setup; Sanitized Docker configuration (TXT); Offline RPC trace (synthetic JSON)."
+    ],
+    "outcome": "Produce a preflight checklist with route, network, identity, funds and fee gates and a clear go/offline decision.",
+    "mistake": "Never import a seed from a production wallet into the lab. If the public CKB RPC is unavailable, verify an approved alternative through official documentation before continuing."
+  },
+  {
+    "id": "invoice",
+    "title": "Creating, paying and verifying invoices",
+    "minutes": 30,
+    "objectives": [
+      "Map the four invoice and payment RPC methods to their correct node and validate their fields.",
+      "Separate request acceptance, payer status and independent merchant settlement."
+    ],
+    "explanation": [
+      "In v0.10.1 the RPC parameters are a one-object positional array. On the merchant, new_invoice issues the request and returns an encoded invoice and hash. Keep the request private and bind its hash, amount, currency and configured merchant before allowing dispatch. On the payer, send_payment submits the invoice under a maximum routing fee. Submission acknowledges work; it is not a final payment result.",
+      "On the payer, get_payment provides a session status and fee. On the merchant, get_invoice independently reports invoice state. Received is not Paid. Before granting access, require the expected merchant, payment hash, native Testnet currency and exact principal in a Paid observation. Final fee reporting can arrive later.",
+      "There are three evidence modes in this course: historical Phase 4 observations, offline invented RPC-shaped fixtures, and any optional learner-executed Pudge run. Compare them by provenance rather than treating a copied result as a new settlement."
+    ],
+    "steps": [
+      "Read the RPC workbook and trace or parse the supplied offline fixture. Convert 0xf4240 and 0x3e8; locate the correct nodes for each call.",
+      "Classify Open, Received and Paid in the merchant verification exercise. Test a changed amount and a payer Success without merchant Paid.",
+      "For the optional learner-run only, manually issue a minimal lab invoice, record the binding, dry-run first, and submit once after preflight. Record a sanitized payer/merchant result separately. Knowledge check: what happens when the send RPC times out?",
+      "Resources for this lesson: Invoice and payment RPC workbook; Merchant verification exercise; Offline RPC trace (synthetic JSON); Recorded Phase 4 observations (sanitized JSON)."
+    ],
+    "outcome": "Produce a small evidence table with mode, validated binding, payer observation, merchant observation and decision. A timeout retains uncertainty and leads to read-only reconciliation.",
+    "mistake": "Dry-run estimates do not reserve liquidity. Never paste invoices, preimages or raw RPC output into reports. Do not replace an unresolved invoice or repeat send automatically."
+  }
+]

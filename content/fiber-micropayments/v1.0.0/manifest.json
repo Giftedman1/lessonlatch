@@ -1,0 +1,301 @@
+{
+  "version": "1.0.0",
+  "course": {
+    "id": "3d95fdd4-1357-483e-b307-4b737bbb662d",
+    "slug": "fiber-micropayments",
+    "title": "Building Micropayment Applications with Fiber Network"
+  },
+  "previewCheckpoint": "preview",
+  "publicResources": [
+    "use-case-worksheet"
+  ],
+  "checkpoints": [
+    {
+      "id": "7b9ce056-ac55-4ad3-abc1-bbf152ccbcea",
+      "key": "preview",
+      "title": "Free preview",
+      "minutes": 20
+    },
+    {
+      "id": "70388228-18b1-44df-960b-a75e34478e38",
+      "key": "foundations",
+      "title": "CKB and Fiber foundations",
+      "minutes": 40
+    },
+    {
+      "id": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "key": "first-payment",
+      "title": "Executing your first payment",
+      "minutes": 60
+    },
+    {
+      "id": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "key": "application",
+      "title": "Building a micropayment application",
+      "minutes": 60
+    },
+    {
+      "id": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "key": "reliability",
+      "title": "Reliable payment products",
+      "minutes": 60
+    }
+  ],
+  "resources": [
+    {
+      "id": "use-case-worksheet",
+      "label": "Micropayment use-case worksheet",
+      "file": "resources/use-case-worksheet.md",
+      "format": "md",
+      "checkpoints": [
+        "preview"
+      ],
+      "solution": false,
+      "storageKeys": {}
+    },
+    {
+      "id": "glossary",
+      "label": "CKB and Fiber glossary",
+      "file": "resources/glossary.md",
+      "format": "md",
+      "checkpoints": [
+        "foundations"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "foundations": "fiber-micropayments/v1.0.0/foundations/glossary.md"
+      }
+    },
+    {
+      "id": "channel-architecture",
+      "label": "Payment channel architecture",
+      "file": "resources/channel-architecture.md",
+      "format": "md",
+      "checkpoints": [
+        "foundations"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "foundations": "fiber-micropayments/v1.0.0/foundations/channel-architecture.md"
+      }
+    },
+    {
+      "id": "testnet-setup",
+      "label": "Version-pinned Testnet setup",
+      "file": "resources/testnet-setup.md",
+      "format": "md",
+      "checkpoints": [
+        "first-payment"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "first-payment": "fiber-micropayments/v1.0.0/first-payment/testnet-setup.md"
+      }
+    },
+    {
+      "id": "docker-example",
+      "label": "Sanitized Docker configuration (TXT)",
+      "file": "resources/docker-example.txt",
+      "format": "txt",
+      "checkpoints": [
+        "first-payment"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "first-payment": "fiber-micropayments/v1.0.0/first-payment/docker-example.txt"
+      }
+    },
+    {
+      "id": "invoice-rpc",
+      "label": "Invoice and payment RPC workbook",
+      "file": "resources/invoice-rpc.md",
+      "format": "md",
+      "checkpoints": [
+        "first-payment"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "first-payment": "fiber-micropayments/v1.0.0/first-payment/invoice-rpc.md"
+      }
+    },
+    {
+      "id": "merchant-verification",
+      "label": "Merchant verification exercise",
+      "file": "resources/merchant-verification.md",
+      "format": "md",
+      "checkpoints": [
+        "first-payment"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "first-payment": "fiber-micropayments/v1.0.0/first-payment/merchant-verification.md"
+      }
+    },
+    {
+      "id": "offline-rpc",
+      "label": "Offline RPC trace (synthetic JSON)",
+      "file": "data/offline-rpc.json",
+      "format": "json",
+      "checkpoints": [
+        "first-payment"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "first-payment": "fiber-micropayments/v1.0.0/first-payment/offline-rpc.json"
+      }
+    },
+    {
+      "id": "recorded-observations",
+      "label": "Recorded Phase 4 observations (sanitized JSON)",
+      "file": "data/recorded-observations.json",
+      "format": "json",
+      "checkpoints": [
+        "first-payment",
+        "reliability"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "first-payment": "fiber-micropayments/v1.0.0/first-payment/recorded-observations.json",
+        "reliability": "fiber-micropayments/v1.0.0/reliability/recorded-observations.json"
+      }
+    },
+    {
+      "id": "payment-lifecycle",
+      "label": "Payment lifecycle diagram",
+      "file": "resources/payment-lifecycle.md",
+      "format": "md",
+      "checkpoints": [
+        "application",
+        "reliability"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "application": "fiber-micropayments/v1.0.0/application/payment-lifecycle.md",
+        "reliability": "fiber-micropayments/v1.0.0/reliability/payment-lifecycle.md"
+      }
+    },
+    {
+      "id": "starter-guide",
+      "label": "Offline starter guide",
+      "file": "resources/starter-guide.md",
+      "format": "md",
+      "checkpoints": [
+        "application",
+        "reliability"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "application": "fiber-micropayments/v1.0.0/application/starter-guide.md",
+        "reliability": "fiber-micropayments/v1.0.0/reliability/starter-guide.md"
+      }
+    },
+    {
+      "id": "starter-reference",
+      "label": "Offline application reference (TXT)",
+      "file": "resources/starter-reference.txt",
+      "format": "txt",
+      "checkpoints": [
+        "application",
+        "reliability"
+      ],
+      "solution": true,
+      "storageKeys": {
+        "application": "fiber-micropayments/v1.0.0/application/starter-reference.txt",
+        "reliability": "fiber-micropayments/v1.0.0/reliability/starter-reference.txt"
+      }
+    },
+    {
+      "id": "starter-tests",
+      "label": "Offline application tests (TXT)",
+      "file": "resources/starter-tests.txt",
+      "format": "txt",
+      "checkpoints": [
+        "application",
+        "reliability"
+      ],
+      "solution": true,
+      "storageKeys": {
+        "application": "fiber-micropayments/v1.0.0/application/starter-tests.txt",
+        "reliability": "fiber-micropayments/v1.0.0/reliability/starter-tests.txt"
+      }
+    },
+    {
+      "id": "entitlement-exercise",
+      "label": "Entitlement and access-control exercise",
+      "file": "resources/entitlement-exercise.md",
+      "format": "md",
+      "checkpoints": [
+        "application"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "application": "fiber-micropayments/v1.0.0/application/entitlement-exercise.md"
+      }
+    },
+    {
+      "id": "spending-worksheet",
+      "label": "Spending-control worksheet",
+      "file": "resources/spending-worksheet.md",
+      "format": "md",
+      "checkpoints": [
+        "reliability"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "reliability": "fiber-micropayments/v1.0.0/reliability/spending-worksheet.md"
+      }
+    },
+    {
+      "id": "recovery-exercises",
+      "label": "Duplicate prevention and recovery drills",
+      "file": "resources/recovery-exercises.md",
+      "format": "md",
+      "checkpoints": [
+        "reliability"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "reliability": "fiber-micropayments/v1.0.0/reliability/recovery-exercises.md"
+      }
+    },
+    {
+      "id": "case-study",
+      "label": "LessonLatch technical case study",
+      "file": "resources/case-study.md",
+      "format": "md",
+      "checkpoints": [
+        "reliability"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "reliability": "fiber-micropayments/v1.0.0/reliability/case-study.md"
+      }
+    },
+    {
+      "id": "final-project",
+      "label": "Final project specification",
+      "file": "resources/final-project.md",
+      "format": "md",
+      "checkpoints": [
+        "reliability"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "reliability": "fiber-micropayments/v1.0.0/reliability/final-project.md"
+      }
+    },
+    {
+      "id": "rubric",
+      "label": "Assessment rubric and expected evidence",
+      "file": "resources/rubric.md",
+      "format": "md",
+      "checkpoints": [
+        "reliability"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "reliability": "fiber-micropayments/v1.0.0/reliability/rubric.md"
+      }
+    }
+  ]
+}

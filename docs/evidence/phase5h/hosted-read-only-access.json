@@ -1,0 +1,61 @@
+{
+  "mode": "Local production build and existing hosted accounts. No purchases or entitlements created.",
+  "checks": [
+    {
+      "name": "Public catalogue",
+      "status": 200
+    },
+    {
+      "name": "Fiber preview unpublished",
+      "status": 404
+    },
+    {
+      "name": "Fiber worksheet unpublished",
+      "status": 404
+    },
+    {
+      "name": "Public sample",
+      "status": 200
+    },
+    {
+      "name": "Anonymous paid asset",
+      "status": 401
+    },
+    {
+      "name": "Non-owner paid asset",
+      "status": 404
+    },
+    {
+      "name": "Anonymous paid RSC",
+      "status": 307
+    },
+    {
+      "name": "Entitled protected asset",
+      "status": 307
+    },
+    {
+      "name": "Protected download hash",
+      "match": true
+    },
+    {
+      "name": "Cross-account receipt",
+      "status": 404
+    },
+    {
+      "name": "Anonymous receipt",
+      "status": 401
+    },
+    {
+      "name": "Fresh learner sign-in",
+      "status": 200
+    },
+    {
+      "name": "Educator authenticated report",
+      "status": 200
+    },
+    {
+      "name": "Signed URL denied after 65 seconds",
+      "status": 400
+    }
+  ]
+}

@@ -1,0 +1,1209 @@
+{
+  "schema_version": 1,
+  "status": "incomplete_issuance_unknown",
+  "recorded_at": "2026-12-12T05:25:59.6926854Z",
+  "authorization": {
+    "principal_shannons": "24000000",
+    "max_routing_fee_shannons": "3000",
+    "total_ceiling_shannons": "24003000"
+  },
+  "control": {
+    "armed": false,
+    "checkout_enabled": false,
+    "held_shannons": "3001000",
+    "settled_shannons": "0"
+  },
+  "slots": [
+    {
+      "slot": 1,
+      "purchase_reference": "b8b422d6-912f-4b1b-9289-74a17495079f",
+      "receipt_reference": null,
+      "state": "issuance_unknown",
+      "genesis": "0x10639e0895502b5688a6be8cf69460d76541bfa4821629d86d62ba0aae3f9606",
+      "payment_hash": null,
+      "quoted_principal_shannons": "3000000",
+      "principal_shannons": null,
+      "maximum_fee_shannons": "1000",
+      "principal_held_shannons": "3000000",
+      "fee_held_shannons": "1000",
+      "issue_permits": 1,
+      "observation_summary": [
+        {
+          "kind": "ambiguous",
+          "action": "issue",
+          "status": null,
+          "recorded_at": "2026-12-12T06:21:35.422453+01:00"
+        }
+      ],
+      "routing_fee_shannons": null,
+      "reference_cents": null,
+      "commission_cents": null,
+      "commission_shannons": null,
+      "merchant_paid_at": null,
+      "authoritative_payer_status": null,
+      "merchant_status": null,
+      "entitlements": 0,
+      "send_permits": 0
+    },
+    {
+      "slot": 2,
+      "purchase_reference": null,
+      "receipt_reference": null,
+      "state": null,
+      "genesis": null,
+      "payment_hash": null,
+      "quoted_principal_shannons": null,
+      "principal_shannons": null,
+      "maximum_fee_shannons": null,
+      "principal_held_shannons": null,
+      "fee_held_shannons": null,
+      "issue_permits": 0,
+      "observation_summary": [],
+      "routing_fee_shannons": null,
+      "reference_cents": null,
+      "commission_cents": null,
+      "commission_shannons": null,
+      "merchant_paid_at": null,
+      "authoritative_payer_status": null,
+      "merchant_status": null,
+      "entitlements": 0,
+      "send_permits": 0
+    },
+    {
+      "slot": 3,
+      "purchase_reference": null,
+      "receipt_reference": null,
+      "state": null,
+      "genesis": null,
+      "payment_hash": null,
+      "quoted_principal_shannons": null,
+      "principal_shannons": null,
+      "maximum_fee_shannons": null,
+      "principal_held_shannons": null,
+      "fee_held_shannons": null,
+      "issue_permits": 0,
+      "observation_summary": [],
+      "routing_fee_shannons": null,
+      "reference_cents": null,
+      "commission_cents": null,
+      "commission_shannons": null,
+      "merchant_paid_at": null,
+      "authoritative_payer_status": null,
+      "merchant_status": null,
+      "entitlements": 0,
+      "send_permits": 0
+    }
+  ],
+  "independent_read": {
+    "network": "CKB Pudge Testnet",
+    "genesis": "0x10639e0895502b5688a6be8cf69460d76541bfa4821629d86d62ba0aae3f9606",
+    "channelId": "0x31981325e248876bca6621030911fdf7de492056f7512e49fb65c6605594dee7",
+    "labBaselinePayerShannons": "9999000000",
+    "payerDirectionalShannons": "9999000000",
+    "merchantDirectionalShannons": "1000000",
+    "nativeCKB": true,
+    "drained": true,
+    "verifiedPrincipalShannons": "0",
+    "payments": [],
+    "verifiedRoutingFeeTotalShannons": null
+  },
+  "independent_acceptance": {
+    "status": "settled_and_independently_verified",
+    "previous_closed_window": {
+      "status": "closed_no_independent_order",
+      "program_id": "50000000-0000-4000-8000-000000000003",
+      "channel_id": "0x7ee9ce0e88ff2d20019d65ad7cb0cecc8d20eced3a2ca270f46d6a6d05b68b63",
+      "principal_shannons": "3000000",
+      "max_routing_fee_shannons": "1000",
+      "maximum_debit_shannons": "3001000",
+      "allowed_purchases": 1,
+      "deadline_utc": "2026-12-12T15:54:04.949Z",
+      "preflight_payer_liquidity_shannons": "10000000000",
+      "preflight_merchant_liquidity_shannons": "0",
+      "settlement": null,
+      "closed_at_utc": "2026-12-12T15:42:31.451Z",
+      "hosted_admission_enabled": false,
+      "hosted_armed": false,
+      "local_admission_gate": "closed",
+      "independent_execution_worker_stopped": true,
+      "independent_worker_last_heartbeat_utc": "2026-12-12T15:42:30.054Z",
+      "independent_worker_outcome": "stopped on uncertain or unexpected execution",
+      "independent_order_count": 0,
+      "expected_hash": null,
+      "issue_permits": 0,
+      "send_permits": 0,
+      "independent_worker_purchase_observations": [],
+      "merchant_invoice_status": null,
+      "payer_payment_status": null,
+      "routing_fee_shannons": null,
+      "receipt_count": 0,
+      "entitlement_count": 0,
+      "settled_shannons": "0",
+      "reconciliation_channel": {
+        "state_on_both_nodes": "ChannelReady",
+        "payer_liquidity_shannons": "10000000000",
+        "merchant_liquidity_shannons": "0",
+        "payer_pending_tlcs": 0,
+        "merchant_pending_tlcs": 0,
+        "offered_and_received_tlc_shannons": "0"
+      },
+      "displayed_order": {
+        "program_id": "50000000-0000-4000-8000-000000000002",
+        "purchase_reference": "b8b422d6-912f-4b1b-9289-74a17495079f",
+        "confirmed_at_utc": "2026-12-12T05:21:31.138954Z",
+        "attempt_state": "issuance_unknown",
+        "pending_reason": "under_review",
+        "authorized_shannons": "15000000",
+        "reserved_shannons": "3001000",
+        "available_shannons": "11999000",
+        "settled_shannons": "0",
+        "expected_hash": null,
+        "bound_hash": null,
+        "issue_permits": 1,
+        "issue_permit_granted_at_utc": "2026-12-12T05:21:33.048519Z",
+        "send_permits": 0,
+        "observation": {
+          "kind": "ambiguous",
+          "action": "issue",
+          "generation": "1",
+          "diagnostic": null,
+          "candidate_hash": null,
+          "at_utc": "2026-12-12T05:21:35.422453Z"
+        },
+        "merchant_invoice_status": null,
+        "payer_payment_status": null
+      },
+      "shared_exposure_shannons": "3001000",
+      "available_shared_capacity_shannons": "996999000",
+      "preserved_simulated": {
+        "purchases": 5,
+        "receipts": 5,
+        "entitlements": 9
+      }
+    },
+    "program_id": "50000000-0000-4000-8000-000000000003",
+    "slot": 1,
+    "network": "CKB Pudge Testnet",
+    "fiber_version": "0.10.1",
+    "course": "Customer Churn Analysis",
+    "checkpoint": "Data preparation",
+    "purchase_id": "c327765b-7f38-4c63-b0a5-e8598af9def8",
+    "receipt_id": "c327765b-7f38-4c63-b0a5-e8598af9def8",
+    "payment_hash": "0xc7376e016cf6845dfad25e16911a8016f0b0b76b1e2caf409c779f6f118f6612",
+    "payment_is_off_chain": true,
+    "funding_tx_hash": "0x2dab92b58b358c3cabd7343f3304a3d935a78a18f70e0c3104dd55d80ffed060",
+    "channel_id": "0x7ee9ce0e88ff2d20019d65ad7cb0cecc8d20eced3a2ca270f46d6a6d05b68b63",
+    "window": {
+      "local_admission_opened_at_utc": "2026-12-12T21:18:44.787Z",
+      "approved_deadline_utc": "2026-12-12T21:43:43.661Z",
+      "disarmed_at_utc": "2026-12-12T21:31:44.572Z",
+      "hosted_checkout_enabled_programs": 0,
+      "local_admission_gate": "closed",
+      "independent_execution_workers": 0,
+      "read_only_reconciliation_available": true
+    },
+    "settlement": {
+      "reference_price_cents": "300",
+      "principal_shannons": "3000000",
+      "max_routing_fee_shannons": "1000",
+      "authorized_total_shannons": "3001000",
+      "payer_rpc_method": "get_payment",
+      "payer_status": "Success",
+      "merchant_rpc_method": "get_invoice",
+      "merchant_status": "Paid",
+      "routing_fee_shannons": "0",
+      "fee_state": "final",
+      "unused_fee_hold_released_shannons": "1000",
+      "payer_expected_sha256_hash": "0xc7376e016cf6845dfad25e16911a8016f0b0b76b1e2caf409c779f6f118f6612",
+      "write_ahead_persisted_at_utc": "2026-12-12T21:31:26.658Z",
+      "confirmed_at_utc": "2026-12-12T21:31:25.593Z",
+      "merchant_paid_observed_at_utc": "2026-12-12T21:31:42.021233+00:00",
+      "merchant_paid_recorded_at_utc": "2026-12-12T21:31:41.997453+00:00",
+      "payer_created_observed_at_utc": "2026-12-12T21:31:37.733777+00:00",
+      "payer_success_observed_at_utc": "2026-12-12T21:31:43.322655+00:00",
+      "confirm_to_merchant_paid_ms": 16404,
+      "confirm_to_final_payer_observation_ms": 17729,
+      "payer_rpc_session": {
+        "created_at_utc": "2026-12-12T21:31:35.118Z",
+        "last_updated_at_utc": "2026-12-12T21:31:35.394Z",
+        "duration_ms": 276
+      },
+      "permits": [
+        {
+          "at": "2026-12-12T21:31:26.900389+00:00",
+          "action": "issue",
+          "generation": "1"
+        },
+        {
+          "at": "2026-12-12T21:31:37.033577+00:00",
+          "action": "send",
+          "generation": "2"
+        }
+      ],
+      "observations": [
+        {
+          "fee": null,
+          "hash": "0xc7376e016cf6845dfad25e16911a8016f0b0b76b1e2caf409c779f6f118f6612",
+          "kind": "invoice",
+          "payer": null,
+          "action": null,
+          "status": "Open",
+          "drained": null,
+          "diagnostic": null,
+          "recordedAt": "2026-12-12T21:31:29.325452+00:00"
+        },
+        {
+          "fee": "0",
+          "hash": "0xc7376e016cf6845dfad25e16911a8016f0b0b76b1e2caf409c779f6f118f6612",
+          "kind": "payer",
+          "payer": "Created",
+          "action": null,
+          "status": null,
+          "drained": null,
+          "diagnostic": null,
+          "recordedAt": "2026-12-12T21:31:37.733777+00:00"
+        },
+        {
+          "fee": null,
+          "hash": "0xc7376e016cf6845dfad25e16911a8016f0b0b76b1e2caf409c779f6f118f6612",
+          "kind": "invoice",
+          "payer": null,
+          "action": null,
+          "status": "Paid",
+          "drained": null,
+          "diagnostic": null,
+          "recordedAt": "2026-12-12T21:31:42.021233+00:00"
+        },
+        {
+          "fee": "0",
+          "hash": "0xc7376e016cf6845dfad25e16911a8016f0b0b76b1e2caf409c779f6f118f6612",
+          "kind": "payer",
+          "payer": "Success",
+          "action": null,
+          "status": null,
+          "drained": "true",
+          "diagnostic": null,
+          "recordedAt": "2026-12-12T21:31:43.322655+00:00"
+        }
+      ]
+    },
+    "directional_liquidity": {
+      "channel_state_before_and_after": "ChannelReady",
+      "unit": "shannons",
+      "before": {
+        "payer": "10000000000",
+        "merchant": "0"
+      },
+      "after": {
+        "payer": "9997000000",
+        "merchant": "3000000"
+      },
+      "payer_pending_tlcs_after": 0,
+      "merchant_pending_tlcs_after": 0
+    },
+    "accounting": {
+      "shared_cap_shannons": "1000000000",
+      "legacy_reserved_shannons": "3001000",
+      "legacy_issue_permits": 1,
+      "legacy_send_permits": 0,
+      "legacy_settled_shannons": "0",
+      "independent_settled_shannons": "3000000",
+      "independent_principal_held_shannons": "0",
+      "independent_fee_held_shannons": "0",
+      "shared_exposure_shannons": "6001000",
+      "shared_available_shannons": "993999000",
+      "budget_limit_shannons": "15000000",
+      "budget_available_shannons": "12000000",
+      "preserved_simulated": {
+        "purchases": 5,
+        "receipts": 5,
+        "entitlements": 9
+      },
+      "historical_fingerprint_matched": true
+    },
+    "receipt": {
+      "receiptId": "c327765b-7f38-4c63-b0a5-e8598af9def8",
+      "purchaseId": "c327765b-7f38-4c63-b0a5-e8598af9def8",
+      "courseId": "20000000-0000-4000-8000-000000000001",
+      "title": "Customer Churn Analysis",
+      "settledAt": "2026-12-12T21:31:41.997453+00:00",
+      "mode": "pudge",
+      "currency": "Fibt",
+      "kind": "checkpoint",
+      "referencePriceCents": "300",
+      "principalShannons": "3000000",
+      "paymentHash": "0xc7376e016cf6845dfad25e16911a8016f0b0b76b1e2caf409c779f6f118f6612",
+      "commissionReferenceCents": "36",
+      "commissionShannons": "360000",
+      "feeState": "final",
+      "feeShannons": "0"
+    },
+    "education": {
+      "checkpoint": "30000000-0000-4000-8000-000000000002",
+      "remaining_reference_cents": "900",
+      "remaining_principal_shannons": "9000000",
+      "reference_credit_cents": "300",
+      "entitlements": [
+        "30000000-0000-4000-8000-000000000002"
+      ],
+      "checkpoint_completed": false,
+      "persisted_after_fresh_sign_in": true,
+      "protected_replay": {
+        "downloads": [
+          {
+            "status": 200,
+            "bytes": 220,
+            "sha256": "3a81d012e39a165d27e434ea3dd30dce030d62c57a9617cdea3fb40f0525e860",
+            "ttl_seconds": 60
+          },
+          {
+            "status": 200,
+            "bytes": 220,
+            "sha256": "3a81d012e39a165d27e434ea3dd30dce030d62c57a9617cdea3fb40f0525e860",
+            "ttl_seconds": 60
+          }
+        ],
+        "anonymous": 401,
+        "unentitled": 404,
+        "unchanged_ledger": true
+      }
+    },
+    "educator": {
+      "actual": {
+        "courses": [
+          {
+            "slug": "customer-churn-analysis",
+            "title": "Customer Churn Analysis"
+          }
+        ],
+        "upgrades": 0,
+        "grossCents": "300",
+        "settlements": 1,
+        "grossShannons": "3000000",
+        "uniqueLearners": 1,
+        "checkpointPurchases": 1,
+        "fullCoursePurchases": 0,
+        "hypotheticalNetCents": "264",
+        "hypotheticalNetShannons": "2640000",
+        "illustrativeCommissionCents": "36",
+        "illustrativeCommissionShannons": "360000"
+      },
+      "simulation": {
+        "courses": [
+          {
+            "slug": "customer-churn-analysis",
+            "title": "Customer Churn Analysis"
+          }
+        ],
+        "upgrades": 2,
+        "grossCents": "3600",
+        "settlements": 5,
+        "grossShannons": "36000000",
+        "uniqueLearners": 3,
+        "checkpointPurchases": 2,
+        "fullCoursePurchases": 1,
+        "hypotheticalNetCents": "3168",
+        "hypotheticalNetShannons": "31680000",
+        "illustrativeCommissionCents": "432",
+        "illustrativeCommissionShannons": "4320000"
+      },
+      "dashboard_http": 200
+    },
+    "regressions": {
+      "unit_and_worker_passed": 29,
+      "unit_and_worker_failed": 0
+    },
+    "screenshots": [
+      {
+        "path": "evidence/phase4d/payment-status.jpg",
+        "sha256": "f8efda862052ed5ff1c5c1fb2994dcd46dd67b85ccb505146aa6726bffba26bf"
+      },
+      {
+        "path": "evidence/phase4d/receipt.jpg",
+        "sha256": "b440bdc1e383a3be41e1ba14270a402efd56b90ee39675cd551a4fdd9cccce3d"
+      },
+      {
+        "path": "evidence/phase4d/course-ownership.jpg",
+        "sha256": "720cc9d0314df51df0b8fcb501fdbb5a798fe3d5a9312fb0cf1aebbb27289d46"
+      },
+      {
+        "path": "evidence/phase4d/protected-replay.jpg",
+        "sha256": "fe2530a6b695e186fb38bbe0fca9f3a7034b560d761521410acbe60805c7dedc"
+      },
+      {
+        "path": "evidence/phase4d/learner-dashboard.jpg",
+        "sha256": "eea285b3ab3c613070c69f8e49b02c6c354f0932b9c3999cb7aa2c45392c2553"
+      }
+    ],
+    "screenshot_scope": "Post-settlement screens. Pre-confirmation quote and consent were not captured as screenshots."
+  },
+  "phase4e_upgrade": {
+    "supervisor_recovery": {
+      "cause": "acceptance supervisor exited on an unhandled PostgreSQL TLS read ECONNRESET",
+      "admission_closed_before_disarm": true,
+      "both_programs_disarmed_before_restore": true,
+      "resumed_at_utc": "2026-12-13T10:18:31.331Z",
+      "unchanged_deadline_utc": "2026-12-13T10:34:32.106Z",
+      "slot2_orders_at_restore": 0,
+      "slot2_issue_permits_at_restore": 0,
+      "slot2_send_permits_at_restore": 0,
+      "loopback_http_status": {
+        "localhost": 200,
+        "127.0.0.1": 200
+      }
+    },
+    "status": "settled_and_independently_verified_disarmed",
+    "program_id": "50000000-0000-4000-8000-000000000003",
+    "slot": 2,
+    "admission_opened_at_utc": "2026-12-13T10:09:33.312Z",
+    "deadline_utc": "2026-12-13T10:34:32.106Z",
+    "prior_purchase_id": "c327765b-7f38-4c63-b0a5-e8598af9def8",
+    "slot2_purchase_id": "1b0f9b98-857e-4ba1-a167-f5866178e0ce",
+    "slot2_issue_permits": 1,
+    "slot2_send_permits": 1,
+    "principal_shannons": "9000000",
+    "max_routing_fee_shannons": "1000",
+    "maximum_debit_shannons": "9001000",
+    "reference_cents": 900,
+    "coverage": [
+      "Exploratory data analysis",
+      "Dashboard and recommendations"
+    ],
+    "learner_budget_shannons": "15000000",
+    "preflight_available_budget_shannons": "12000000",
+    "payer_liquidity_before_shannons": "9997000000",
+    "merchant_liquidity_before_shannons": "3000000",
+    "pending_tlcs_before": 0,
+    "shared_exposure_before_shannons": "6001000",
+    "legacy_reserved_shannons": "3001000",
+    "legacy_disarmed": true,
+    "previous_windows": [
+      {
+        "deadline_utc": "2026-12-12T23:11:14.126Z",
+        "admission_opened_at_utc": "2026-12-12T22:46:15.427Z",
+        "outcome": "expired_without_confirmation",
+        "slot2_orders": 0,
+        "issue_permits": 0,
+        "send_permits": 0
+      }
+    ],
+    "receipt_id": "1b0f9b98-857e-4ba1-a167-f5866178e0ce",
+    "payment_hash": "0xf55f9b55c5e8ce0406ab9e05dcef2f540c9eca408d20e4184edf050c09635e87",
+    "permit_grants": [
+      {
+        "action": "issue",
+        "granted": "2026-12-13T10:25:16.530584+00:00"
+      },
+      {
+        "action": "send",
+        "granted": "2026-12-13T10:25:26.222796+00:00"
+      }
+    ],
+    "expired_quote": {
+      "displayed_error": "This quote expired or changed. Review a fresh quote before confirming.",
+      "slot2_orders_after_rejection": 0,
+      "issue_permits_after_rejection": 0,
+      "send_permits_after_rejection": 0,
+      "expired_unconsumed_upgrade_quotes": 1,
+      "existing_deadline_retained": true
+    },
+    "confirmed_quote": {
+      "reference_cents": 900,
+      "prior_credit_cents": 300,
+      "full_price_cents": 1200,
+      "principal_shannons": "9000000",
+      "routing_fee_cap_shannons": "1000",
+      "total_cap_shannons": "9001000",
+      "coverage": [
+        "Exploratory data analysis",
+        "Dashboard and recommendations"
+      ]
+    },
+    "identity": {
+      "expected_hash": "0xf55f9b55c5e8ce0406ab9e05dcef2f540c9eca408d20e4184edf050c09635e87",
+      "bound_invoice_hash": "0xf55f9b55c5e8ce0406ab9e05dcef2f540c9eca408d20e4184edf050c09635e87",
+      "receipt_hash": "0xf55f9b55c5e8ce0406ab9e05dcef2f540c9eca408d20e4184edf050c09635e87",
+      "prepared_at_utc": "2026-12-13T10:25:16.374251+00:00",
+      "durably_persisted_before_issue_permit": true
+    },
+    "fiber": {
+      "genesis": "0x10639e0895502b5688a6be8cf69460d76541bfa4821629d86d62ba0aae3f9606",
+      "channel_id": "0x7ee9ce0e88ff2d20019d65ad7cb0cecc8d20eced3a2ca270f46d6a6d05b68b63",
+      "read_verified_at_utc": "2026-12-13T10:27:39.183Z",
+      "payer_status": "Success",
+      "merchant_status": "Paid",
+      "channel_ready_both": true,
+      "pending_tlcs_after": 0,
+      "principal_shannons": "9000000",
+      "routing_fee_shannons": "0",
+      "payer_liquidity_after_shannons": "9988000000",
+      "merchant_liquidity_after_shannons": "12000000"
+    },
+    "timing": {
+      "payer_session_created_at_utc": "2026-12-13T10:25:23.666Z",
+      "payer_session_last_updated_at_utc": "2026-12-13T10:25:23.881Z",
+      "payer_session_duration_ms": 215,
+      "application_confirmation_at_utc": "2026-12-13T10:25:15.806416+00:00",
+      "merchant_paid_at_utc": "2026-12-13T10:25:31.15283+00:00",
+      "application_fee_final_payer_observation_at_utc": "2026-12-13T10:25:32.8488+00:00",
+      "application_confirmation_to_merchant_verified_ms": 15346,
+      "application_confirmation_to_final_payer_observation_ms": 17042,
+      "scope": "Payer time uses one Fiber session clock. Application time uses persisted hosted timestamps and excludes human quote review and client display latency."
+    },
+    "settlement": {
+      "routing_fee_charged_shannons": "0",
+      "unused_fee_reservation_released_shannons": "1000",
+      "principal_reservation_remaining_shannons": "0",
+      "fee_reservation_remaining_shannons": "0",
+      "learner_settled_principal_shannons": "12000000",
+      "learner_available_budget_shannons": "3000000",
+      "learner_actual_receipts": 2,
+      "new_entitlements": [
+        {
+          "title": "Exploratory data analysis",
+          "receipt": "1b0f9b98-857e-4ba1-a167-f5866178e0ce"
+        },
+        {
+          "title": "Dashboard and recommendations",
+          "receipt": "1b0f9b98-857e-4ba1-a167-f5866178e0ce"
+        }
+      ],
+      "preserved_entitlement": {
+        "title": "Data preparation",
+        "receipt": "c327765b-7f38-4c63-b0a5-e8598af9def8"
+      },
+      "ownership_credit_cents": 1200,
+      "remaining_ownership_price_cents": 0
+    },
+    "shared_spending_cap": {
+      "maximum_shannons": "1000000000",
+      "occupied_shannons": "15001000",
+      "remaining_shannons": "984999000",
+      "original_reservation_shannons": "3001000",
+      "original_attempt": {
+        "fee": "1000",
+        "send": 0,
+        "issue": 1,
+        "state": "issuance_unknown",
+        "status": "pending",
+        "receipt": 0,
+        "principal": "3000000"
+      }
+    },
+    "simulation": {
+      "purchases": 5,
+      "receipts": 5,
+      "entitlements": 9,
+      "ledger_fingerprint_unchanged_across_replay": true
+    },
+    "education": {
+      "release": "1.0.0",
+      "fresh_sign_in_verified": true,
+      "all_three_checkpoints_owned": true,
+      "protected_lesson_count": 9,
+      "protected_download_count": 22,
+      "protected_downloads": [
+        {
+          "id": "raw",
+          "http": 200,
+          "bytes": 133947,
+          "sha256": "29b96726d93e275f53223dd2bda902d200c1893fbbdf5d2f944615491f689475"
+        },
+        {
+          "id": "cleaned",
+          "http": 200,
+          "bytes": 104369,
+          "sha256": "ae21c7bc29db82cfaaff8b3915e9058c5852709c2c5db4917b6b87ebc48b9dea"
+        },
+        {
+          "id": "dictionary",
+          "http": 200,
+          "bytes": 2962,
+          "sha256": "a98dec24ff117dabbee34f211ce82e96ad8dc4041f59aebe1f2e05af7dbea362"
+        },
+        {
+          "id": "prep-guide",
+          "http": 200,
+          "bytes": 5053,
+          "sha256": "e8196668a7c7c9d8d6af38a68c72a96fb88506e58f52d6875bdfc48787d8c379"
+        },
+        {
+          "id": "clean-sql",
+          "http": 200,
+          "bytes": 2138,
+          "sha256": "4b7d29de904a6403466e16ecc8ccd9dff008d9e1dedcf922b84597c1182636b7"
+        },
+        {
+          "id": "power-query",
+          "http": 200,
+          "bytes": 2879,
+          "sha256": "4d269fd9bf18c2d96cd93a8cf7faa1b4d1443536030fbfecc343b8e6db0c4c81"
+        },
+        {
+          "id": "checks-sql",
+          "http": 200,
+          "bytes": 1372,
+          "sha256": "e8aaa27578e9e517cee05a9bc258fd45e818d0026fa7f775ee26a71cca83df73"
+        },
+        {
+          "id": "defects",
+          "http": 200,
+          "bytes": 603,
+          "sha256": "dbf1661c552f451c99cd686a4440d24a707345f8a3f00e703b7f66d1c3b9daca"
+        },
+        {
+          "id": "quality-log",
+          "http": 200,
+          "bytes": 563,
+          "sha256": "dcb3003c491c202d8102cb889f0ebad8bc034370b0e8dce95c97ea2f711516d5"
+        },
+        {
+          "id": "prep-solution",
+          "http": 200,
+          "bytes": 1015,
+          "sha256": "79f50ba696976e52ce9ead30b96a8fdd7cf4519ec9aea63c747215ae7774c179"
+        },
+        {
+          "id": "analysis-guide",
+          "http": 200,
+          "bytes": 4836,
+          "sha256": "9efd91b19411a9ba937de18f5ca70a384a329a69c03ccc324f0b9624686c645d"
+        },
+        {
+          "id": "eda-sql",
+          "http": 200,
+          "bytes": 989,
+          "sha256": "5b42797ddc48ad0dcb8ec0a3a6ffe3b82bd98f6b87228587d376faa7a717a76b"
+        },
+        {
+          "id": "eda-solutions",
+          "http": 200,
+          "bytes": 6802,
+          "sha256": "5cc40434bf9b800717a074d7f269e6a4cb550c718511ab899d94e67c212fa24f"
+        },
+        {
+          "id": "workbook",
+          "http": 200,
+          "bytes": 94486,
+          "sha256": "878ff941615357fae8caa4f368ca16ba92f4a63c51e76c726c8edc963479a095"
+        },
+        {
+          "id": "answers",
+          "http": 200,
+          "bytes": 6376,
+          "sha256": "22f8c2ec0e02995625635ceea0346aa6cb5a5420ae870540a2bdb2c7832be4a6"
+        },
+        {
+          "id": "findings",
+          "http": 200,
+          "bytes": 405,
+          "sha256": "0cd857aa6ecb1185b4a052302f488382c115f519fea8de0490397858d05eaf4f"
+        },
+        {
+          "id": "dashboard-guide",
+          "http": 200,
+          "bytes": 5015,
+          "sha256": "641de3eb21556afdc23e7d4a26dcc8e0681dc4ce314fb88588fd9d3cbedb6a9a"
+        },
+        {
+          "id": "dax",
+          "http": 200,
+          "bytes": 818,
+          "sha256": "f2298d992db7a9b9eff5f4dc1502080c7db45d2fb76c8ba129f6829d3692f6b3"
+        },
+        {
+          "id": "dashboard-image",
+          "http": 200,
+          "bytes": 78138,
+          "sha256": "0ff487856eb6557877d5006fc42d0105eea38113184c06a23895c1abadb2e201"
+        },
+        {
+          "id": "brief",
+          "http": 200,
+          "bytes": 635,
+          "sha256": "ba29481cf7858decb779117beec46c9ae0d64d25c458d06a2dd8c01c6a3d4647"
+        },
+        {
+          "id": "recommendations",
+          "http": 200,
+          "bytes": 1879,
+          "sha256": "1f832ad91b8d39399195fea7c719f1c9f9717dd5157419e4222f268e5ec04a28"
+        },
+        {
+          "id": "rubric",
+          "http": 200,
+          "bytes": 1117,
+          "sha256": "692556001b5f1a57434adece306b091ce5bedfec8faa9bf79a2f7fa59a9200cb"
+        }
+      ],
+      "anonymous_download_status": 401,
+      "free_replay_ledger_unchanged": true,
+      "completion_is_independent": true,
+      "no_completion_state_change_persisted": true
+    },
+    "educator": {
+      "courses": [
+        {
+          "slug": "customer-churn-analysis",
+          "title": "Customer Churn Analysis"
+        }
+      ],
+      "upgrades": 1,
+      "grossCents": "1200",
+      "settlements": 2,
+      "grossShannons": "12000000",
+      "uniqueLearners": 1,
+      "checkpointPurchases": 1,
+      "fullCoursePurchases": 0,
+      "hypotheticalNetCents": "1056",
+      "hypotheticalNetShannons": "10560000",
+      "illustrativeCommissionCents": "144",
+      "illustrativeCommissionShannons": "1440000"
+    },
+    "shutdown": {
+      "both_programs_disarmed": true,
+      "actual_admission_closed": true,
+      "actual_execution_worker_stopped": true,
+      "closed_at_utc": "2026-12-13T10:25:34.273Z",
+      "finished_job": true
+    },
+    "browser_evidence": {
+      "path": "evidence/phase4e/browser-verification.md",
+      "format": "sanitized browser accessibility excerpts and authenticated rendered-page checks",
+      "historical_quote_source": "pre-confirmation course-panel observation and committed quote; no pre-confirmation screenshot"
+    }
+  },
+  "phase4f_full_course": {
+    "status": "settled_and_independently_verified_disarmed",
+    "slot": 3,
+    "program_id": "50000000-0000-4000-8000-000000000003",
+    "learner_id": "07366ca0-45b2-4689-9fc5-f9e06f475b19",
+    "course_release": "1.0.0",
+    "start_utc": "2026-12-13T11:00:38.270Z",
+    "local_admission_recorded_at_utc": "2026-12-13T11:00:39.357Z",
+    "deadline_utc": "2026-12-13T11:25:38.270Z",
+    "principal_shannons": "12000000",
+    "fee_cap_shannons": "1000",
+    "total_cap_shannons": "12001000",
+    "budget_suggestion_shannons": "15000000",
+    "budget_authorized_at_handover": false,
+    "reference_cents": 1200,
+    "coverage": [
+      "Data preparation",
+      "Exploratory data analysis",
+      "Dashboard and recommendations"
+    ],
+    "payer_before_shannons": "9988000000",
+    "merchant_before_shannons": "12000000",
+    "pending_tlcs_before": 0,
+    "occupied_before_shannons": "15001000",
+    "legacy_reserved_shannons": "3001000",
+    "slot3_orders_at_open": 0,
+    "slot3_issue_permits_at_open": 0,
+    "slot3_send_permits_at_open": 0,
+    "worker_heartbeat_verified": true,
+    "budget_session_diagnostic": {
+      "checked_at_utc": "2026-12-13T11:07:55.969Z",
+      "legacy_budget_save_at_utc": "2026-12-13T11:03:27.682Z",
+      "legacy_pending_purchase_id": "b8b422d6-912f-4b1b-9289-74a17495079f",
+      "legacy_reservation_shannons": "3001000",
+      "legacy_issue_permits": 1,
+      "legacy_send_permits": 0,
+      "active_isolated_browser_learner_id": "07366ca0-45b2-4689-9fc5-f9e06f475b19",
+      "slot3_budget_authorized": false,
+      "slot3_orders": 0,
+      "slot3_issue_permits": 0,
+      "slot3_send_permits": 0,
+      "deadline_utc": "2026-12-13T11:25:38.270Z"
+    },
+    "shutdown": {
+      "both_programs_disarmed": true,
+      "closed_at_utc": "2026-12-13T11:22:58.117Z",
+      "local_admission_closed": true,
+      "independent_execution_worker_stopped": true,
+      "read_only_reconciliation_verified": true
+    },
+    "renewed_window": {
+      "opened_at_utc": "2026-12-13T11:18:49.738Z",
+      "deadline_utc": "2026-12-13T11:43:49.738Z",
+      "origin": "http://127.0.0.1:3220",
+      "manual_incognito_session_confirmed_by_founder": true,
+      "learner_auth_id": "07366ca0-45b2-4689-9fc5-f9e06f475b19",
+      "slot3_orders_at_renewal": 0,
+      "slot3_issuance_permits_at_renewal": 0,
+      "slot3_send_permits_at_renewal": 0,
+      "budget_authorized_at_renewal": false,
+      "worker_heartbeat_verified": true,
+      "legacy_program_disarmed": true
+    },
+    "purchase_id": "26b88811-9a42-435c-80be-09f6e1428aef",
+    "receipt_id": "26b88811-9a42-435c-80be-09f6e1428aef",
+    "payment_hash": "0x4eacc78b8dde940ebb3ffb63617a88d7c116af2d73773f259a6bc0338f05f00f",
+    "confirmed_quote": {
+      "price_version_id": "40000000-0000-4000-8000-000000000001",
+      "reference_cents": 1200,
+      "prior_credit_cents": 0,
+      "principal_shannons": "12000000",
+      "fee_cap_shannons": "1000",
+      "total_cap_shannons": "12001000",
+      "coverage": [
+        "Data preparation",
+        "Exploratory data analysis",
+        "Dashboard and recommendations"
+      ],
+      "expires_at_utc": "2026-12-13T11:23:36.505Z"
+    },
+    "identity": {
+      "expected_hash": "0x4eacc78b8dde940ebb3ffb63617a88d7c116af2d73773f259a6bc0338f05f00f",
+      "bound_invoice_hash": "0x4eacc78b8dde940ebb3ffb63617a88d7c116af2d73773f259a6bc0338f05f00f",
+      "receipt_hash": "0x4eacc78b8dde940ebb3ffb63617a88d7c116af2d73773f259a6bc0338f05f00f",
+      "prepared_at_utc": "2026-12-13T11:22:40.185711Z",
+      "persisted_before_issuance_permit": true
+    },
+    "permits": [
+      {
+        "action": "issue",
+        "granted": "2026-12-13T11:22:40.341503+00:00"
+      },
+      {
+        "action": "send",
+        "granted": "2026-12-13T11:22:50.654764+00:00"
+      }
+    ],
+    "observations": [
+      {
+        "fee": null,
+        "hash": "0x4eacc78b8dde940ebb3ffb63617a88d7c116af2d73773f259a6bc0338f05f00f",
+        "kind": "invoice",
+        "payer": null,
+        "action": null,
+        "status": "Open",
+        "drained": null,
+        "diagnostic": null,
+        "recordedAt": "2026-12-13T11:22:42.768519+00:00"
+      },
+      {
+        "fee": "0",
+        "hash": "0x4eacc78b8dde940ebb3ffb63617a88d7c116af2d73773f259a6bc0338f05f00f",
+        "kind": "payer",
+        "payer": "Created",
+        "action": null,
+        "status": null,
+        "drained": null,
+        "diagnostic": null,
+        "recordedAt": "2026-12-13T11:22:51.19585+00:00"
+      },
+      {
+        "fee": null,
+        "hash": "0x4eacc78b8dde940ebb3ffb63617a88d7c116af2d73773f259a6bc0338f05f00f",
+        "kind": "invoice",
+        "payer": null,
+        "action": null,
+        "status": "Paid",
+        "drained": null,
+        "diagnostic": null,
+        "recordedAt": "2026-12-13T11:22:55.469402+00:00"
+      },
+      {
+        "fee": "0",
+        "hash": "0x4eacc78b8dde940ebb3ffb63617a88d7c116af2d73773f259a6bc0338f05f00f",
+        "kind": "payer",
+        "payer": "Success",
+        "action": null,
+        "status": null,
+        "drained": "true",
+        "diagnostic": null,
+        "recordedAt": "2026-12-13T11:22:56.446589+00:00"
+      }
+    ],
+    "fiber": {
+      "genesis": "0x10639e0895502b5688a6be8cf69460d76541bfa4821629d86d62ba0aae3f9606",
+      "channel_id": "0x7ee9ce0e88ff2d20019d65ad7cb0cecc8d20eced3a2ca270f46d6a6d05b68b63",
+      "payer_rpc": "get_payment",
+      "merchant_rpc": "get_invoice",
+      "payer_status": "Success",
+      "merchant_status": "Paid",
+      "principal_shannons": "12000000",
+      "fee_shannons": "0",
+      "payer_before_shannons": "9988000000",
+      "payer_after_shannons": "9976000000",
+      "merchant_before_shannons": "12000000",
+      "merchant_after_shannons": "24000000",
+      "pending_tlcs_after": 0,
+      "channel_ready_both": true,
+      "read_verified_at_utc": "2026-12-13T11:25:31.306Z"
+    },
+    "timing": {
+      "native_payer_session_created_at_utc": "2026-12-13T11:22:47.969Z",
+      "native_payer_session_last_updated_at_utc": "2026-12-13T11:22:48.130Z",
+      "native_payer_session_duration_ms": 161,
+      "budget_consent_at_utc": "2026-12-13T11:21:02.304434Z",
+      "application_confirmation_at_utc": "2026-12-13T11:22:38.625877Z",
+      "application_merchant_paid_at_utc": "2026-12-13T11:22:55.449465Z",
+      "application_final_payer_observation_at_utc": "2026-12-13T11:22:56.446589+00:00",
+      "application_confirmation_to_merchant_paid_ms": 16824,
+      "application_confirmation_to_final_payer_observation_ms": 17821,
+      "browser_display_latency_measured": false
+    },
+    "settlement": {
+      "actual_principal_shannons": "12000000",
+      "routing_fee_shannons": "0",
+      "unused_fee_reservation_released_shannons": "1000",
+      "principal_hold_after_shannons": "0",
+      "fee_hold_after_shannons": "0",
+      "orders": 1,
+      "attempts": 1,
+      "receipts": 1,
+      "new_entitlements": [
+        {
+          "title": "Data preparation",
+          "receipt": "26b88811-9a42-435c-80be-09f6e1428aef"
+        },
+        {
+          "title": "Exploratory data analysis",
+          "receipt": "26b88811-9a42-435c-80be-09f6e1428aef"
+        },
+        {
+          "title": "Dashboard and recommendations",
+          "receipt": "26b88811-9a42-435c-80be-09f6e1428aef"
+        }
+      ],
+      "credit_cents": 1200,
+      "remaining_price_cents": 0,
+      "learner_budget_limit_shannons": "15000000",
+      "learner_available_shannons": "3000000",
+      "learner_reserved_shannons": "0",
+      "duplicate_financial_activity_observed": false
+    },
+    "prior_actual_receipts": [
+      {
+        "fee": "0",
+        "hash": "0xc7376e016cf6845dfad25e16911a8016f0b0b76b1e2caf409c779f6f118f6612",
+        "receipt": "c327765b-7f38-4c63-b0a5-e8598af9def8",
+        "coverage": [
+          "30000000-0000-4000-8000-000000000002"
+        ],
+        "principal": "3000000"
+      },
+      {
+        "fee": "0",
+        "hash": "0xf55f9b55c5e8ce0406ab9e05dcef2f540c9eca408d20e4184edf050c09635e87",
+        "receipt": "1b0f9b98-857e-4ba1-a167-f5866178e0ce",
+        "coverage": [
+          "30000000-0000-4000-8000-000000000003",
+          "30000000-0000-4000-8000-000000000004"
+        ],
+        "principal": "9000000"
+      }
+    ],
+    "prior_learner_ownership_preserved": true,
+    "simulation": {
+      "receipts": 5,
+      "purchases": 5,
+      "fingerprint": "977d1693edf576f5ac499a61c9b34026",
+      "entitlements": 9
+    },
+    "shared_cap": {
+      "maximum_shannons": "1000000000",
+      "occupied_shannons": "27001000",
+      "remaining_shannons": "972999000",
+      "original_unresolved": {
+        "id": "b8b422d6-912f-4b1b-9289-74a17495079f",
+        "send": 0,
+        "issue": 1,
+        "state": "issuance_unknown",
+        "receipts": 0,
+        "reservation": "3001000"
+      }
+    },
+    "actual_educator": {
+      "courses": [
+        {
+          "slug": "customer-churn-analysis",
+          "title": "Customer Churn Analysis"
+        }
+      ],
+      "upgrades": 1,
+      "grossCents": "2400",
+      "settlements": 3,
+      "grossShannons": "24000000",
+      "uniqueLearners": 2,
+      "checkpointPurchases": 1,
+      "fullCoursePurchases": 1,
+      "hypotheticalNetCents": "2112",
+      "hypotheticalNetShannons": "21120000",
+      "illustrativeCommissionCents": "288",
+      "illustrativeCommissionShannons": "2880000"
+    },
+    "simulated_educator": {
+      "courses": [
+        {
+          "slug": "customer-churn-analysis",
+          "title": "Customer Churn Analysis"
+        }
+      ],
+      "upgrades": 2,
+      "grossCents": "3600",
+      "settlements": 5,
+      "grossShannons": "36000000",
+      "uniqueLearners": 3,
+      "checkpointPurchases": 2,
+      "fullCoursePurchases": 1,
+      "hypotheticalNetCents": "3168",
+      "hypotheticalNetShannons": "31680000",
+      "illustrativeCommissionCents": "432",
+      "illustrativeCommissionShannons": "4320000"
+    },
+    "education": {
+      "release": "1.0.0",
+      "fresh_sign_in_verified": true,
+      "full_ownership": true,
+      "protected_lesson_count": 9,
+      "protected_download_count": 22,
+      "downloads": [
+        {
+          "id": "raw",
+          "http": 200,
+          "bytes": 133947,
+          "sha256": "29b96726d93e275f53223dd2bda902d200c1893fbbdf5d2f944615491f689475"
+        },
+        {
+          "id": "cleaned",
+          "http": 200,
+          "bytes": 104369,
+          "sha256": "ae21c7bc29db82cfaaff8b3915e9058c5852709c2c5db4917b6b87ebc48b9dea"
+        },
+        {
+          "id": "dictionary",
+          "http": 200,
+          "bytes": 2962,
+          "sha256": "a98dec24ff117dabbee34f211ce82e96ad8dc4041f59aebe1f2e05af7dbea362"
+        },
+        {
+          "id": "prep-guide",
+          "http": 200,
+          "bytes": 5053,
+          "sha256": "e8196668a7c7c9d8d6af38a68c72a96fb88506e58f52d6875bdfc48787d8c379"
+        },
+        {
+          "id": "clean-sql",
+          "http": 200,
+          "bytes": 2138,
+          "sha256": "4b7d29de904a6403466e16ecc8ccd9dff008d9e1dedcf922b84597c1182636b7"
+        },
+        {
+          "id": "power-query",
+          "http": 200,
+          "bytes": 2879,
+          "sha256": "4d269fd9bf18c2d96cd93a8cf7faa1b4d1443536030fbfecc343b8e6db0c4c81"
+        },
+        {
+          "id": "checks-sql",
+          "http": 200,
+          "bytes": 1372,
+          "sha256": "e8aaa27578e9e517cee05a9bc258fd45e818d0026fa7f775ee26a71cca83df73"
+        },
+        {
+          "id": "defects",
+          "http": 200,
+          "bytes": 603,
+          "sha256": "dbf1661c552f451c99cd686a4440d24a707345f8a3f00e703b7f66d1c3b9daca"
+        },
+        {
+          "id": "quality-log",
+          "http": 200,
+          "bytes": 563,
+          "sha256": "dcb3003c491c202d8102cb889f0ebad8bc034370b0e8dce95c97ea2f711516d5"
+        },
+        {
+          "id": "prep-solution",
+          "http": 200,
+          "bytes": 1015,
+          "sha256": "79f50ba696976e52ce9ead30b96a8fdd7cf4519ec9aea63c747215ae7774c179"
+        },
+        {
+          "id": "analysis-guide",
+          "http": 200,
+          "bytes": 4836,
+          "sha256": "9efd91b19411a9ba937de18f5ca70a384a329a69c03ccc324f0b9624686c645d"
+        },
+        {
+          "id": "eda-sql",
+          "http": 200,
+          "bytes": 989,
+          "sha256": "5b42797ddc48ad0dcb8ec0a3a6ffe3b82bd98f6b87228587d376faa7a717a76b"
+        },
+        {
+          "id": "eda-solutions",
+          "http": 200,
+          "bytes": 6802,
+          "sha256": "5cc40434bf9b800717a074d7f269e6a4cb550c718511ab899d94e67c212fa24f"
+        },
+        {
+          "id": "workbook",
+          "http": 200,
+          "bytes": 94486,
+          "sha256": "878ff941615357fae8caa4f368ca16ba92f4a63c51e76c726c8edc963479a095"
+        },
+        {
+          "id": "answers",
+          "http": 200,
+          "bytes": 6376,
+          "sha256": "22f8c2ec0e02995625635ceea0346aa6cb5a5420ae870540a2bdb2c7832be4a6"
+        },
+        {
+          "id": "findings",
+          "http": 200,
+          "bytes": 405,
+          "sha256": "0cd857aa6ecb1185b4a052302f488382c115f519fea8de0490397858d05eaf4f"
+        },
+        {
+          "id": "dashboard-guide",
+          "http": 200,
+          "bytes": 5015,
+          "sha256": "641de3eb21556afdc23e7d4a26dcc8e0681dc4ce314fb88588fd9d3cbedb6a9a"
+        },
+        {
+          "id": "dax",
+          "http": 200,
+          "bytes": 818,
+          "sha256": "f2298d992db7a9b9eff5f4dc1502080c7db45d2fb76c8ba129f6829d3692f6b3"
+        },
+        {
+          "id": "dashboard-image",
+          "http": 200,
+          "bytes": 78138,
+          "sha256": "0ff487856eb6557877d5006fc42d0105eea38113184c06a23895c1abadb2e201"
+        },
+        {
+          "id": "brief",
+          "http": 200,
+          "bytes": 635,
+          "sha256": "ba29481cf7858decb779117beec46c9ae0d64d25c458d06a2dd8c01c6a3d4647"
+        },
+        {
+          "id": "recommendations",
+          "http": 200,
+          "bytes": 1879,
+          "sha256": "1f832ad91b8d39399195fea7c719f1c9f9717dd5157419e4222f268e5ec04a28"
+        },
+        {
+          "id": "rubric",
+          "http": 200,
+          "bytes": 1117,
+          "sha256": "692556001b5f1a57434adece306b091ce5bedfec8faa9bf79a2f7fa59a9200cb"
+        }
+      ],
+      "anonymous_download_status": 401,
+      "free_replay_financially_unchanged": true,
+      "learning_completion_test_rollback_only": true,
+      "completion_does_not_change_ownership": true,
+      "persisted_progress_preserved": true
+    },
+    "browser_evidence": {
+      "path": "evidence/phase4f/browser-verification.md",
+      "scope": "Initial course, payment result, receipt/ownership and protected workspace were captured in the browser; authenticated rendered-page checks corroborate educator totals. The founder's original private quote and confirmation screen were not independently captured; hosted records corroborate their terms and timing."
+    },
+    "phase4_summary": "PHASE4_PAYMENT_ACCEPTANCE_SUMMARY.md"
+  }
+}

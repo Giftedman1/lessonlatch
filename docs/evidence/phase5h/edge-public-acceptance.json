@@ -1,0 +1,394 @@
+{
+  "publicRoutes": [
+    {
+      "path": "/",
+      "viewport": 320,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/catalogue",
+      "viewport": 320,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/courses/customer-churn-analysis",
+      "viewport": 320,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/preview",
+      "viewport": 320,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/how-it-works",
+      "viewport": 320,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/sign-in",
+      "viewport": 320,
+      "main": 1,
+      "heading": 1,
+      "overflow": 0,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/",
+      "viewport": 390,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/catalogue",
+      "viewport": 390,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/courses/customer-churn-analysis",
+      "viewport": 390,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/preview",
+      "viewport": 390,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/how-it-works",
+      "viewport": 390,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/sign-in",
+      "viewport": 390,
+      "main": 1,
+      "heading": 1,
+      "overflow": 0,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/",
+      "viewport": 640,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/catalogue",
+      "viewport": 640,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/courses/customer-churn-analysis",
+      "viewport": 640,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/preview",
+      "viewport": 640,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/how-it-works",
+      "viewport": 640,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/sign-in",
+      "viewport": 640,
+      "main": 1,
+      "heading": 1,
+      "overflow": 0,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/",
+      "viewport": 768,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/catalogue",
+      "viewport": 768,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/courses/customer-churn-analysis",
+      "viewport": 768,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/preview",
+      "viewport": 768,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/how-it-works",
+      "viewport": 768,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/sign-in",
+      "viewport": 768,
+      "main": 1,
+      "heading": 1,
+      "overflow": 0,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/",
+      "viewport": 1024,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/catalogue",
+      "viewport": 1024,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/courses/customer-churn-analysis",
+      "viewport": 1024,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/preview",
+      "viewport": 1024,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/how-it-works",
+      "viewport": 1024,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/sign-in",
+      "viewport": 1024,
+      "main": 1,
+      "heading": 1,
+      "overflow": 0,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/",
+      "viewport": 1280,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/catalogue",
+      "viewport": 1280,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/courses/customer-churn-analysis",
+      "viewport": 1280,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/preview",
+      "viewport": 1280,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/how-it-works",
+      "viewport": 1280,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/sign-in",
+      "viewport": 1280,
+      "main": 1,
+      "heading": 1,
+      "overflow": 0,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/",
+      "viewport": 1440,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/catalogue",
+      "viewport": 1440,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/courses/customer-churn-analysis",
+      "viewport": 1440,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/preview",
+      "viewport": 1440,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/how-it-works",
+      "viewport": 1440,
+      "main": 1,
+      "heading": 1,
+      "overflow": -15,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    },
+    {
+      "path": "/sign-in",
+      "viewport": 1440,
+      "main": 1,
+      "heading": 1,
+      "overflow": 0,
+      "educationalMedia": 0,
+      "reducedMotion": true
+    }
+  ],
+  "AXTree": {
+    "heading": true,
+    "main": true
+  },
+  "keyboardSkipLink": true,
+  "landscape": true,
+  "visualViewportScaleTest": 2,
+  "reducedMotionSetting": true,
+  "limitations": [
+    "CDP page-scale check; not desktop browser zoom or OS text scaling",
+    "No screen reader or physical device used"
+  ]
+}

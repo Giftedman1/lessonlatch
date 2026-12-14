@@ -1,0 +1,37 @@
+{
+  "name": "lessonlatch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@10.9.9",
+  "engines": {
+    "node": ">=22.23.3 <23",
+    "npm": "10.9.9"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @lessonlatch/web",
+    "build": "npm run build -w @lessonlatch/web",
+    "start": "npm run start -w @lessonlatch/web",
+    "typecheck": "tsc --noEmit -p tsconfig.json && npm run typecheck -w @lessonlatch/web",
+    "lint": "eslint apps packages tests --max-warnings=0",
+    "format": "prettier --write apps packages tests *.json *.mjs",
+    "format:check": "prettier --check apps packages tests *.json *.mjs",
+    "test": "tsx --test tests/domain.test.ts tests/worker.test.ts tests/worker-process.test.ts tests/pudge-invoice.test.ts tests/pudge-issue-evidence.test.ts tests/pudge-write-ahead.test.ts tests/phase4e-launcher.test.mjs tests/course-package.test.ts",
+    "test:db": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/database/run.ps1"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.15",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.5.1",
+    "prettier": "3.10.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

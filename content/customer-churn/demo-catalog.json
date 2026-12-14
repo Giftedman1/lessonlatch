@@ -1,0 +1,54 @@
+[
+  {
+    "id": "20000000-0000-4000-8000-000000000001",
+    "slug": "customer-churn-analysis",
+    "title": "Customer Churn Analysis",
+    "summary": "Follow a fictional telecommunications retention case from raw data to business decisions. The five-hour course uses a synthetic cohort, Excel, SQLite and Power BI.",
+    "educator": "LessonLatch",
+    "learnToOwn": true,
+    "fullCents": "1200",
+    "fullShannons": "12000000",
+    "checkpoints": [
+      {
+        "id": "30000000-0000-4000-8000-000000000001",
+        "title": "Free preview",
+        "summary": "Review the case study and explore the synthetic dataset.",
+        "preview": true,
+        "cents": "0",
+        "shannons": "0",
+        "guidance": []
+      },
+      {
+        "id": "30000000-0000-4000-8000-000000000002",
+        "title": "Data preparation",
+        "summary": "Inspect the schema and check for missing values and duplicates.",
+        "preview": false,
+        "cents": "300",
+        "shannons": "3000000",
+        "guidance": []
+      },
+      {
+        "id": "30000000-0000-4000-8000-000000000003",
+        "title": "Exploratory data analysis",
+        "summary": "Explore churn rates and compare customer segments.",
+        "preview": false,
+        "cents": "400",
+        "shannons": "4000000",
+        "guidance": [
+          "Review the Data preparation checklist before comparing segments."
+        ]
+      },
+      {
+        "id": "30000000-0000-4000-8000-000000000004",
+        "title": "Dashboard and recommendations",
+        "summary": "Summarize findings and propose retention experiments.",
+        "preview": false,
+        "cents": "500",
+        "shannons": "5000000",
+        "guidance": [
+          "Review the exploratory findings before drafting recommendations."
+        ]
+      }
+    ]
+  }
+]

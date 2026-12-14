@@ -1,0 +1,158 @@
+.educator-shell {
+  gap: clamp(22px, 4vw, 42px);
+}
+.educator-shell h1,
+.educator-access h1 {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+}
+.educator-header {
+  gap: 12px;
+  border-bottom: 1px solid var(--ll-border);
+}
+.educator-nav {
+  padding-bottom: 8px;
+  gap: 4px 18px;
+}
+.educator-nav a,
+.educator-nav button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.educator-reports {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 22px);
+}
+.educator-revenue {
+  overflow-wrap: anywhere;
+}
+.educator-revenue header {
+  gap: 4px;
+}
+.educator-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+}
+.educator-counts dt {
+  color: var(--ll-text-muted);
+  font-size: 0.82rem;
+}
+.educator-counts dd {
+  font: 600 1.45rem var(--ll-font-brand);
+}
+.educator-shell table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: 0.875rem;
+}
+.educator-shell th,
+.educator-shell td {
+  padding: 9px 5px;
+  text-align: end;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--ll-border);
+}
+.educator-shell th:first-child {
+  width: 44%;
+  text-align: start;
+}
+.educator-shell td {
+  font: 0.83rem var(--ll-font-figure);
+}
+.educator-shell thead th {
+  color: var(--ll-text-muted);
+  font-weight: 600;
+}
+.educator-shell tbody th {
+  font-weight: 600;
+}
+.educator-shell tfoot {
+  font-weight: 700;
+}
+.educator-course-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+  align-items: center;
+  gap: clamp(14px, 3vw, 26px);
+}
+.educator-course-header:not(:has(.course-artwork, img)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.educator-course-header img {
+  width: 100%;
+  height: auto;
+  max-width: 24rem;
+  border-radius: 9px;
+  background: #e1eee6;
+}
+.educator-course-header .tag {
+  justify-self: start;
+}
+.educator-access {
+  max-width: 44rem;
+}
+@media (max-width: 860px) {
+  .educator-reports {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 425px) {
+  .educator-course-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .educator-shell th,
+  .educator-shell td {
+    padding-inline: 4px;
+    font-size: 0.76rem;
+  }
+}
+.educator-revenue-table .educator-unit {
+  display: none;
+}
+.educator-revenue-table td {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .educator-revenue-table,
+  .educator-revenue-table tbody {
+    display: block;
+  }
+  .educator-revenue-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .educator-revenue-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 12px;
+    border-bottom: 1px solid var(--ll-border);
+    padding-block: 10px;
+  }
+  .educator-revenue-table tbody th {
+    grid-column: 1 / -1;
+    width: auto;
+    font-size: 0.875rem;
+  }
+  .educator-revenue-table tbody th,
+  .educator-revenue-table tbody td {
+    padding: 0;
+    text-align: start;
+    border: 0;
+    overflow-wrap: normal;
+  }
+  .educator-revenue-table .educator-unit {
+    display: block;
+    margin-top: 2px;
+    color: var(--ll-text-muted);
+    font: 500 0.75rem/1.5 var(--ll-font-ui);
+    white-space: normal;
+  }
+}

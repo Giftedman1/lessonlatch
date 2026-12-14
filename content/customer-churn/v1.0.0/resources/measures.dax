@@ -1,0 +1,32 @@
+-- Replace type names with the names imported into the Power BI model.
+Customers = DISTINCTCOUNT ( Telecom[customer_id] )
+
+Churned customers = CALCULATE ( [Customers], KEEPFILTERS ( Telecom[churned] = 1 ) ) + 0
+
+Churn rate = DIVIDE ( [Churned customers], [Customers] )
+
+Churned monthly charge USD =
+DIVIDE (
+    CALCULATE ( SUM ( Telecom[monthly_charge_cents] ), KEEPFILTERS ( Telecom[churned] = 1 ) ),
+    100,
+    0
+) + 0
+
+
+-- Calculated columns for report slicers and charts. Create each with New column.
+Tenure band =
+SWITCH (
+    TRUE (),
+    Telecom[tenure_months] < 6, "0–5",
+    Telecom[tenure_months] < 12, "6–11",
+    Telecom[tenure_months] < 24, "12–23",
+    "24+"
+)
+
+Support band =
+SWITCH (
+    TRUE (),
+    Telecom[support_contacts] = 0, "0",
+    Telecom[support_contacts] <= 2, "1–2",
+    "3+"
+)

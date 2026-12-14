@@ -1,0 +1,186 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { accountData } from "../../lib/account-data";
+import { readCatalog } from "../../lib/catalog";
+import { readReleaseById, readCurriculum } from "../../lib/course-release";
+import { LearningLibrary } from "./learning-library";
+import { PurchaseHistory } from "./purchase-history";
+import { SpendingBudget } from "./spending-budget";
+import { receiptSchema } from "../../lib/library";
+import { serverSupabase } from "../../lib/supabase";
+import { authorizeBudget, completeOwnedCheckpoint, signOut } from "./actions";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "My learning" };
+export default async function Account({
+  searchParams,
+}: {
+  searchParams: Promise<{ budget?: string; progress?: string; next?: string }>;
+}) {
+  const [account, { courses }, query] = await Promise.all([
+    accountData(true),
+    readCatalog(),
+    searchParams,
+  ]);
+  if (!account) redirect("/sign-in");
+  const { library, activity, earnings, pudgeEarnings } = account;
+  const previews = courses.flatMap((course) =>
+    course.checkpoints
+      .filter((part) => part.preview)
+      .map((part) => ({ course, part })),
+  );
+  const curricula = (
+    await Promise.all(
+      (library ?? []).map(async ({ courseId }) => {
+        const release = await readReleaseById(courseId);
+        return release ? readCurriculum(release) : null;
+      }),
+    )
+  ).filter((value) => value !== null);
+  const last = library?.[0];
+  const featured = courses.find((course) => course.id === last?.courseId);
+  const kinds: Record<string, "checkpoint" | "full_course" | "upgrade"> = {};
+  const courseReceipts = (activity ?? []).flatMap((order) =>
+    !order.checkpointId && order.receiptId ? [order.receiptId] : [],
+  );
+  if (courseReceipts.length) {
+    const client = await serverSupabase();
+    if (client) {
+      for (let index = 0; index < courseReceipts.length; index += 8)
+        await Promise.all(
+          courseReceipts.slice(index, index + 8).map(async (receipt) => {
+            const response = await client.rpc("my_purchase_receipt", {
+              receipt,
+            });
+            const parsed = receiptSchema.safeParse(response.data);
+            if (!response.error && parsed.success)
+              kinds[receipt] = parsed.data.kind;
+          }),
+        );
+    }
+  }
+  return (
+    <div className="stack learner-dashboard">
+      <header className="stack learner-heading">
+        <h1>My learning</h1>
+        <p className="muted">
+          Welcome back.
+          {account.email && (
+            <>
+              {" "}
+              Signed in as <strong>{account.email}</strong>.
+            </>
+          )}
+        </p>
+        <nav className="row learner-links" aria-label="Account sections">
+          <Link className="inline-link" href="#library">
+            Courses
+          </Link>
+          <Link className="inline-link" href="#history">
+            Purchase history
+          </Link>
+          <Link className="inline-link" href="#budget">
+            Spending limit
+          </Link>
+          {(earnings || pudgeEarnings) && (
+            <Link className="inline-link" href="/educator">
+              Educator workspace
+            </Link>
+          )}
+          <Link className="inline-link" href="#settings">
+            Account settings
+          </Link>
+        </nav>
+      </header>
+      <LearningLibrary
+        account={account}
+        courses={courses}
+        curricula={curricula}
+      />
+      <PurchaseHistory orders={activity} kinds={kinds} />
+      <div className="split two section">
+        <SpendingBudget
+          account={account}
+          authorize={authorizeBudget}
+          next={query.next}
+          result={query.budget}
+          courseHref={featured && "/courses/" + featured.slug}
+        />
+        <section id="progress" className="panel stack">
+          <h2>Learning progress</h2>
+          <p className="muted">
+            Track the preview exercise separately from purchases.
+          </p>
+          {!account.progress ? (
+            <p role="status" className="notice">
+              Progress is unavailable.
+            </p>
+          ) : (
+            previews.map(({ course, part }) => (
+              <div className="stack" key={part.id}>
+                {previews.length > 1 && <p>{course.title}</p>}
+                {account.progress?.some(
+                  (entry) => entry.checkpointId === part.id && entry.completed,
+                ) ? (
+                  <p className="tag">✓ Free preview completed</p>
+                ) : (
+                  <form action={completeOwnedCheckpoint}>
+                    <input type="hidden" name="course" value={course.slug} />
+                    <input type="hidden" name="checkpoint" value={part.id} />
+                    <input type="hidden" name="preview" value="yes" />
+                    <button className="btn alt" type="submit">
+                      Mark free preview complete
+                    </button>
+                  </form>
+                )}
+              </div>
+            ))
+          )}
+          {query.progress === "rejected" && (
+            <p className="notice error" role="alert">
+              Progress could not be saved.
+            </p>
+          )}
+        </section>
+      </div>
+      {(earnings || pudgeEarnings) && (
+        <section id="earnings" className="section panel stack">
+          <h2>Educator workspace</h2>
+          <p id="testnet-earnings" className="muted">
+            Review published courses and separate reports for Fiber Testnet and
+            historical simulated sales.
+          </p>
+          <div>
+            <Link className="btn alt" href="/educator">
+              Open educator workspace
+            </Link>
+          </div>
+        </section>
+      )}
+      <section id="settings" className="section panel stack">
+        <h2>Account settings</h2>
+        {account.email && (
+          <p className="muted">
+            Signed in as <strong>{account.email}</strong>.
+          </p>
+        )}
+        <nav className="row" aria-label="Settings links">
+          <Link className="inline-link" href="#library">
+            My learning
+          </Link>
+          <Link className="inline-link" href="#history">
+            Purchase history
+          </Link>
+          <Link className="inline-link" href="#budget">
+            Spending limit
+          </Link>
+        </nav>
+        <form action={signOut}>
+          <button type="submit" className="btn alt">
+            Sign out
+          </button>
+        </form>
+      </section>
+    </div>
+  );
+}

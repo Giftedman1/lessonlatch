@@ -1,0 +1,45 @@
+{
+  "mode": "proposed-local-only",
+  "currencyContext": "USD reference cents and fixed demonstration Testnet CKB. No exchange rate.",
+  "courseId": "3d95fdd4-1357-483e-b307-4b737bbb662d",
+  "courseSlug": "fiber-micropayments",
+  "fullReferenceCents": 1400,
+  "fullPrincipalShannons": 14000000,
+  "checkpoints": [
+    {
+      "checkpointId": "7b9ce056-ac55-4ad3-abc1-bbf152ccbcea",
+      "key": "preview",
+      "referenceCents": 0,
+      "principalShannons": 0,
+      "preview": true
+    },
+    {
+      "checkpointId": "70388228-18b1-44df-960b-a75e34478e38",
+      "key": "foundations",
+      "referenceCents": 200,
+      "principalShannons": 2000000,
+      "preview": false
+    },
+    {
+      "checkpointId": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "key": "first-payment",
+      "referenceCents": 300,
+      "principalShannons": 3000000,
+      "preview": false
+    },
+    {
+      "checkpointId": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "key": "application",
+      "referenceCents": 400,
+      "principalShannons": 4000000,
+      "preview": false
+    },
+    {
+      "checkpointId": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "key": "reliability",
+      "referenceCents": 500,
+      "principalShannons": 5000000,
+      "preview": false
+    }
+  ]
+}

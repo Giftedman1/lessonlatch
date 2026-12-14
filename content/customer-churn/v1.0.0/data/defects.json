@@ -1,0 +1,19 @@
+{
+  "dataset_version": "1.0.0",
+  "seed": 20251204,
+  "raw_records": 1025,
+  "unique_customers": 1000,
+  "repeated_records": 20,
+  "older_conflicting_records": 5,
+  "duplicate_customer_keys": 25,
+  "missing_usage": 12,
+  "missing_satisfaction": 24,
+  "plan_case_padding": 18,
+  "contract_case_padding": 10,
+  "payment_case_padding": 10,
+  "formatted_currency_fields": 20,
+  "us_date_strings": 15,
+  "yes_no_outcomes": 10,
+  "usage_unit_strings": 10,
+  "resolution": "Group by customer_id; greatest export_updated_at wins; break ties by ascending source_row_id. Missing analytical values remain null."
+}

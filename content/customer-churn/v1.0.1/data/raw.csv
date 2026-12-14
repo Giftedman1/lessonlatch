@@ -1,0 +1,1026 @@
+customer_id,age,region,activated_on,tenure_months,snapshot_date,plan,contract_type,monthly_charge_cents,payment_method,internet_service,data_usage_gb,support_contacts,late_payments,service_interruptions,satisfaction_score,churned,churn_date,source_row_id,export_updated_at
+T0907,49,Coastal,2023-12-20,15,2025-03-31,Starter,12-month,5300,Automatic debit,Fiber,8.2,1,0,0,4,0,,R907,2025-05-02T08:00:00Z
+T0872,18,Metro,2017-09-24,90,2025-03-31,Standard,24-month,4600,Automatic debit,Mobile only,131.9,1,0,0,4,0,,R872,2025-05-02T08:00:00Z
+T0339,73,Metro,2022-09-14,30,2025-03-31,Starter,24-month,4100,Automatic debit,DSL,36.2,1,3,0,5,0,,R339,2025-05-02T08:00:00Z
+T0789,40,Metro,2018-12-08,75,2025-03-31,Standard,Month-to-month,6000,Automatic debit,DSL,109.4,2,0,0,5,0,,R789,2025-05-02T08:00:00Z
+T0491,59,Central,2024-08-02,7,2025-03-31,Starter,Month-to-month,3900,Automatic debit,DSL,17.2,4,0,5,2,1,2025-04-07,R491,2025-05-02T08:00:00Z
+T0762,45,Coastal,2020-10-26,53,2025-03-31,Standard,24-month,6800,Automatic debit,Fiber,19.7,1,0,2,4,0,,R762,2025-05-02T08:00:00Z
+T0526,57,Highlands,2017-05-16,94,2025-03-31,Standard,Month-to-month,5000,Card,Mobile only,92.8,2,3,5,1,0,,R526,2025-05-02T08:00:00Z
+T0642,32,Central,2022-08-22,31,2025-03-31,Standard,Month-to-month,6800,Automatic debit,Fiber,93.6,3,0,1,5,0,,R642,2025-05-02T08:00:00Z
+T0235,36,Lake,2020-06-05,57,2025-03-31,Plus,Month-to-month,9700,Card,Fiber,127.2,2,0,3,3,0,,R235,2025-05-02T08:00:00Z
+T0737,43,Metro,2019-02-20,73,2025-03-31,Plus,24-month,8700,Automatic debit,Fiber,81,6,0,5,3,0,,R737,2025-05-02T08:00:00Z
+T0294,46,Highlands,2024-05-16,10,2025-03-31,Plus,Month-to-month,9600,Manual transfer,Fiber,135.7,6,0,4,3,0,,R294,2025-05-02T08:00:00Z
+T0867,78,Highlands,2018-01-18,86,2025-03-31,Standard,12-month,7400,Automatic debit,Fiber,126.5,2,0,4,4,0,,R867,2025-05-02T08:00:00Z
+T0612,59,Coastal,2018-04-09,83,2025-03-31,Standard,Month-to-month,6900,Manual transfer,Fiber,88.6,0,0,0,4,1,2025-04-05,R612,2025-05-02T08:00:00Z
+T0668,28,Central,2025-01-14,2,2025-03-31,Starter,Month-to-month,2900,Manual transfer,Mobile only,33.5,0,0,0,5,0,,R668,2025-05-02T08:00:00Z
+T0784,53,Coastal,2022-04-18,35,2025-03-31,Starter,Month-to-month,5100,Automatic debit,Fiber,23.1,0,0,0,4,0,,R784,2025-05-02T08:00:00Z
+T0839,36,Central,2017-05-05,94,2025-03-31,Starter,12-month,4400,Automatic debit,DSL,23.9,2,0,5,2,0,,R839,2025-05-02T08:00:00Z
+T0217,41,Lake,2020-06-04,57,2025-03-31,Standard,Month-to-month,6500,Manual transfer,Fiber,61.1,2,0,4,4,1,2025-04-17,D17,2025-05-02T08:00:00Z
+T0089,34,Metro,2022-12-25,27,2025-03-31,Starter,Month-to-month,USD 54.00,Automatic debit,Fiber,49.1,3,0,4,3,0,,R89,2025-05-02T08:00:00Z
+T0472,39,Lake,2024-10-03,5,2025-03-31,Standard,Month-to-month,5100,Card,Mobile only,53.6,0,0,0,5,0,,R472,2025-05-02T08:00:00Z
+T0119,54,Central,2023-02-14,25,2025-03-31,Starter,Month-to-month,4300,Automatic debit,DSL,14.1,0,0,0,4,Yes,2025-04-11,R119,2025-05-02T08:00:00Z
+T0370,37,Lake,2022-06-01,33,2025-03-31,Starter,24-month,3100,Automatic debit,DSL,58.5,3,0,1,5,0,,R370,2025-05-02T08:00:00Z
+T0542,26,Highlands,2025-02-09,1,2025-03-31,Starter,Month-to-month,4700,Card,Fiber,6,0,0,0,5,0,,R542,2025-05-02T08:00:00Z
+T0544,33,Highlands,2020-01-20,62,2025-03-31,Standard,Month-to-month,5200,Card,Mobile only,12.2,3,1,4,3,0,,R544,2025-05-02T08:00:00Z
+T0003,23,Highlands,2020-09-28,54,2025-03-31,Standard,24-month,5800,Manual transfer,Fiber,N/A,6,0,4,3,0,,R03,2025-05-02T08:00:00Z
+T0239,66,Coastal,2020-12-17,51,2025-03-31,Standard,Month-to-month,6500,Automatic debit,Fiber,33,4,0,1,4,1,2025-04-19,R239,2025-05-02T08:00:00Z
+T0383,37,Central,2025-03-25,0,2025-03-31,Standard,Month-to-month,5100,Manual transfer,Mobile only,25.4,2,2,5,3,0,,R383,2025-05-02T08:00:00Z
+T0747,61,Central,2017-05-11,94,2025-03-31,Standard,24-month,5800,Automatic debit,Fiber,46,2,0,3,3,0,,R747,2025-05-02T08:00:00Z
+T0342,59,Lake,2018-04-14,83,2025-03-31,Standard,12-month,6000,Card,DSL,38.3,0,0,0,5,0,,R342,2025-05-02T08:00:00Z
+T0723,39,Lake,2017-12-02,87,2025-03-31,Standard,12-month,5100,Automatic debit,Mobile only,19.1,4,3,2,3,0,,R723,2025-05-02T08:00:00Z
+T0753,42,Metro,2022-02-12,37,2025-03-31,Starter,24-month,2600,Card,Mobile only,29.8,2,0,0,5,0,,R753,2025-05-02T08:00:00Z
+T0982,58,Lake,2018-02-14,85,2025-03-31,Starter,12-month,4300,Automatic debit,Fiber,17.3,1,3,1,4,0,,R982,2025-05-02T08:00:00Z
+T0759,48,Metro,2025-01-15,2,2025-03-31,Starter,Month-to-month,3700,Automatic debit,Mobile only,30.2,3,0,4,4,1,2025-04-20,R759,2025-05-02T08:00:00Z
+T0303,45,Coastal,2018-07-13,80,2025-03-31,Standard,24-month,5200,Automatic debit,DSL,109.8,3,0,1,4,1,2025-04-21,R303,2025-05-02T08:00:00Z
+T0198,51,Coastal,2024-04-23,11,2025-03-31,Standard,12-month,6300,Automatic debit,Fiber,101.2,0,3,0,4,0,,R198,2025-05-02T08:00:00Z
+T0711,58,Highlands,2018-05-11,82,2025-03-31,Standard,12-month,6100,Automatic debit,Mobile only,42.9,6,0,4,2,0,,R711,2025-05-02T08:00:00Z
+T0654,43,Highlands,2019-03-18,72,2025-03-31,Starter,12-month,4400,Automatic debit,DSL,5.8,2,2,0,5,0,,R654,2025-05-02T08:00:00Z
+T0918,39,Central,2017-08-06,91,2025-03-31,Standard,12-month,7500,Automatic debit,Fiber,123.2,1,1,3,3,0,,R918,2025-05-02T08:00:00Z
+T0582,57,Lake,2025-01-27,2,2025-03-31,Standard,Month-to-month,6900,Automatic debit,Fiber,50.9,2,0,0,5,0,,R582,2025-05-02T08:00:00Z
+T0160,42,Highlands,2021-02-26,49,2025-03-31,Standard,12-month,7100,Card,Fiber,113.9,4,3,2,4,0,,R160,2025-05-02T08:00:00Z
+T0259,54,Lake,2023-01-23,26,2025-03-31,Standard,24-month,5100,Automatic debit,DSL,53.1,3,0,3,2,0,,R259,2025-05-02T08:00:00Z
+T0376,59,Central,2023-05-17,22,2025-03-31,Starter,24-month,4400,Automatic debit,Fiber,20.8,3,0,5,2,0,,R376,2025-05-02T08:00:00Z
+T0859,29,Metro,2020-11-02,52,2025-03-31,Standard,Month-to-month,5500,Automatic debit,DSL,95.8,4,1,0,3,0,,R859,2025-05-02T08:00:00Z
+T0623,24,Lake,2023-06-15,21,2025-03-31,Starter,12-month,4500,Card,DSL,40.8,1,2,3,3,0,,R623,2025-05-02T08:00:00Z
+T0783,60,Highlands,2022-09-17,30,2025-03-31,Standard,12-month,5800,Automatic debit,DSL,86.4,3,2,7,2,1,2025-04-17,R783,2025-05-02T08:00:00Z
+T0616,32,Highlands,2022-11-20,28,2025-03-31,Starter,Month-to-month,4400,Automatic debit,DSL,46.7,6,0,6,2,1,2025-04-06,R616,2025-05-02T08:00:00Z
+T0501,49,Coastal,2018-05-27,82,2025-03-31,Standard,Month-to-month,5100,Card,Mobile only,62.9,3,0,4,2,1,2025-04-14,R501,2025-05-02T08:00:00Z
+T0552,46,Highlands,2020-02-18,61,2025-03-31,Plus,12-month,8600,Automatic debit,DSL,170.1,4,0,0,4,0,,R552,2025-05-02T08:00:00Z
+T0662,38,Highlands,2018-03-12,84,2025-03-31,Standard,12-month,7200,Manual transfer,Fiber,25,2,0,0,5,0,,R662,2025-05-02T08:00:00Z
+T0975,48,Lake,2023-08-19,19,2025-03-31,Starter,Month-to-month,5200,Manual transfer,Fiber,70.9,0,0,1,3,0,,R975,2025-05-02T08:00:00Z
+T0927,41,Metro,2023-02-04,25,2025-03-31,Standard,Month-to-month,7300,Automatic debit,Fiber,90.3,2,0,4,3,1,2025-04-14,R927,2025-05-02T08:00:00Z
+T0105,35,Central,06/07/2024,9,2025-03-31,Plus,Month-to-month,9700,Automatic debit,Fiber,167.9,3,0,2,3,0,,R105,2025-05-02T08:00:00Z
+T0740,27,Highlands,2020-08-09,55,2025-03-31,Starter,Month-to-month,5300,Manual transfer,Fiber,10.5,0,1,0,3,0,,R740,2025-05-02T08:00:00Z
+T0291,40,Metro,2025-03-16,0,2025-03-31,Starter,Month-to-month,3300,Automatic debit,Mobile only,46.3,3,0,4,3,0,,R291,2025-05-02T08:00:00Z
+T0551,38,Metro,2020-01-28,62,2025-03-31,Starter,24-month,4000,Card,DSL,25.3,1,0,0,4,0,,R551,2025-05-02T08:00:00Z
+T0230,45,Lake,2022-06-25,33,2025-03-31,Standard,Month-to-month,6300,Card,DSL,77.7,3,0,2,4,0,,R230,2025-05-02T08:00:00Z
+T0957,24,Lake,2024-07-13,8,2025-03-31,Starter,12-month,5500,Automatic debit,Fiber,32.1,0,0,0,5,0,,R957,2025-05-02T08:00:00Z
+T0894,50,Lake,2024-07-01,8,2025-03-31,Starter,Month-to-month,5000,Automatic debit,Fiber,61.6,2,0,0,5,0,,R894,2025-05-02T08:00:00Z
+T0715,53,Metro,2017-04-15,95,2025-03-31,Standard,24-month,6400,Card,Fiber,24.9,2,0,1,4,0,,R715,2025-05-02T08:00:00Z
+T0537,53,Highlands,2024-12-20,3,2025-03-31,Starter,Month-to-month,4400,Automatic debit,Fiber,19.9,1,0,0,5,1,2025-04-26,R537,2025-05-02T08:00:00Z
+T0425,29,Highlands,2019-11-23,64,2025-03-31,Plus,12-month,9000,Card,DSL,192,5,0,2,3,0,,R425,2025-05-02T08:00:00Z
+T0165,54,Metro,2019-01-03,74,2025-03-31,Plus,24-month,8900,Automatic debit,Fiber,29.6,4,0,1,2,1,2025-04-06,R165,2025-05-02T08:00:00Z
+T0301,46,Central,2018-05-01,82,2025-03-31,Plus,12-month,9600,Automatic debit,Fiber,181.6,1,0,1,4,0,,R301,2025-05-02T08:00:00Z
+T0746,33,Highlands,2023-02-05,25,2025-03-31,Plus,12-month,8400,Card,DSL,152.5,2,0,3,4,0,,R746,2025-05-02T08:00:00Z
+T0950,57,Coastal,2020-08-02,55,2025-03-31,Standard,Month-to-month,5500,Automatic debit,DSL,21.8,1,0,4,3,0,,R950,2025-05-02T08:00:00Z
+T0670,55,Coastal,2022-06-16,33,2025-03-31,Starter,Month-to-month,5200,Manual transfer,Fiber,43.6,1,0,2,5,0,,R670,2025-05-02T08:00:00Z
+T0047,41,Central,2020-12-04,51,2025-03-31, STARTER ,12-month,5300,Automatic debit,Fiber,18.1,4,0,5,4,1,2025-04-11,R47,2025-05-02T08:00:00Z
+T0814,59,Lake,2024-01-07,14,2025-03-31,Starter,Month-to-month,3700,Automatic debit,DSL,31.9,4,0,0,4,0,,R814,2025-05-02T08:00:00Z
+T0153,29,Metro,2022-11-04,28,2025-03-31,Standard,12-month,6200,Card,DSL,47.8,2,0,6,3,1,2025-04-25,R153,2025-05-02T08:00:00Z
+T0961,38,Central,2023-05-04,22,2025-03-31,Standard,Month-to-month,4900,Manual transfer,Mobile only,6.3,2,0,0,5,0,,R961,2025-05-02T08:00:00Z
+T0573,22,Central,2022-05-20,34,2025-03-31,Starter,12-month,4000,Card,DSL,54.1,4,2,0,5,0,,R573,2025-05-02T08:00:00Z
+T0421,48,Coastal,2017-06-14,93,2025-03-31,Standard,Month-to-month,5000,Automatic debit,Mobile only,30.8,0,3,0,5,0,,R421,2025-05-02T08:00:00Z
+T0392,44,Highlands,2022-10-11,29,2025-03-31,Standard,Month-to-month,6100,Card,DSL,89.3,3,0,2,4,1,2025-04-12,R392,2025-05-02T08:00:00Z
+T0433,57,Lake,2018-06-16,81,2025-03-31,Standard,12-month,6300,Automatic debit,Fiber,7.2,3,0,0,5,0,,R433,2025-05-02T08:00:00Z
+T0634,48,Central,2024-12-26,3,2025-03-31,Starter,24-month,4900,Automatic debit,Fiber,48.7,2,0,5,3,0,,R634,2025-05-02T08:00:00Z
+T0134,51,Metro,2020-10-16,53,2025-03-31,Plus,Month-to-month,8900,Automatic debit,DSL,22.1 GB,3,0,5,3,0,,R134,2025-05-02T08:00:00Z
+T0252,24,Central,2018-07-06,80,2025-03-31,Standard,24-month,5300,Automatic debit,Mobile only,124.5,2,0,0,4,0,,R252,2025-05-02T08:00:00Z
+T0947,32,Lake,2020-09-13,54,2025-03-31,Standard,12-month,5400,Automatic debit,Mobile only,15.5,3,2,0,3,0,,R947,2025-05-02T08:00:00Z
+T0732,47,Highlands,2024-06-06,9,2025-03-31,Standard,Month-to-month,5100,Card,Mobile only,55.4,4,3,1,4,1,2025-04-12,R732,2025-05-02T08:00:00Z
+T0599,34,Highlands,2024-11-01,4,2025-03-31,Standard,Month-to-month,5700,Automatic debit,Mobile only,102.8,2,1,5,2,0,,R599,2025-05-02T08:00:00Z
+T0829,24,Metro,2025-01-10,2,2025-03-31,Starter,12-month,3600,Manual transfer,Mobile only,46.5,6,0,3,3,0,,R829,2025-05-02T08:00:00Z
+T0037,65,Highlands,2023-07-21,20,2025-03-31,Standard,24-month,5600,Automatic debit,Mobile only,75.8,2,0,5,2,0,,R37,2025-05-02T08:00:00Z
+T0144,41,Lake,2025-03-15,0,2025-03-31,Starter,Month-to-month,4500,Automatic debit,Fiber,13.6,0,2,0,4,0,,R144,2025-05-02T08:00:00Z
+T0706,69,Central,2024-01-11,14,2025-03-31,Starter,12-month,3900,Automatic debit,DSL,30.2,2,0,4,5,0,,R706,2025-05-02T08:00:00Z
+T0792,56,Metro,2024-11-09,4,2025-03-31,Standard,Month-to-month,6000,Card,Mobile only,108.4,0,0,0,5,0,,R792,2025-05-02T08:00:00Z
+T0197,54,Central,2022-08-22,31,2025-03-31,Standard,24-month,5500,Automatic debit,DSL,42.3,5,0,6,1,1,2025-04-15,R197,2025-05-02T08:00:00Z
+T0705,53,Highlands,2025-02-10,1,2025-03-31,Standard,Month-to-month,5900,Manual transfer,DSL,91.2,3,1,7,1,1,2025-04-13,R705,2025-05-02T08:00:00Z
+T0275,40,Highlands,2019-05-23,70,2025-03-31,Plus,24-month,8600,Card,Fiber,90.8,3,0,4,3,0,,R275,2025-05-02T08:00:00Z
+T0100,27,Highlands,2018-12-14,75,2025-03-31,Standard,Month-to-month,USD 56.00,Automatic debit,Mobile only,31,0,0,1,5,0,,R100,2025-05-02T08:00:00Z
+T0928,40,Highlands,2023-09-02,18,2025-03-31,Plus,12-month,9400,Card,Fiber,171.1,2,3,2,3,0,,R928,2025-05-02T08:00:00Z
+T0490,33,Metro,2023-09-25,18,2025-03-31,Starter,Month-to-month,3700,Manual transfer,DSL,40,1,2,2,4,0,,R490,2025-05-02T08:00:00Z
+T0130,47,Coastal,2022-01-03,38,2025-03-31,Plus,Month-to-month,9600,Manual transfer,Fiber,178.9 GB,4,0,2,4,1,2025-04-14,R130,2025-05-02T08:00:00Z
+T0071,50,Metro,2019-12-25,63,2025-03-31,Plus,24-month,8200, automatic debit ,Fiber,209.3,4,2,0,4,0,,R71,2025-05-02T08:00:00Z
+T0944,43,Central,2020-02-23,61,2025-03-31,Starter,12-month,3600,Manual transfer,DSL,39.1,2,3,3,3,1,2025-04-07,R944,2025-05-02T08:00:00Z
+T0741,23,Highlands,2023-05-17,22,2025-03-31,Standard,Month-to-month,4900,Manual transfer,Mobile only,28.4,0,0,1,3,0,,R741,2025-05-02T08:00:00Z
+T0986,67,Central,2023-12-21,15,2025-03-31,Plus,Month-to-month,9000,Card,DSL,178.1,1,1,0,4,1,2025-04-23,R986,2025-05-02T08:00:00Z
+T0432,54,Metro,2024-08-03,7,2025-03-31,Starter,Month-to-month,3700,Card,Mobile only,48.2,1,2,2,4,0,,R432,2025-05-02T08:00:00Z
+T0590,49,Central,2024-03-14,12,2025-03-31,Starter,Month-to-month,4600,Manual transfer,DSL,18.2,0,0,0,4,0,,R590,2025-05-02T08:00:00Z
+T0788,34,Lake,2018-12-05,75,2025-03-31,Plus,12-month,8300,Manual transfer,DSL,200.6,2,0,0,5,0,,R788,2025-05-02T08:00:00Z
+T0779,65,Metro,2020-07-16,56,2025-03-31,Standard,12-month,6200,Automatic debit,DSL,90.4,0,3,0,4,0,,R779,2025-05-02T08:00:00Z
+T0158,40,Lake,2024-03-23,12,2025-03-31,Standard,Month-to-month,6200,Automatic debit,DSL,55.1,0,1,0,5,0,,R158,2025-05-02T08:00:00Z
+T0348,30,Lake,2021-04-06,47,2025-03-31,Plus,12-month,9400,Card,Fiber,93.5,3,0,1,2,0,,R348,2025-05-02T08:00:00Z
+T0485,45,Highlands,2024-09-14,6,2025-03-31,Starter,Month-to-month,4700,Automatic debit,Fiber,12.7,0,0,0,4,0,,R485,2025-05-02T08:00:00Z
+T0276,53,Highlands,2022-09-17,30,2025-03-31,Plus,Month-to-month,9800,Manual transfer,Fiber,56.8,1,0,3,3,1,2025-04-07,R276,2025-05-02T08:00:00Z
+T0483,34,Coastal,2025-03-06,0,2025-03-31,Starter,12-month,5300,Card,Fiber,50.7,2,0,3,5,0,,R483,2025-05-02T08:00:00Z
+T0520,39,Central,2022-01-16,38,2025-03-31,Starter,Month-to-month,4800,Automatic debit,Fiber,16.4,3,0,5,3,1,2025-04-21,R520,2025-05-02T08:00:00Z
+T0936,48,Coastal,2024-10-09,5,2025-03-31,Starter,Month-to-month,5300,Automatic debit,Fiber,38.4,2,0,5,4,0,,R936,2025-05-02T08:00:00Z
+T0221,47,Coastal,2023-12-12,15,2025-03-31,Starter,Month-to-month,3700,Automatic debit,DSL,52.4,3,0,0,4,0,,R221,2025-05-02T08:00:00Z
+T0313,37,Metro,2025-03-21,0,2025-03-31,Standard,12-month,6700,Manual transfer,DSL,85.9,0,0,1,4,0,,R313,2025-05-02T08:00:00Z
+T0075,36,Coastal,2023-07-22,20,2025-03-31,Standard,12-month,5500, automatic debit ,DSL,101.7,0,0,0,5,0,,R75,2025-05-02T08:00:00Z
+T0232,41,Lake,2020-03-03,60,2025-03-31,Starter,24-month,3200,Automatic debit,DSL,13.9,5,0,1,4,0,,R232,2025-05-02T08:00:00Z
+T0828,80,Lake,2020-07-07,56,2025-03-31,Starter,Month-to-month,5400,Manual transfer,Fiber,7.8,2,2,1,4,0,,R828,2025-05-02T08:00:00Z
+T0215,50,Metro,2021-04-03,47,2025-03-31,Standard,Month-to-month,6700,Automatic debit,DSL,58.8,1,0,1,4,0,,R215,2025-05-02T08:00:00Z
+T0841,22,Coastal,2018-04-10,83,2025-03-31,Standard,Month-to-month,5900,Automatic debit,Mobile only,101.8,0,0,0,5,0,,R841,2025-05-02T08:00:00Z
+T0180,68,Metro,2023-06-17,21,2025-03-31,Plus,24-month,8500,Card,Fiber,155.2,0,0,2,4,0,,R180,2025-05-02T08:00:00Z
+T0830,67,Metro,2022-01-08,38,2025-03-31,Standard,Month-to-month,6100,Automatic debit,DSL,125.5,2,0,0,5,0,,R830,2025-05-02T08:00:00Z
+T0956,23,Central,2022-03-13,36,2025-03-31,Standard,Month-to-month,6600,Automatic debit,DSL,5.2,1,2,3,3,0,,R956,2025-05-02T08:00:00Z
+T0815,34,Central,2019-05-09,70,2025-03-31,Standard,Month-to-month,6600,Manual transfer,Fiber,24.4,1,0,0,5,0,,R815,2025-05-02T08:00:00Z
+T0120,59,Highlands,2025-01-15,2,2025-03-31,Standard,12-month,5900,Automatic debit,Mobile only,27.5,7,2,5,3,No,,R120,2025-05-02T08:00:00Z
+T0481,59,Metro,2019-08-25,67,2025-03-31,Starter,24-month,5000,Automatic debit,Fiber,64.6,6,0,5,1,1,2025-04-18,R481,2025-05-02T08:00:00Z
+T0707,35,Highlands,2019-11-03,64,2025-03-31,Starter,Month-to-month,4800,Manual transfer,Fiber,23.3,4,0,2,3,0,,R707,2025-05-02T08:00:00Z
+T0904,51,Coastal,2025-02-08,1,2025-03-31,Starter,Month-to-month,4000,Card,Mobile only,16.6,2,0,0,4,0,,R904,2025-05-02T08:00:00Z
+T0650,63,Lake,2018-11-02,76,2025-03-31,Plus,12-month,9600,Automatic debit,Fiber,168.8,2,0,4,3,0,,R650,2025-05-02T08:00:00Z
+T0143,62,Highlands,2020-05-10,58,2025-03-31,Standard,24-month,5500,Automatic debit,DSL,98.9,0,0,1,5,0,,R143,2025-05-02T08:00:00Z
+T0468,41,Central,2023-05-06,22,2025-03-31,Starter,12-month,4400,Card,Fiber,47,2,0,1,4,0,,R468,2025-05-02T08:00:00Z
+T0420,50,Metro,2024-08-18,7,2025-03-31,Standard,24-month,5900,Manual transfer,Fiber,39.6,5,0,3,4,0,,R420,2025-05-02T08:00:00Z
+T0652,58,Central,2025-02-17,1,2025-03-31,Standard,Month-to-month,6500,Card,DSL,31.4,1,0,0,4,0,,R652,2025-05-02T08:00:00Z
+T0850,48,Highlands,2022-08-04,31,2025-03-31,Standard,12-month,4900,Manual transfer,Mobile only,112.4,0,0,0,4,0,,R850,2025-05-02T08:00:00Z
+T0194,46,Highlands,2023-06-01,21,2025-03-31,Standard,Month-to-month,5900,Automatic debit,Mobile only,110.9,6,1,4,3,0,,R194,2025-05-02T08:00:00Z
+T0504,46,Highlands,2023-09-06,18,2025-03-31,Starter,24-month,4400,Automatic debit,Fiber,27.7,3,0,0,4,0,,R504,2025-05-02T08:00:00Z
+T0059,45,Lake,2018-07-19,80,2025-03-31,Starter,12-month,4500,Automatic debit,Fiber,42.1,2,0,1,4,0,,R59,2025-05-02T08:00:00Z
+T0345,54,Lake,2025-03-12,0,2025-03-31,Starter,Month-to-month,5000,Manual transfer,Fiber,14.9,3,0,1,4,0,,R345,2025-05-02T08:00:00Z
+T0311,60,Coastal,2018-10-06,77,2025-03-31,Standard,Month-to-month,5700,Card,DSL,106.3,3,1,7,1,0,,R311,2025-05-02T08:00:00Z
+T0700,68,Lake,2024-12-06,3,2025-03-31,Starter,Month-to-month,5000,Automatic debit,Fiber,72.6,4,0,0,5,1,2025-04-22,R700,2025-05-02T08:00:00Z
+T0909,31,Central,2023-01-12,26,2025-03-31,Plus,12-month,9400,Automatic debit,Fiber,174.3,4,0,3,3,0,,R909,2025-05-02T08:00:00Z
+T0679,51,Lake,2018-12-07,75,2025-03-31,Plus,12-month,9000,Automatic debit,DSL,143.8,0,0,1,5,0,,R679,2025-05-02T08:00:00Z
+T0366,42,Lake,2024-08-15,7,2025-03-31,Starter,Month-to-month,4500,Card,DSL,27.3,2,0,2,4,0,,R366,2025-05-02T08:00:00Z
+T0078,58,Coastal,2025-03-01,0,2025-03-31,Plus,12-month,9800, automatic debit ,Fiber,183.5,1,0,1,3,1,2025-04-03,R78,2025-05-02T08:00:00Z
+T0596,41,Lake,2019-01-26,74,2025-03-31,Starter,12-month,4600,Card,DSL,9.1,2,0,5,4,0,,R596,2025-05-02T08:00:00Z
+T0175,54,Highlands,2021-02-09,49,2025-03-31,Starter,12-month,4700,Automatic debit,DSL,58.6,3,0,1,4,0,,R175,2025-05-02T08:00:00Z
+T0126,58,Coastal,2017-09-06,90,2025-03-31,Starter,12-month,4600,Automatic debit,Fiber,65.3 GB,3,1,5,3,0,,R126,2025-05-02T08:00:00Z
+T0103,49,Metro,05/07/2020,58,2025-03-31,Starter,12-month,4500,Automatic debit,Fiber,49.8,4,0,0,4,0,,R103,2025-05-02T08:00:00Z
+T0430,41,Highlands,2018-07-10,80,2025-03-31,Standard,24-month,4900,Card,Mobile only,5.6,0,0,0,5,0,,R430,2025-05-02T08:00:00Z
+T0389,33,Metro,2022-12-12,27,2025-03-31,Plus,12-month,8600,Card,DSL,136.7,1,1,0,4,0,,R389,2025-05-02T08:00:00Z
+T0267,53,Central,2022-09-06,30,2025-03-31,Starter,12-month,3000,Automatic debit,Mobile only,52,2,0,2,3,0,,R267,2025-05-02T08:00:00Z
+T0627,46,Highlands,2022-02-12,37,2025-03-31,Standard,24-month,6300,Automatic debit,Fiber,36,1,0,1,4,0,,R627,2025-05-02T08:00:00Z
+T0253,33,Metro,2022-07-19,32,2025-03-31,Starter,Month-to-month,3500,Automatic debit,Mobile only,33,0,0,1,5,1,2025-04-25,R253,2025-05-02T08:00:00Z
+T0475,19,Highlands,2024-06-05,9,2025-03-31,Standard,12-month,5400,Automatic debit,Mobile only,79.3,0,0,2,5,0,,R475,2025-05-02T08:00:00Z
+T0921,42,Lake,2024-01-17,14,2025-03-31,Standard,Month-to-month,6400,Manual transfer,DSL,82,0,0,0,5,0,,R921,2025-05-02T08:00:00Z
+T0349,26,Coastal,2024-02-26,13,2025-03-31,Plus,24-month,9100,Card,Fiber,138.2,2,2,0,3,0,,R349,2025-05-02T08:00:00Z
+T0780,44,Metro,2019-09-03,66,2025-03-31,Starter,Month-to-month,4400,Automatic debit,DSL,32.7,0,0,1,4,0,,R780,2025-05-02T08:00:00Z
+T0094,48,Highlands,2022-04-24,35,2025-03-31,Standard,12-month,USD 55.00,Manual transfer,DSL,91.2,3,2,2,3,0,,R94,2025-05-02T08:00:00Z
+T0964,45,Central,2023-03-28,24,2025-03-31,Standard,12-month,5900,Card,DSL,40.1,0,0,0,5,0,,R964,2025-05-02T08:00:00Z
+T0603,35,Lake,2021-11-15,40,2025-03-31,Starter,12-month,4600,Automatic debit,Fiber,63.2,3,2,1,5,0,,R603,2025-05-02T08:00:00Z
+T0665,59,Highlands,2023-12-02,15,2025-03-31,Standard,24-month,5700,Automatic debit,DSL,97.5,2,2,4,4,0,,R665,2025-05-02T08:00:00Z
+T0396,43,Lake,2024-10-18,5,2025-03-31,Starter,Month-to-month,5000,Automatic debit,Fiber,57.5,3,0,3,2,1,2025-04-26,R396,2025-05-02T08:00:00Z
+T0058,32,Highlands,2024-02-21,13,2025-03-31, STANDARD ,Month-to-month,6700,Card,Fiber,93.1,4,0,0,3,0,,R58,2025-05-02T08:00:00Z
+T0020,42,Coastal,2025-03-14,0,2025-03-31,Starter,Month-to-month,4200,Manual transfer,DSL,58.9,1,0,2,unknown,0,,R20,2025-05-02T08:00:00Z
+T0079,57,Central,2021-07-22,44,2025-03-31,Standard,Month-to-month,6400, manual transfer ,Fiber,85.7,3,3,3,2,0,,R79,2025-05-02T08:00:00Z
+T0506,62,Central,2025-02-01,1,2025-03-31,Plus,24-month,7800,Card,DSL,69.2,0,0,1,5,0,,R506,2025-05-02T08:00:00Z
+T0648,53,Lake,2019-03-03,72,2025-03-31,Starter,Month-to-month,4400,Manual transfer,Fiber,6,1,1,4,3,1,2025-04-07,R648,2025-05-02T08:00:00Z
+T0064,33,Metro,2021-03-24,48,2025-03-31,Standard, 12-MONTH ,7100,Automatic debit,Fiber,70,5,0,1,3,0,,R64,2025-05-02T08:00:00Z
+T0347,63,Central,2024-09-26,6,2025-03-31,Standard,24-month,5000,Automatic debit,DSL,108.7,6,0,4,2,0,,R347,2025-05-02T08:00:00Z
+T0983,51,Metro,2022-04-14,35,2025-03-31,Standard,Month-to-month,5700,Manual transfer,DSL,28.6,0,1,0,3,0,,R983,2025-05-02T08:00:00Z
+T0210,49,Highlands,2022-03-28,36,2025-03-31,Plus,Month-to-month,9500,Card,Fiber,164.7,0,0,0,4,0,,D10,2025-05-02T08:00:00Z
+T0448,44,Metro,2023-05-19,22,2025-03-31,Standard,Month-to-month,6500,Automatic debit,Fiber,22.9,1,1,2,4,0,,R448,2025-05-02T08:00:00Z
+T0611,56,Lake,2024-04-27,11,2025-03-31,Standard,Month-to-month,5900,Manual transfer,DSL,77.1,0,1,1,4,0,,R611,2025-05-02T08:00:00Z
+T0869,67,Central,2022-12-07,27,2025-03-31,Starter,12-month,3700,Automatic debit,Mobile only,51.1,0,0,2,4,0,,R869,2025-05-02T08:00:00Z
+T0296,40,Central,2024-12-01,3,2025-03-31,Standard,12-month,7300,Automatic debit,Fiber,114.7,0,0,0,5,0,,R296,2025-05-02T08:00:00Z
+T0851,68,Lake,2024-08-27,7,2025-03-31,Starter,Month-to-month,4300,Manual transfer,DSL,61.4,0,2,0,5,0,,R851,2025-05-02T08:00:00Z
+T0319,42,Highlands,2025-01-20,2,2025-03-31,Starter,12-month,4700,Automatic debit,DSL,29,1,0,0,4,0,,R319,2025-05-02T08:00:00Z
+T0749,57,Coastal,2019-09-28,66,2025-03-31,Starter,12-month,4400,Automatic debit,Fiber,61.7,2,0,2,3,1,2025-04-21,R749,2025-05-02T08:00:00Z
+T0084,75,Highlands,2018-11-15,76,2025-03-31,Starter,12-month,USD 48.00,Card,Fiber,40.7,3,0,0,5,0,,R84,2025-05-02T08:00:00Z
+T0955,59,Highlands,2025-02-20,1,2025-03-31,Starter,24-month,3900,Automatic debit,Fiber,11.9,1,0,4,3,0,,R955,2025-05-02T08:00:00Z
+T0324,46,Highlands,2024-07-14,8,2025-03-31,Plus,Month-to-month,8900,Card,DSL,145.1,6,0,6,1,1,2025-04-24,R324,2025-05-02T08:00:00Z
+T0088,22,Central,2017-07-09,92,2025-03-31,Starter,12-month,USD 47.00,Card,DSL,31,3,0,7,3,1,2025-04-29,R88,2025-05-02T08:00:00Z
+T0803,53,Central,2024-07-25,8,2025-03-31,Plus,Month-to-month,9800,Manual transfer,Fiber,119.5,0,1,0,4,0,,R803,2025-05-02T08:00:00Z
+T0977,36,Highlands,2025-02-05,1,2025-03-31,Starter,Month-to-month,4400,Automatic debit,Fiber,39.4,1,2,0,4,0,,R977,2025-05-02T08:00:00Z
+T0589,49,Lake,2025-03-25,0,2025-03-31,Plus,Month-to-month,9800,Automatic debit,Fiber,94.6,1,0,1,2,1,2025-04-26,R589,2025-05-02T08:00:00Z
+T0149,36,Central,2019-07-17,68,2025-03-31,Starter,12-month,3100,Automatic debit,Mobile only,28.1,4,0,0,5,0,,R149,2025-05-02T08:00:00Z
+T0114,70,Highlands,01/01/2020,62,2025-03-31,Starter,24-month,4200,Automatic debit,Fiber,6.9,4,1,2,3,0,,R114,2025-05-02T08:00:00Z
+T0203,48,Lake,2023-12-07,15,2025-03-31,Starter,Month-to-month,3400,Manual transfer,Mobile only,33.8,2,3,5,5,0,,R203,2025-05-02T08:00:00Z
+T0427,43,Central,2024-04-13,11,2025-03-31,Standard,Month-to-month,6800,Automatic debit,Fiber,55.4,0,1,0,4,0,,R427,2025-05-02T08:00:00Z
+T0765,46,Highlands,2023-08-17,19,2025-03-31,Standard,Month-to-month,5600,Automatic debit,Mobile only,29.9,2,0,0,5,0,,R765,2025-05-02T08:00:00Z
+T0279,47,Coastal,2022-09-04,30,2025-03-31,Plus,Month-to-month,8500,Manual transfer,DSL,42.3,6,3,3,3,0,,R279,2025-05-02T08:00:00Z
+T0023,59,Lake,2017-09-08,90,2025-03-31,Starter,12-month,4500,Card,DSL,58,2,0,0, ,0,,R23,2025-05-02T08:00:00Z
+T0757,50,Central,2017-08-22,91,2025-03-31,Plus,24-month,7400,Manual transfer,DSL,120.3,4,0,4,3,0,,R757,2025-05-02T08:00:00Z
+T0293,48,Central,2019-12-04,63,2025-03-31,Starter,Month-to-month,3700,Manual transfer,DSL,50.3,0,0,0,5,0,,R293,2025-05-02T08:00:00Z
+T0225,53,Coastal,2024-01-09,14,2025-03-31,Starter,12-month,3900,Automatic debit,DSL,54.2,5,0,5,2,0,,R225,2025-05-02T08:00:00Z
+T0187,34,Lake,2024-06-04,9,2025-03-31,Standard,Month-to-month,5900,Card,Mobile only,9.3,0,0,0,5,1,2025-04-07,R187,2025-05-02T08:00:00Z
+T0743,53,Metro,2018-06-10,81,2025-03-31,Starter,24-month,3700,Manual transfer,DSL,66.4,5,0,4,3,1,2025-04-24,R743,2025-05-02T08:00:00Z
+T0734,51,Lake,2018-04-04,83,2025-03-31,Starter,Month-to-month,3700,Manual transfer,DSL,47.2,1,0,3,2,0,,R734,2025-05-02T08:00:00Z
+T0138,57,Central,2023-10-06,17,2025-03-31,Standard,12-month,7100,Automatic debit,Fiber,106.6,3,1,2,5,0,,R138,2025-05-02T08:00:00Z
+T0572,56,Central,2024-07-16,8,2025-03-31,Standard,Month-to-month,5500,Automatic debit,Mobile only,20.4,2,0,0,5,0,,R572,2025-05-02T08:00:00Z
+T0108,56,Central,12/12/2024,3,2025-03-31,Starter,Month-to-month,4200,Automatic debit,DSL,52.7,1,3,2,4,1,2025-04-26,R108,2025-05-02T08:00:00Z
+T0419,35,Highlands,2025-02-07,1,2025-03-31,Plus,Month-to-month,9100,Card,DSL,79.6,3,0,0,3,0,,R419,2025-05-02T08:00:00Z
+T0997,46,Highlands,2019-05-22,70,2025-03-31,Plus,12-month,8000,Card,DSL,120.2,5,0,2,3,0,,R997,2025-05-02T08:00:00Z
+T0278,45,Highlands,2020-02-19,61,2025-03-31,Standard,12-month,6400,Automatic debit,DSL,122.9,3,3,0,5,0,,R278,2025-05-02T08:00:00Z
+T0793,50,Central,2021-04-01,47,2025-03-31,Standard,24-month,5000,Card,DSL,94.2,3,0,7,3,0,,R793,2025-05-02T08:00:00Z
+T0969,49,Highlands,2021-10-13,41,2025-03-31,Standard,12-month,7300,Card,Fiber,31.5,2,0,5,4,0,,R969,2025-05-02T08:00:00Z
+T0196,59,Highlands,2020-08-02,55,2025-03-31,Starter,24-month,3100,Automatic debit,DSL,20.5,1,0,2,4,0,,R196,2025-05-02T08:00:00Z
+T0215,50,Metro,2021-04-03,47,2025-03-31,Standard,Month-to-month,6700,Automatic debit,DSL,58.8,1,0,1,4,0,,D15,2025-05-02T08:00:00Z
+T0453,30,Central,2021-04-17,47,2025-03-31,Starter,Month-to-month,4600,Automatic debit,DSL,34.2,0,0,0,4,1,2025-04-05,R453,2025-05-02T08:00:00Z
+T0898,19,Central,2021-07-03,44,2025-03-31,Plus,12-month,9400,Card,Fiber,129.5,3,0,0,3,0,,R898,2025-05-02T08:00:00Z
+T0888,59,Coastal,2025-03-24,0,2025-03-31,Standard,Month-to-month,5700,Automatic debit,DSL,43.1,3,2,0,5,0,,R888,2025-05-02T08:00:00Z
+T0865,56,Lake,2024-09-03,6,2025-03-31,Starter,12-month,4400,Automatic debit,DSL,45.3,4,0,6,2,0,,R865,2025-05-02T08:00:00Z
+T0667,45,Metro,2019-11-22,64,2025-03-31,Plus,Month-to-month,8000,Card,DSL,69.9,4,0,2,5,0,,R667,2025-05-02T08:00:00Z
+T0978,43,Central,2019-08-21,67,2025-03-31,Standard,24-month,6000,Automatic debit,Fiber,27.1,6,3,5,2,0,,R978,2025-05-02T08:00:00Z
+T0286,47,Coastal,2022-04-16,35,2025-03-31,Starter,12-month,5400,Automatic debit,Fiber,28.8,3,0,3,3,0,,R286,2025-05-02T08:00:00Z
+T0522,41,Highlands,2023-08-05,19,2025-03-31,Standard,12-month,6000,Automatic debit,DSL,51.2,1,0,0,5,1,2025-04-14,R522,2025-05-02T08:00:00Z
+T0312,61,Central,2023-02-22,25,2025-03-31,Standard,24-month,5500,Automatic debit,Mobile only,54.6,3,2,1,5,0,,R312,2025-05-02T08:00:00Z
+T0511,35,Highlands,2025-02-15,1,2025-03-31,Starter,24-month,3600,Automatic debit,DSL,66.3,2,0,5,2,1,2025-04-13,R511,2025-05-02T08:00:00Z
+T0132,69,Lake,2017-11-06,88,2025-03-31,Plus,Month-to-month,8100,Card,DSL,136.0 GB,0,0,0,5,0,,R132,2025-05-02T08:00:00Z
+T0497,65,Coastal,2018-03-21,84,2025-03-31,Starter,12-month,4900,Manual transfer,Fiber,29.4,3,0,0,5,0,,R497,2025-05-02T08:00:00Z
+T0204,63,Central,2019-01-24,74,2025-03-31,Plus,Month-to-month,9100,Card,DSL,180.4,1,1,0,5,0,,R204,2025-05-02T08:00:00Z
+T0661,45,Metro,2023-01-08,26,2025-03-31,Starter,12-month,4100,Card,DSL,47.6,4,1,6,1,0,,R661,2025-05-02T08:00:00Z
+T0831,32,Highlands,2019-06-02,69,2025-03-31,Plus,12-month,9400,Card,Fiber,56.7,1,0,0,5,0,,R831,2025-05-02T08:00:00Z
+T0234,43,Lake,2018-11-06,76,2025-03-31,Plus,24-month,9100,Card,Fiber,101.8,3,1,4,4,0,,R234,2025-05-02T08:00:00Z
+T0122,23,Lake,2024-02-10,13,2025-03-31,Starter,24-month,3600,Card,Mobile only,48.9,1,0,2,5,No,,R122,2025-05-02T08:00:00Z
+T0145,25,Central,2019-03-17,72,2025-03-31,Standard,Month-to-month,5700,Automatic debit,DSL,21.3,4,1,0,3,0,,R145,2025-05-02T08:00:00Z
+T0802,28,Central,2024-01-25,14,2025-03-31,Plus,Month-to-month,9700,Manual transfer,Fiber,206.1,3,1,5,1,0,,R802,2025-05-02T08:00:00Z
+T0304,40,Central,2024-01-26,14,2025-03-31,Standard,12-month,6500,Automatic debit,Fiber,127.9,3,0,0,4,0,,R304,2025-05-02T08:00:00Z
+T0382,35,Central,2022-06-23,33,2025-03-31,Standard,Month-to-month,7400,Automatic debit,Fiber,68.1,3,0,1,5,0,,R382,2025-05-02T08:00:00Z
+T0015,57,Highlands,2018-05-24,82,2025-03-31,Plus,Month-to-month,8800,Card,Fiber,6.3,3,0,0, ,0,,R15,2025-05-02T08:00:00Z
+T0553,46,Lake,2023-03-09,24,2025-03-31,Starter,12-month,4300,Automatic debit,DSL,20.6,1,0,1,4,0,,R553,2025-05-02T08:00:00Z
+T0556,42,Lake,2020-01-17,62,2025-03-31,Starter,24-month,3800,Automatic debit,DSL,24.7,5,0,7,2,0,,R556,2025-05-02T08:00:00Z
+T0987,58,Central,2024-07-14,8,2025-03-31,Plus,Month-to-month,9100,Card,DSL,194.2,2,0,4,4,1,2025-04-13,R987,2025-05-02T08:00:00Z
+T0664,50,Lake,2023-04-05,23,2025-03-31,Starter,Month-to-month,3700,Manual transfer,Mobile only,22.6,5,0,5,1,0,,R664,2025-05-02T08:00:00Z
+T0166,77,Highlands,2021-03-11,48,2025-03-31,Plus,Month-to-month,8300,Card,DSL,108,2,1,3,5,0,,R166,2025-05-02T08:00:00Z
+T0984,38,Coastal,2025-01-24,2,2025-03-31,Standard,Month-to-month,5000,Manual transfer,Mobile only,63.7,5,0,2,4,1,2025-04-16,R984,2025-05-02T08:00:00Z
+T0229,40,Coastal,2025-01-20,2,2025-03-31,Starter,Month-to-month,4500,Card,Fiber,63.9,3,0,5,2,1,2025-04-19,R229,2025-05-02T08:00:00Z
+T0946,55,Lake,2024-04-23,11,2025-03-31,Starter,Month-to-month,4300,Manual transfer,Fiber,50.4,2,1,3,4,0,,R946,2025-05-02T08:00:00Z
+T0321,52,Coastal,2024-09-04,6,2025-03-31,Standard,Month-to-month,6000,Manual transfer,DSL,40.7,5,0,1,4,0,,R321,2025-05-02T08:00:00Z
+T0361,48,Coastal,2024-09-01,6,2025-03-31,Plus,Month-to-month,9500,Manual transfer,Fiber,183.1,0,2,1,5,0,,R361,2025-05-02T08:00:00Z
+T0357,56,Metro,2022-11-19,28,2025-03-31,Plus,24-month,9300,Automatic debit,Fiber,105.6,4,0,1,4,0,,R357,2025-05-02T08:00:00Z
+T0541,71,Lake,2023-11-21,16,2025-03-31,Starter,Month-to-month,3700,Card,Mobile only,51.1,0,1,0,5,1,2025-04-03,R541,2025-05-02T08:00:00Z
+T0607,36,Metro,2022-11-05,28,2025-03-31,Plus,12-month,8900,Automatic debit,Fiber,100.1,6,0,4,1,0,,R607,2025-05-02T08:00:00Z
+T0423,55,Coastal,2020-03-27,60,2025-03-31,Starter,Month-to-month,4100,Manual transfer,Mobile only,43.2,5,0,4,2,1,2025-04-27,R423,2025-05-02T08:00:00Z
+T0643,38,Central,2020-08-15,55,2025-03-31,Standard,24-month,6700,Manual transfer,Fiber,98.1,4,1,1,4,0,,R643,2025-05-02T08:00:00Z
+T0699,47,Coastal,2023-07-24,20,2025-03-31,Standard,Month-to-month,5000,Manual transfer,Mobile only,97.7,0,1,0,3,0,,R699,2025-05-02T08:00:00Z
+T0102,43,Highlands,02/06/2025,1,2025-03-31,Standard,Month-to-month,6100,Manual transfer,Mobile only,72.4,6,2,5,1,1,2025-04-24,R102,2025-05-02T08:00:00Z
+T0591,64,Metro,2019-07-17,68,2025-03-31,Plus,Month-to-month,9600,Manual transfer,Fiber,7,6,2,5,2,1,2025-04-13,R591,2025-05-02T08:00:00Z
+T0608,40,Metro,2024-02-15,13,2025-03-31,Starter,Month-to-month,5400,Card,Fiber,70.3,1,3,1,4,0,,R608,2025-05-02T08:00:00Z
+T0876,46,Highlands,2025-02-24,1,2025-03-31,Standard,24-month,5300,Manual transfer,Mobile only,56.6,1,0,0,4,0,,R876,2025-05-02T08:00:00Z
+T0806,47,Highlands,2022-07-25,32,2025-03-31,Plus,Month-to-month,9700,Card,Fiber,167.9,2,0,0,4,0,,R806,2025-05-02T08:00:00Z
+T0077,44,Highlands,2017-06-27,93,2025-03-31,Plus,12-month,8500, manual transfer ,DSL,204,6,2,5,1,0,,R77,2025-05-02T08:00:00Z
+T0835,32,Central,2019-05-10,70,2025-03-31,Starter,12-month,4600,Automatic debit,Fiber,44.2,0,0,1,4,0,,R835,2025-05-02T08:00:00Z
+T0820,71,Coastal,2023-06-10,21,2025-03-31,Plus,24-month,8000,Automatic debit,DSL,205.4,0,0,1,5,0,,R820,2025-05-02T08:00:00Z
+T0754,48,Metro,2025-02-14,1,2025-03-31,Standard,Month-to-month,7100,Manual transfer,Fiber,121.3,5,3,4,3,1,2025-04-30,R754,2025-05-02T08:00:00Z
+T0605,48,Coastal,2024-03-17,12,2025-03-31,Standard,24-month,5300,Automatic debit,Mobile only,116.4,6,2,4,3,0,,R605,2025-05-02T08:00:00Z
+T0672,58,Metro,2024-11-03,4,2025-03-31,Standard,Month-to-month,5700,Automatic debit,Mobile only,62.5,3,0,2,3,1,2025-04-14,R672,2025-05-02T08:00:00Z
+T0004,31,Lake,2018-04-08,83,2025-03-31,Starter,24-month,3100,Automatic debit,DSL,N/A,3,0,1,5,0,,R04,2025-05-02T08:00:00Z
+T0569,56,Central,2020-01-16,62,2025-03-31,Starter,12-month,4600,Automatic debit,DSL,43.3,0,1,0,4,0,,R569,2025-05-02T08:00:00Z
+T0683,26,Coastal,2023-06-12,21,2025-03-31,Starter,Month-to-month,5000,Card,Fiber,26.1,4,0,0,5,1,2025-04-14,R683,2025-05-02T08:00:00Z
+T0962,39,Coastal,2024-02-08,13,2025-03-31,Starter,24-month,3400,Card,DSL,24.1,3,0,2,5,0,,R962,2025-05-02T08:00:00Z
+T0438,36,Lake,2023-11-20,16,2025-03-31,Standard,12-month,7100,Card,Fiber,62.1,3,0,3,3,1,2025-04-01,R438,2025-05-02T08:00:00Z
+T0945,50,Coastal,2025-03-06,0,2025-03-31,Starter,12-month,4400,Automatic debit,Fiber,14,3,1,0,3,0,,R945,2025-05-02T08:00:00Z
+T0952,53,Central,2025-02-16,1,2025-03-31,Standard,Month-to-month,5900,Manual transfer,DSL,84.9,2,2,3,3,1,2025-04-27,R952,2025-05-02T08:00:00Z
+T0877,56,Metro,2017-07-06,92,2025-03-31,Starter,Month-to-month,4400,Automatic debit,Fiber,19.7,5,0,4,1,1,2025-04-20,R877,2025-05-02T08:00:00Z
+T0864,38,Lake,2021-04-02,47,2025-03-31,Starter,Month-to-month,5400,Manual transfer,Fiber,34.1,1,3,2,3,0,,R864,2025-05-02T08:00:00Z
+T0159,36,Metro,2022-12-17,27,2025-03-31,Standard,12-month,6000,Automatic debit,Mobile only,101.1,2,2,5,3,1,2025-04-22,R159,2025-05-02T08:00:00Z
+T0505,59,Metro,2025-01-28,2,2025-03-31,Standard,Month-to-month,5000,Automatic debit,Mobile only,25.3,2,0,5,2,0,,R505,2025-05-02T08:00:00Z
+T0255,50,Highlands,2025-02-09,1,2025-03-31,Starter,Month-to-month,5300,Manual transfer,Fiber,37.9,0,0,1,5,1,2025-04-18,R255,2025-05-02T08:00:00Z
+T0172,62,Coastal,2024-10-22,5,2025-03-31,Starter,Month-to-month,3700,Card,Mobile only,45.8,0,0,0,5,0,,R172,2025-05-02T08:00:00Z
+T0704,65,Highlands,2018-03-13,84,2025-03-31,Starter,12-month,3600,Manual transfer,DSL,68.6,0,0,1,4,0,,R704,2025-05-02T08:00:00Z
+T0056,40,Lake,2023-12-03,15,2025-03-31, STANDARD ,Month-to-month,6400,Card,DSL,119.6,2,0,2,4,0,,R56,2025-05-02T08:00:00Z
+T0618,44,Lake,2019-02-10,73,2025-03-31,Standard,12-month,6900,Card,Fiber,55.9,4,0,1,3,0,,R618,2025-05-02T08:00:00Z
+T0899,18,Metro,2021-05-20,46,2025-03-31,Plus,Month-to-month,9000,Manual transfer,Fiber,43.9,1,0,1,3,1,2025-04-16,R899,2025-05-02T08:00:00Z
+T0730,57,Lake,2024-12-15,3,2025-03-31,Starter,24-month,4000,Automatic debit,DSL,19,3,0,5,2,1,2025-04-22,R730,2025-05-02T08:00:00Z
+T0148,46,Central,2022-03-05,36,2025-03-31,Plus,Month-to-month,8600,Card,DSL,17.5,1,0,0,4,0,,R148,2025-05-02T08:00:00Z
+T0162,21,Lake,2018-11-21,76,2025-03-31,Standard,Month-to-month,5400,Card,Mobile only,55.9,0,0,0,4,0,,R162,2025-05-02T08:00:00Z
+T0447,56,Central,2024-09-20,6,2025-03-31,Standard,Month-to-month,7200,Automatic debit,Fiber,23.8,5,1,1,4,0,,R447,2025-05-02T08:00:00Z
+T0598,48,Coastal,2023-12-26,15,2025-03-31,Starter,Month-to-month,3700,Card,DSL,37.3,1,3,3,4,0,,R598,2025-05-02T08:00:00Z
+T0072,43,Metro,2023-07-04,20,2025-03-31,Starter,12-month,4700, manual transfer ,DSL,72.8,1,1,2,4,0,,R72,2025-05-02T08:00:00Z
+T0216,18,Highlands,2024-12-25,3,2025-03-31,Standard,Month-to-month,5200,Manual transfer,Mobile only,18.1,0,2,1,4,0,,D16,2025-05-02T08:00:00Z
+T0289,47,Metro,2019-05-17,70,2025-03-31,Starter,Month-to-month,4400,Manual transfer,Fiber,47.9,1,3,1,5,0,,R289,2025-05-02T08:00:00Z
+T0771,63,Lake,2019-04-02,71,2025-03-31,Starter,12-month,3400,Card,Mobile only,63.1,1,0,1,3,0,,R771,2025-05-02T08:00:00Z
+T0855,24,Lake,2019-12-17,63,2025-03-31,Standard,24-month,5400,Automatic debit,Mobile only,128.7,3,2,3,3,0,,R855,2025-05-02T08:00:00Z
+T0533,44,Highlands,2023-07-13,20,2025-03-31,Starter,Month-to-month,4400,Card,Fiber,47.2,2,0,1,5,0,,R533,2025-05-02T08:00:00Z
+T0390,48,Metro,2024-07-22,8,2025-03-31,Standard,Month-to-month,6700,Automatic debit,Fiber,46.4,2,0,1,3,0,,R390,2025-05-02T08:00:00Z
+T0575,58,Central,2022-11-19,28,2025-03-31,Standard,12-month,5600,Automatic debit,DSL,70.8,0,0,1,5,0,,R575,2025-05-02T08:00:00Z
+T0751,52,Coastal,2019-11-24,64,2025-03-31,Plus,Month-to-month,8700,Card,DSL,40.4,3,0,1,4,0,,R751,2025-05-02T08:00:00Z
+T0943,39,Highlands,2017-10-20,89,2025-03-31,Standard,Month-to-month,5700,Manual transfer,DSL,24.4,3,3,6,2,1,2025-04-13,R943,2025-05-02T08:00:00Z
+T0029,40,Coastal,2017-11-10,88,2025-03-31,Starter,Month-to-month,4800,Manual transfer,Fiber,6.2,3,0,4, ,0,,R29,2025-05-02T08:00:00Z
+T0236,31,Lake,2020-05-12,58,2025-03-31,Standard,Month-to-month,5800,Card,DSL,72.5,0,1,1,4,0,,R236,2025-05-02T08:00:00Z
+T0068,34,Lake,2021-07-16,44,2025-03-31,Standard, MONTH-TO-MONTH ,6100,Card,Mobile only,73.9,2,0,2,4,1,2025-04-09,R68,2025-05-02T08:00:00Z
+T0117,44,Highlands,2018-01-25,86,2025-03-31,Starter,12-month,3700,Manual transfer,DSL,71.7,6,0,6,2,No,,R117,2025-05-02T08:00:00Z
+T0498,48,Highlands,2023-10-07,17,2025-03-31,Standard,12-month,6100,Card,Mobile only,121.3,0,0,0,5,0,,R498,2025-05-02T08:00:00Z
+T0509,48,Metro,2023-05-05,22,2025-03-31,Plus,Month-to-month,8700,Manual transfer,Fiber,191.2,5,0,4,3,1,2025-04-21,R509,2025-05-02T08:00:00Z
+T0416,44,Highlands,2018-06-06,81,2025-03-31,Starter,Month-to-month,4000,Automatic debit,DSL,8,3,0,4,2,1,2025-04-28,R416,2025-05-02T08:00:00Z
+T0763,43,Central,2024-12-06,3,2025-03-31,Starter,12-month,5300,Automatic debit,Fiber,62,0,0,0,4,0,,R763,2025-05-02T08:00:00Z
+T0651,57,Metro,2024-11-14,4,2025-03-31,Standard,Month-to-month,5700,Card,Mobile only,114.8,5,0,1,3,1,2025-04-26,R651,2025-05-02T08:00:00Z
+T0043,53,Lake,2020-12-09,51,2025-03-31, STARTER ,Month-to-month,3400,Automatic debit,Mobile only,71.8,3,0,5,2,1,2025-04-07,R43,2025-05-02T08:00:00Z
+T0796,33,Highlands,2020-09-18,54,2025-03-31,Plus,Month-to-month,9500,Automatic debit,Fiber,104.4,3,2,1,2,0,,R796,2025-05-02T08:00:00Z
+T0436,62,Highlands,2025-02-26,1,2025-03-31,Starter,24-month,4500,Automatic debit,Fiber,45.1,2,0,2,3,0,,R436,2025-05-02T08:00:00Z
+T0109,58,Coastal,10/16/2021,41,2025-03-31,Plus,Month-to-month,9500,Manual transfer,Fiber,135.6,2,3,3,4,0,,R109,2025-05-02T08:00:00Z
+T0241,38,Highlands,2021-12-04,39,2025-03-31,Standard,Month-to-month,5900,Automatic debit,Mobile only,24.9,2,0,0,5,0,,R241,2025-05-02T08:00:00Z
+T0446,59,Central,2018-06-17,81,2025-03-31,Plus,24-month,8300,Card,Fiber,57.2,0,0,0,5,0,,R446,2025-05-02T08:00:00Z
+T0393,53,Lake,2019-08-27,67,2025-03-31,Standard,24-month,5900,Manual transfer,Fiber,110.8,5,0,3,2,0,,R393,2025-05-02T08:00:00Z
+T0656,48,Coastal,2020-02-18,61,2025-03-31,Starter,24-month,3800,Manual transfer,Fiber,71.2,1,1,0,5,0,,R656,2025-05-02T08:00:00Z
+T0466,57,Central,2025-03-21,0,2025-03-31,Plus,Month-to-month,9000,Automatic debit,DSL,93.7,6,2,5,1,1,2025-04-11,R466,2025-05-02T08:00:00Z
+T0287,54,Metro,2024-11-28,4,2025-03-31,Starter,24-month,4100,Automatic debit,DSL,56.6,0,0,0,4,0,,R287,2025-05-02T08:00:00Z
+T0476,47,Lake,2024-07-27,8,2025-03-31,Standard,Month-to-month,6700,Automatic debit,Fiber,111.9,1,2,0,5,0,,R476,2025-05-02T08:00:00Z
+T0127,36,Central,2025-01-28,2,2025-03-31,Starter,Month-to-month,5100,Automatic debit,Fiber,32.6 GB,1,1,4,4,0,,R127,2025-05-02T08:00:00Z
+T0211,66,Central,2017-06-23,93,2025-03-31,Starter,Month-to-month,4700,Automatic debit,Fiber,57.4,0,0,0,5,0,,D11,2025-05-02T08:00:00Z
+T0405,60,Central,2023-06-01,21,2025-03-31,Plus,Month-to-month,8800,Automatic debit,Fiber,110.8,2,0,1,4,1,2025-04-02,R405,2025-05-02T08:00:00Z
+T0963,36,Central,2020-12-02,51,2025-03-31,Plus,24-month,9100,Manual transfer,Fiber,126.5,1,2,4,3,0,,R963,2025-05-02T08:00:00Z
+T0968,25,Lake,2023-02-07,25,2025-03-31,Plus,12-month,9800,Card,Fiber,8.1,2,3,0,5,1,2025-04-15,R968,2025-05-02T08:00:00Z
+T0249,38,Coastal,2019-03-03,72,2025-03-31,Starter,24-month,4900,Card,Fiber,39.4,1,0,2,5,0,,R249,2025-05-02T08:00:00Z
+T0449,53,Coastal,2024-12-06,3,2025-03-31,Plus,Month-to-month,9500,Manual transfer,Fiber,54.2,3,3,5,1,0,,R449,2025-05-02T08:00:00Z
+T0415,43,Central,2018-12-22,75,2025-03-31,Starter,Month-to-month,5200,Automatic debit,Fiber,36.4,4,0,5,2,1,2025-04-16,R415,2025-05-02T08:00:00Z
+T0669,59,Central,2022-01-04,38,2025-03-31,Standard,Month-to-month,4900,Automatic debit,Mobile only,52.9,4,0,2,4,0,,R669,2025-05-02T08:00:00Z
+T0070,51,Central,2021-01-10,50,2025-03-31,Starter, 24-MONTH ,2600,Automatic debit,Mobile only,19.3,0,0,0,5,0,,R70,2025-05-02T08:00:00Z
+T0658,42,Coastal,2020-08-22,55,2025-03-31,Starter,Month-to-month,4400,Manual transfer,Fiber,10,2,0,0,5,0,,R658,2025-05-02T08:00:00Z
+T0445,40,Metro,2024-08-03,7,2025-03-31,Standard,Month-to-month,7400,Card,Fiber,111.9,1,0,3,4,0,,R445,2025-05-02T08:00:00Z
+T0454,46,Lake,2019-06-15,69,2025-03-31,Starter,Month-to-month,4100,Card,Mobile only,7.2,5,0,2,3,0,,R454,2025-05-02T08:00:00Z
+T0813,22,Highlands,2022-02-10,37,2025-03-31,Starter,Month-to-month,5100,Manual transfer,Fiber,30,4,0,5,3,1,2025-04-26,R813,2025-05-02T08:00:00Z
+T0570,45,Metro,2018-04-04,83,2025-03-31,Standard,Month-to-month,6500,Manual transfer,Fiber,52.1,3,2,3,2,0,,R570,2025-05-02T08:00:00Z
+T0401,23,Lake,2025-01-21,2,2025-03-31,Standard,Month-to-month,7500,Automatic debit,Fiber,42.9,2,0,1,5,0,,R401,2025-05-02T08:00:00Z
+T0123,40,Metro,2022-06-27,33,2025-03-31,Starter,Month-to-month,4200,Manual transfer,DSL,70.6,1,1,1,5,No,,R123,2025-05-02T08:00:00Z
+T0529,52,Central,2022-11-18,28,2025-03-31,Plus,12-month,8900,Card,Fiber,202.1,1,0,4,4,0,,R529,2025-05-02T08:00:00Z
+T0624,68,Metro,2022-06-28,33,2025-03-31,Standard,Month-to-month,6900,Automatic debit,Fiber,21.6,0,0,0,4,0,,R624,2025-05-02T08:00:00Z
+T0092,52,Metro,2017-07-20,92,2025-03-31,Starter,12-month,USD 37.00,Automatic debit,DSL,49.7,4,0,0,4,0,,R92,2025-05-02T08:00:00Z
+T0462,70,Metro,2020-09-22,54,2025-03-31,Starter,12-month,4900,Automatic debit,Fiber,36.8,2,0,2,3,0,,R462,2025-05-02T08:00:00Z
+T0140,60,Metro,2020-10-21,53,2025-03-31,Starter,Month-to-month,3500,Manual transfer,DSL,53.8,4,2,5,2,1,2025-04-26,R140,2025-05-02T08:00:00Z
+T0133,46,Lake,2021-11-18,40,2025-03-31,Plus,24-month,7500,Automatic debit,DSL,105.4 GB,3,2,6,2,0,,R133,2025-05-02T08:00:00Z
+T0129,50,Lake,2023-10-08,17,2025-03-31,Standard,24-month,5200,Automatic debit,Mobile only,117.1 GB,3,0,2,3,0,,R129,2025-05-02T08:00:00Z
+T0244,37,Coastal,2024-12-21,3,2025-03-31,Plus,Month-to-month,9600,Card,Fiber,106.8,0,0,0,5,0,,R244,2025-05-02T08:00:00Z
+T0979,36,Highlands,2022-03-11,36,2025-03-31,Standard,Month-to-month,6600,Manual transfer,Fiber,121.7,2,0,2,3,0,,R979,2025-05-02T08:00:00Z
+T0649,19,Central,2018-01-09,86,2025-03-31,Standard,24-month,6600,Card,Fiber,37.7,3,1,0,3,0,,R649,2025-05-02T08:00:00Z
+T0804,44,Coastal,2020-08-27,55,2025-03-31,Starter,24-month,2700,Card,Mobile only,57.1,3,0,5,1,0,,R804,2025-05-02T08:00:00Z
+T0912,36,Lake,2025-03-12,0,2025-03-31,Standard,12-month,6100,Automatic debit,Mobile only,14.2,0,0,0,4,0,,R912,2025-05-02T08:00:00Z
+T0373,57,Central,2025-02-15,1,2025-03-31,Plus,Month-to-month,9700,Card,Fiber,56.9,2,0,1,4,1,2025-04-11,R373,2025-05-02T08:00:00Z
+T0316,58,Lake,2022-08-10,31,2025-03-31,Starter,12-month,3900,Automatic debit,DSL,63.1,2,0,0,3,0,,R316,2025-05-02T08:00:00Z
+T0030,33,Highlands,2025-01-12,2,2025-03-31,Plus,Month-to-month,9500,Card,Fiber,104.7,1,2,3,unknown,1,2025-04-15,R30,2025-05-02T08:00:00Z
+T0163,66,Coastal,2017-10-18,89,2025-03-31,Plus,24-month,9300,Automatic debit,Fiber,202.3,2,0,4,3,0,,R163,2025-05-02T08:00:00Z
+T0093,55,Central,2023-05-09,22,2025-03-31,Starter,Month-to-month,USD 38.00,Automatic debit,DSL,38.3,2,0,0,4,0,,R93,2025-05-02T08:00:00Z
+T0139,46,Lake,2021-08-26,43,2025-03-31,Standard,Month-to-month,6300,Manual transfer,Fiber,27.9,0,2,0,4,0,,R139,2025-05-02T08:00:00Z
+T0362,65,Lake,2019-06-15,69,2025-03-31,Plus,12-month,8900,Card,DSL,43.9,2,0,1,4,0,,R362,2025-05-02T08:00:00Z
+T0810,38,Lake,2018-12-04,75,2025-03-31,Plus,24-month,9400,Card,Fiber,12.1,5,0,2,2,0,,R810,2025-05-02T08:00:00Z
+T0750,69,Highlands,2018-04-28,83,2025-03-31,Plus,Month-to-month,9100,Automatic debit,DSL,113.3,4,1,6,2,1,2025-04-02,R750,2025-05-02T08:00:00Z
+T0190,44,Highlands,2023-06-12,21,2025-03-31,Starter,Month-to-month,4300,Card,Fiber,20.2,4,2,4,2,1,2025-04-26,R190,2025-05-02T08:00:00Z
+T0748,50,Highlands,2017-05-27,94,2025-03-31,Standard,Month-to-month,6600,Automatic debit,Fiber,67.6,1,0,0,4,0,,R748,2025-05-02T08:00:00Z
+T0407,59,Highlands,2022-11-27,28,2025-03-31,Standard,Month-to-month,5700,Automatic debit,DSL,85.1,3,0,3,2,0,,R407,2025-05-02T08:00:00Z
+T0698,56,Highlands,2022-11-05,28,2025-03-31,Standard,24-month,5000,Automatic debit,DSL,22.6,0,1,0,5,0,,R698,2025-05-02T08:00:00Z
+T0429,34,Coastal,2023-12-25,15,2025-03-31,Standard,Month-to-month,7200,Manual transfer,Fiber,15.9,4,1,3,5,0,,R429,2025-05-02T08:00:00Z
+T0005,35,Coastal,2023-02-10,25,2025-03-31,Standard,24-month,6000,Card,Fiber,N/A,4,0,2,2,0,,R05,2025-05-02T08:00:00Z
+T0391,62,Highlands,2023-08-27,19,2025-03-31,Standard,Month-to-month,5400,Automatic debit,Mobile only,118.9,2,0,3,4,1,2025-04-07,R391,2025-05-02T08:00:00Z
+T0547,35,Coastal,2021-03-27,48,2025-03-31,Plus,Month-to-month,8100,Automatic debit,DSL,115.6,1,0,3,3,0,,R547,2025-05-02T08:00:00Z
+T0188,39,Highlands,2025-02-05,1,2025-03-31,Standard,Month-to-month,6700,Manual transfer,DSL,119.6,1,0,3,3,1,2025-04-14,R188,2025-05-02T08:00:00Z
+T0212,47,Highlands,2024-04-19,11,2025-03-31,Starter,24-month,3000,Automatic debit,Mobile only,8.9,4,0,1,4,0,,R212,2025-05-02T08:00:00Z
+T0183,25,Lake,2021-01-09,50,2025-03-31,Starter,12-month,5500,Automatic debit,Fiber,64.2,1,1,2,5,0,,R183,2025-05-02T08:00:00Z
+T0884,59,Central,2023-02-28,25,2025-03-31,Plus,24-month,8400,Card,Fiber,9.8,4,0,1,5,0,,R884,2025-05-02T08:00:00Z
+T0548,55,Lake,2017-09-25,90,2025-03-31,Plus,Month-to-month,9200,Card,Fiber,96.6,1,2,0,5,0,,R548,2025-05-02T08:00:00Z
+T0583,41,Metro,2024-11-23,4,2025-03-31,Standard,Month-to-month,7300,Automatic debit,Fiber,122,2,1,3,4,0,,R583,2025-05-02T08:00:00Z
+T0976,59,Highlands,2019-07-23,68,2025-03-31,Standard,24-month,6000,Automatic debit,Fiber,43.8,0,0,0,5,0,,R976,2025-05-02T08:00:00Z
+T0518,44,Coastal,2021-02-20,49,2025-03-31,Standard,12-month,6400,Card,Fiber,83.8,0,1,0,5,0,,R518,2025-05-02T08:00:00Z
+T0107,62,Central,02/21/2021,49,2025-03-31,Starter,12-month,4700,Automatic debit,Fiber,12.3,4,0,0,5,0,,R107,2025-05-02T08:00:00Z
+T0619,36,Coastal,2019-11-06,64,2025-03-31,Starter,12-month,3500,Automatic debit,DSL,26.6,1,1,0,5,0,,R619,2025-05-02T08:00:00Z
+T0350,26,Central,2023-05-22,22,2025-03-31,Standard,12-month,5400,Automatic debit,Mobile only,121,0,0,0,5,0,,R350,2025-05-02T08:00:00Z
+T0256,37,Metro,2018-06-10,81,2025-03-31,Plus,24-month,8200,Manual transfer,DSL,183.1,1,0,3,5,0,,R256,2025-05-02T08:00:00Z
+T0195,60,Highlands,2024-09-09,6,2025-03-31,Standard,Month-to-month,5800,Automatic debit,Mobile only,76.5,5,2,4,3,0,,R195,2025-05-02T08:00:00Z
+T0285,66,Highlands,2020-08-14,55,2025-03-31,Standard,Month-to-month,6300,Automatic debit,Fiber,105.9,2,3,1,3,0,,R285,2025-05-02T08:00:00Z
+T0487,29,Coastal,2024-12-23,3,2025-03-31,Standard,12-month,6500,Manual transfer,Fiber,14.6,4,1,1,2,0,,R487,2025-05-02T08:00:00Z
+T0474,44,Central,2025-03-14,0,2025-03-31,Starter,Month-to-month,3700,Card,DSL,20.4,0,2,0,4,0,,R474,2025-05-02T08:00:00Z
+T0512,49,Coastal,2021-10-16,41,2025-03-31,Standard,Month-to-month,7400,Card,Fiber,55.4,2,1,0,4,0,,R512,2025-05-02T08:00:00Z
+T0549,51,Lake,2023-02-16,25,2025-03-31,Standard,Month-to-month,5100,Automatic debit,Mobile only,98.8,1,2,2,5,1,2025-04-07,R549,2025-05-02T08:00:00Z
+T0083,51,Central,2021-08-16,43,2025-03-31,Starter,12-month,USD 49.00,Card,Fiber,48,0,0,1,4,0,,R83,2025-05-02T08:00:00Z
+T0500,56,Central,2024-08-25,7,2025-03-31,Plus,Month-to-month,8300,Manual transfer,DSL,94.3,0,1,0,3,0,,R500,2025-05-02T08:00:00Z
+T0164,40,Highlands,2018-08-27,79,2025-03-31,Standard,Month-to-month,6000,Manual transfer,DSL,109.2,0,0,1,4,0,,R164,2025-05-02T08:00:00Z
+T0334,50,Metro,2025-01-05,2,2025-03-31,Starter,Month-to-month,3500,Automatic debit,Mobile only,13.2,2,0,5,2,1,2025-04-06,R334,2025-05-02T08:00:00Z
+T0535,52,Coastal,2017-05-27,94,2025-03-31,Standard,12-month,7300,Automatic debit,Fiber,24.7,4,1,1,2,1,2025-04-04,R535,2025-05-02T08:00:00Z
+T0524,48,Central,2025-03-22,0,2025-03-31,Starter,Month-to-month,5200,Automatic debit,Fiber,56.4,0,1,0,5,1,2025-04-02,R524,2025-05-02T08:00:00Z
+T0356,44,Metro,2023-05-14,22,2025-03-31,Plus,Month-to-month,9000,Automatic debit,DSL,213.3,1,0,0,4,0,,R356,2025-05-02T08:00:00Z
+T0031,41,Coastal,2019-08-01,67,2025-03-31,Starter,12-month,3000,Manual transfer,Mobile only,61.8,2,1,0, ,0,,R31,2025-05-02T08:00:00Z
+T0008,43,Highlands,2024-10-07,5,2025-03-31,Plus,Month-to-month,8200,Manual transfer,DSL,N/A,3,1,7,3,0,,R08,2025-05-02T08:00:00Z
+T0951,31,Lake,2020-12-20,51,2025-03-31,Starter,Month-to-month,4200,Automatic debit,DSL,43.5,1,0,0,4,0,,R951,2025-05-02T08:00:00Z
+T0403,49,Metro,2024-06-19,9,2025-03-31,Standard,24-month,6100,Automatic debit,DSL,8.2,0,1,0,3,0,,R403,2025-05-02T08:00:00Z
+T0543,44,Coastal,2025-03-25,0,2025-03-31,Starter,Month-to-month,3100,Automatic debit,Mobile only,41,0,0,2,5,0,,R543,2025-05-02T08:00:00Z
+T0358,52,Coastal,2024-11-08,4,2025-03-31,Standard,12-month,6700,Automatic debit,DSL,125.1,2,2,0,4,0,,R358,2025-05-02T08:00:00Z
+T0636,46,Highlands,2021-11-08,40,2025-03-31,Starter,Month-to-month,5000,Manual transfer,Fiber,69.7,4,0,5,1,0,,R636,2025-05-02T08:00:00Z
+T0880,45,Highlands,2025-03-08,0,2025-03-31,Starter,12-month,4900,Automatic debit,Fiber,54.2,1,0,1,5,0,,R880,2025-05-02T08:00:00Z
+T0550,57,Lake,2021-03-07,48,2025-03-31,Plus,24-month,9300,Automatic debit,Fiber,97.8,3,0,2,3,0,,R550,2025-05-02T08:00:00Z
+T0479,58,Lake,2024-07-15,8,2025-03-31,Standard,Month-to-month,6500,Automatic debit,DSL,95,3,1,0,5,0,,R479,2025-05-02T08:00:00Z
+T0260,42,Highlands,2018-08-27,79,2025-03-31,Starter,Month-to-month,3700,Manual transfer,DSL,24.1,0,2,0,5,0,,R260,2025-05-02T08:00:00Z
+T0422,33,Central,2020-06-11,57,2025-03-31,Standard,Month-to-month,6300,Manual transfer,Fiber,25.1,2,0,2,3,0,,R422,2025-05-02T08:00:00Z
+T0264,44,Metro,2017-11-25,88,2025-03-31,Standard,12-month,6600,Automatic debit,Fiber,104.5,4,0,1,4,1,2025-04-20,R264,2025-05-02T08:00:00Z
+T0363,59,Central,2022-11-20,28,2025-03-31,Standard,Month-to-month,5800,Automatic debit,DSL,51.5,2,1,6,2,1,2025-04-25,R363,2025-05-02T08:00:00Z
+T0016,41,Coastal,2021-04-21,47,2025-03-31,Starter,12-month,4300,Automatic debit,Fiber,25.9,0,0,0,unknown,0,,R16,2025-05-02T08:00:00Z
+T0769,44,Coastal,2020-11-22,52,2025-03-31,Starter,Month-to-month,4300,Manual transfer,Fiber,7,5,3,1,2,1,2025-04-02,R769,2025-05-02T08:00:00Z
+T0052,50,Central,2019-05-14,70,2025-03-31, PLUS ,12-month,9000,Automatic debit,Fiber,99.3,5,0,5,1,0,,R52,2025-05-02T08:00:00Z
+T0032,49,Central,2021-08-09,43,2025-03-31,Standard,24-month,5500,Automatic debit,DSL,113.1,3,0,2,unknown,0,,R32,2025-05-02T08:00:00Z
+T0224,50,Coastal,2024-04-02,11,2025-03-31,Standard,Month-to-month,5600,Manual transfer,DSL,36.6,0,0,0,5,0,,R224,2025-05-02T08:00:00Z
+T0735,71,Highlands,2022-07-19,32,2025-03-31,Starter,12-month,5000,Manual transfer,Fiber,37.8,5,2,4,2,0,,R735,2025-05-02T08:00:00Z
+T0308,59,Central,2025-01-21,2,2025-03-31,Standard,Month-to-month,6700,Automatic debit,DSL,130.9,1,0,2,4,0,,R308,2025-05-02T08:00:00Z
+T0398,53,Central,2024-09-20,6,2025-03-31,Standard,12-month,5800,Automatic debit,DSL,46,1,0,2,4,0,,R398,2025-05-02T08:00:00Z
+T0724,61,Coastal,2024-10-06,5,2025-03-31,Standard,Month-to-month,6100,Automatic debit,Mobile only,119.8,1,0,3,5,1,2025-04-30,R724,2025-05-02T08:00:00Z
+T0577,40,Coastal,2017-05-10,94,2025-03-31,Plus,12-month,8700,Automatic debit,DSL,137.7,3,0,7,2,0,,R577,2025-05-02T08:00:00Z
+T0601,30,Highlands,2020-10-07,53,2025-03-31,Standard,12-month,5100,Automatic debit,Mobile only,104.2,4,3,5,1,0,,R601,2025-05-02T08:00:00Z
+T0773,62,Coastal,2021-06-13,45,2025-03-31,Standard,12-month,5200,Automatic debit,Mobile only,61.5,1,0,0,3,0,,R773,2025-05-02T08:00:00Z
+T0875,39,Central,2023-03-26,24,2025-03-31,Standard,12-month,5700,Automatic debit,DSL,100.6,6,0,7,1,0,,R875,2025-05-02T08:00:00Z
+T0254,28,Coastal,2022-05-11,34,2025-03-31,Starter,12-month,3600,Automatic debit,DSL,33,2,0,5,2,0,,R254,2025-05-02T08:00:00Z
+T0246,54,Metro,2025-02-08,1,2025-03-31,Plus,Month-to-month,9800,Manual transfer,Fiber,99.7,0,1,0,4,1,2025-04-29,R246,2025-05-02T08:00:00Z
+T0216,18,Highlands,2024-12-25,3,2025-03-31,Standard,Month-to-month,5200,Manual transfer,Mobile only,18.1,0,2,1,4,0,,R216,2025-05-02T08:00:00Z
+T0578,34,Highlands,2020-07-04,56,2025-03-31,Starter,Month-to-month,4200,Automatic debit,DSL,61.7,5,3,2,2,1,2025-04-26,R578,2025-05-02T08:00:00Z
+T0691,37,Lake,2022-05-13,34,2025-03-31,Standard,12-month,4900,Automatic debit,Mobile only,46.7,5,0,5,2,0,,R691,2025-05-02T08:00:00Z
+T0593,37,Lake,2025-01-09,2,2025-03-31,Plus,12-month,8700,Manual transfer,Fiber,182.3,1,1,0,5,0,,R593,2025-05-02T08:00:00Z
+T0341,40,Metro,2022-12-06,27,2025-03-31,Plus,24-month,9200,Card,Fiber,197.3,1,1,1,4,0,,R341,2025-05-02T08:00:00Z
+T0113,49,Lake,02/18/2021,49,2025-03-31,Starter,Month-to-month,3500,Automatic debit,Mobile only,23.1,1,0,0,3,0,,R113,2025-05-02T08:00:00Z
+T0112,42,Coastal,07/12/2023,20,2025-03-31,Starter,12-month,4300,Automatic debit,Fiber,8.3,2,3,4,3,0,,R112,2025-05-02T08:00:00Z
+T0011,51,Central,2025-03-08,0,2025-03-31,Starter,12-month,4500,Automatic debit,Fiber,N/A,1,0,0,5,0,,R11,2025-05-02T08:00:00Z
+T0696,60,Highlands,2022-07-17,32,2025-03-31,Starter,12-month,3500,Automatic debit,DSL,60.2,0,1,0,5,0,,R696,2025-05-02T08:00:00Z
+T0525,62,Central,2020-03-27,60,2025-03-31,Plus,Month-to-month,8900,Automatic debit,Fiber,43.4,4,2,3,3,0,,R525,2025-05-02T08:00:00Z
+T0017,50,Lake,2024-06-25,9,2025-03-31,Standard,12-month,6400,Automatic debit,Fiber,128.8,4,0,2, ,1,2025-04-01,R17,2025-05-02T08:00:00Z
+T0065,34,Lake,2024-09-01,6,2025-03-31,Standard, MONTH-TO-MONTH ,5500,Automatic debit,Mobile only,76,2,3,3,3,1,2025-04-21,R65,2025-05-02T08:00:00Z
+T0827,58,Central,2022-09-19,30,2025-03-31,Plus,Month-to-month,8300,Manual transfer,DSL,43.1,4,0,3,3,1,2025-04-27,R827,2025-05-02T08:00:00Z
+T0206,46,Metro,2022-09-13,30,2025-03-31,Standard,12-month,5600,Automatic debit,Mobile only,94.9,1,2,3,3,0,,R206,2025-05-02T08:00:00Z
+T0692,40,Metro,2025-03-26,0,2025-03-31,Starter,12-month,3600,Automatic debit,DSL,19,4,0,1,4,0,,R692,2025-05-02T08:00:00Z
+T0331,18,Coastal,2023-06-24,21,2025-03-31,Starter,Month-to-month,4000,Manual transfer,Mobile only,47.6,1,0,3,2,0,,R331,2025-05-02T08:00:00Z
+T0417,49,Central,2020-04-17,59,2025-03-31,Standard,24-month,6500,Automatic debit,Fiber,46.2,1,0,4,3,0,,R417,2025-05-02T08:00:00Z
+T0776,45,Central,2025-03-04,0,2025-03-31,Starter,Month-to-month,5200,Automatic debit,Fiber,45.2,0,0,1,3,0,,R776,2025-05-02T08:00:00Z
+T0685,44,Central,2023-03-25,24,2025-03-31,Starter,Month-to-month,3200,Card,Mobile only,38.2,2,0,0,5,0,,R685,2025-05-02T08:00:00Z
+T0856,31,Lake,2024-07-18,8,2025-03-31,Standard,Month-to-month,6300,Manual transfer,DSL,52.7,1,1,3,4,0,,R856,2025-05-02T08:00:00Z
+T0702,37,Coastal,2024-07-13,8,2025-03-31,Standard,24-month,5900,Manual transfer,DSL,22.3,5,0,6,3,1,2025-04-28,R702,2025-05-02T08:00:00Z
+T0935,37,Coastal,2020-02-02,61,2025-03-31,Standard,Month-to-month,6200,Card,DSL,131,4,1,6,2,1,2025-04-29,R935,2025-05-02T08:00:00Z
+T0201,52,Coastal,2017-06-05,93,2025-03-31,Standard,24-month,6500,Automatic debit,Fiber,74.7,2,3,3,3,0,,R201,2025-05-02T08:00:00Z
+T0905,41,Coastal,2022-05-19,34,2025-03-31,Starter,24-month,4700,Card,Fiber,50.6,4,0,3,3,0,,R905,2025-05-02T08:00:00Z
+T0375,60,Lake,2020-10-12,53,2025-03-31,Plus,Month-to-month,9100,Manual transfer,DSL,146,0,1,0,4,0,,R375,2025-05-02T08:00:00Z
+T0463,30,Metro,2023-08-21,19,2025-03-31,Standard,Month-to-month,7500,Manual transfer,Fiber,43.9,4,0,1,4,0,,R463,2025-05-02T08:00:00Z
+T0515,46,Central,2024-11-03,4,2025-03-31,Starter,12-month,4400,Manual transfer,DSL,56.8,1,0,1,5,0,,R515,2025-05-02T08:00:00Z
+T0745,57,Highlands,2025-03-27,0,2025-03-31,Starter,Month-to-month,3500,Manual transfer,Mobile only,12.2,1,0,4,4,1,2025-04-04,R745,2025-05-02T08:00:00Z
+T0971,41,Metro,2018-04-15,83,2025-03-31,Standard,12-month,6500,Automatic debit,Fiber,95.8,0,0,0,5,0,,R971,2025-05-02T08:00:00Z
+T0034,54,Highlands,2020-03-02,60,2025-03-31,Standard,Month-to-month,6300,Automatic debit,Fiber,63.5,2,0,5,unknown,0,,R34,2025-05-02T08:00:00Z
+T0385,34,Coastal,2024-05-23,10,2025-03-31,Starter,24-month,3900,Automatic debit,Fiber,52.5,1,2,1,3,0,,R385,2025-05-02T08:00:00Z
+T0594,38,Highlands,2022-06-07,33,2025-03-31,Starter,Month-to-month,4400,Manual transfer,Fiber,11.1,4,0,3,3,0,,R594,2025-05-02T08:00:00Z
+T0728,48,Coastal,2024-08-18,7,2025-03-31,Plus,Month-to-month,8000,Card,DSL,176.9,2,0,0,4,0,,R728,2025-05-02T08:00:00Z
+T0010,64,Central,2024-10-04,5,2025-03-31,Starter,Month-to-month,3400,Manual transfer,Mobile only,N/A,2,2,2,4,0,,R10,2025-05-02T08:00:00Z
+T0834,68,Lake,2020-04-26,59,2025-03-31,Standard,Month-to-month,5800,Automatic debit,DSL,45.3,5,0,3,2,0,,R834,2025-05-02T08:00:00Z
+T0292,62,Highlands,2019-05-13,70,2025-03-31,Plus,24-month,8300,Automatic debit,DSL,88.4,4,0,0,4,0,,R292,2025-05-02T08:00:00Z
+T0655,65,Central,2023-05-24,22,2025-03-31,Standard,12-month,7500,Card,Fiber,32.7,5,0,5,2,1,2025-04-03,R655,2025-05-02T08:00:00Z
+T0840,30,Metro,2017-12-06,87,2025-03-31,Standard,12-month,5600,Manual transfer,DSL,17.6,1,0,0,5,0,,R840,2025-05-02T08:00:00Z
+T0953,36,Central,2017-10-09,89,2025-03-31,Standard,Month-to-month,5100,Card,Mobile only,39.8,0,0,0,5,0,,R953,2025-05-02T08:00:00Z
+T0315,42,Coastal,2024-05-25,10,2025-03-31,Starter,12-month,5300,Card,Fiber,53.2,2,0,5,3,0,,R315,2025-05-02T08:00:00Z
+T0729,58,Central,2017-05-18,94,2025-03-31,Standard,12-month,7400,Automatic debit,Fiber,16,0,0,1,5,0,,R729,2025-05-02T08:00:00Z
+T0787,37,Coastal,2023-02-02,25,2025-03-31,Standard,Month-to-month,7500,Manual transfer,Fiber,5.6,1,0,0,4,0,,R787,2025-05-02T08:00:00Z
+T0413,52,Highlands,2022-08-18,31,2025-03-31,Standard,12-month,5600,Card,Mobile only,64.3,2,0,2,4,0,,R413,2025-05-02T08:00:00Z
+T0632,65,Coastal,2017-08-19,91,2025-03-31,Standard,Month-to-month,5000,Card,Mobile only,35.4,0,0,0,4,0,,R632,2025-05-02T08:00:00Z
+T0200,61,Highlands,2018-03-13,84,2025-03-31,Plus,Month-to-month,9000,Manual transfer,Fiber,167.6,3,1,0,3,0,,R200,2025-05-02T08:00:00Z
+T0614,28,Central,2022-12-19,27,2025-03-31,Standard,Month-to-month,5900,Card,DSL,116.5,2,0,5,3,1,2025-04-19,R614,2025-05-02T08:00:00Z
+T0883,43,Metro,2018-10-02,77,2025-03-31,Plus,24-month,9000,Automatic debit,Fiber,98.3,2,2,5,4,0,,R883,2025-05-02T08:00:00Z
+T0302,34,Lake,2019-03-04,72,2025-03-31,Plus,12-month,9200,Automatic debit,Fiber,48,3,0,4,3,0,,H02,2025-05-01T08:00:00Z
+T0832,44,Central,2023-06-12,21,2025-03-31,Standard,12-month,5000,Automatic debit,Mobile only,108.3,1,0,3,4,0,,R832,2025-05-02T08:00:00Z
+T0585,34,Central,2025-03-26,0,2025-03-31,Standard,Month-to-month,5000,Automatic debit,Mobile only,99.2,5,1,5,1,0,,R585,2025-05-02T08:00:00Z
+T0673,52,Coastal,2019-12-26,63,2025-03-31,Standard,Month-to-month,6100,Manual transfer,Mobile only,46,2,2,4,4,0,,R673,2025-05-02T08:00:00Z
+T0929,59,Highlands,2020-06-07,57,2025-03-31,Standard,12-month,6700,Manual transfer,Fiber,21.5,2,3,2,3,0,,R929,2025-05-02T08:00:00Z
+T0693,70,Lake,2021-04-07,47,2025-03-31,Starter,24-month,5000,Automatic debit,Fiber,7.1,0,0,0,5,0,,R693,2025-05-02T08:00:00Z
+T0770,30,Lake,2021-03-24,48,2025-03-31,Starter,24-month,4500,Automatic debit,Fiber,41.4,4,0,3,2,1,2025-04-12,R770,2025-05-02T08:00:00Z
+T0930,61,Coastal,2020-12-15,51,2025-03-31,Starter,Month-to-month,4500,Manual transfer,DSL,32.2,5,0,3,2,0,,R930,2025-05-02T08:00:00Z
+T0297,46,Coastal,2020-04-22,59,2025-03-31,Standard,24-month,5800,Card,DSL,7.9,3,0,2,3,0,,R297,2025-05-02T08:00:00Z
+T0870,56,Highlands,2022-10-14,29,2025-03-31,Starter,24-month,4100,Manual transfer,DSL,57.1,2,0,2,5,0,,R870,2025-05-02T08:00:00Z
+T0503,67,Lake,2023-09-07,18,2025-03-31,Plus,24-month,9200,Card,Fiber,108,1,0,0,5,0,,R503,2025-05-02T08:00:00Z
+T0307,31,Metro,2017-11-22,88,2025-03-31,Standard,Month-to-month,7300,Automatic debit,Fiber,27,5,0,5,3,0,,R307,2025-05-02T08:00:00Z
+T0069,49,Central,2017-04-17,95,2025-03-31,Starter, 24-MONTH ,3500,Automatic debit,DSL,68.2,0,1,0,5,1,2025-04-10,R69,2025-05-02T08:00:00Z
+T0492,57,Highlands,2017-09-21,90,2025-03-31,Starter,Month-to-month,3100,Automatic debit,Mobile only,50.6,4,0,5,3,1,2025-04-18,R492,2025-05-02T08:00:00Z
+T0637,36,Highlands,2025-01-25,2,2025-03-31,Standard,Month-to-month,6800,Automatic debit,Fiber,96.7,1,3,1,4,0,,R637,2025-05-02T08:00:00Z
+T0697,62,Metro,2023-07-25,20,2025-03-31,Plus,12-month,9800,Automatic debit,Fiber,190.6,7,0,5,3,1,2025-04-07,R697,2025-05-02T08:00:00Z
+T0972,41,Lake,2020-02-19,61,2025-03-31,Starter,Month-to-month,4600,Automatic debit,DSL,19,1,3,3,3,0,,R972,2025-05-02T08:00:00Z
+T0719,21,Lake,2017-06-20,93,2025-03-31,Standard,Month-to-month,5900,Automatic debit,DSL,94,3,0,0,4,0,,R719,2025-05-02T08:00:00Z
+T0380,57,Coastal,2017-09-22,90,2025-03-31,Standard,Month-to-month,5500,Manual transfer,DSL,82.7,0,3,1,5,0,,R380,2025-05-02T08:00:00Z
+T0916,39,Highlands,2021-06-20,45,2025-03-31,Standard,Month-to-month,6400,Manual transfer,Fiber,105.6,0,0,1,4,0,,R916,2025-05-02T08:00:00Z
+T0478,29,Central,2018-11-24,76,2025-03-31,Starter,12-month,4900,Automatic debit,Fiber,65.2,0,2,2,4,0,,R478,2025-05-02T08:00:00Z
+T0758,57,Metro,2017-08-26,91,2025-03-31,Standard,24-month,4400,Card,Mobile only,68.7,4,0,0,3,0,,R758,2025-05-02T08:00:00Z
+T0082,48,Metro,2017-12-07,87,2025-03-31,Starter,Month-to-month,USD 42.00,Manual transfer,DSL,53.5,5,0,6,2,0,,R82,2025-05-02T08:00:00Z
+T0060,30,Lake,2023-01-22,26,2025-03-31,Standard,Month-to-month,7200,Automatic debit,Fiber,34,6,0,4,3,1,2025-04-27,R60,2025-05-02T08:00:00Z
+T0062,43,Central,2023-10-23,17,2025-03-31,Plus, 12-MONTH ,9100,Automatic debit,Fiber,68.1,0,0,0,5,0,,R62,2025-05-02T08:00:00Z
+T0678,54,Central,2020-02-07,61,2025-03-31,Starter,Month-to-month,3800,Automatic debit,DSL,31,5,1,7,3,1,2025-04-06,R678,2025-05-02T08:00:00Z
+T0791,50,Lake,2024-11-15,4,2025-03-31,Plus,Month-to-month,9200,Manual transfer,Fiber,131,2,0,1,5,0,,R791,2025-05-02T08:00:00Z
+T0151,28,Coastal,2022-05-15,34,2025-03-31,Starter,12-month,5500,Manual transfer,Fiber,51,2,2,2,3,0,,R151,2025-05-02T08:00:00Z
+T0862,38,Highlands,2024-08-28,7,2025-03-31,Standard,Month-to-month,6100,Automatic debit,DSL,56.3,5,0,7,1,1,2025-04-02,R862,2025-05-02T08:00:00Z
+T0878,51,Lake,2020-06-28,57,2025-03-31,Standard,Month-to-month,5300,Card,Mobile only,47.5,1,1,3,3,1,2025-04-22,R878,2025-05-02T08:00:00Z
+T0893,34,Coastal,2017-12-27,87,2025-03-31,Starter,12-month,4600,Automatic debit,Fiber,44.9,1,0,0,4,0,,R893,2025-05-02T08:00:00Z
+T0663,43,Lake,2021-01-08,50,2025-03-31,Standard,12-month,6500,Card,DSL,23.4,7,0,7,1,1,2025-04-08,R663,2025-05-02T08:00:00Z
+T0354,56,Coastal,2019-02-11,73,2025-03-31,Standard,12-month,6100,Card,Mobile only,62.1,3,0,0,2,0,,R354,2025-05-02T08:00:00Z
+T0409,18,Lake,2025-01-05,2,2025-03-31,Starter,Month-to-month,5200,Card,Fiber,8.9,0,3,0,3,0,,R409,2025-05-02T08:00:00Z
+T0744,58,Central,2023-02-18,25,2025-03-31,Standard,12-month,5000,Automatic debit,Mobile only,40,5,0,5,3,1,2025-04-07,R744,2025-05-02T08:00:00Z
+T0022,35,Lake,2024-12-18,3,2025-03-31,Standard,Month-to-month,5800,Automatic debit,DSL,86.1,6,2,6,unknown,1,2025-04-14,R22,2025-05-02T08:00:00Z
+T0346,79,Metro,2024-12-05,3,2025-03-31,Standard,Month-to-month,7100,Automatic debit,Fiber,44,5,2,5,2,1,2025-04-13,R346,2025-05-02T08:00:00Z
+T0442,51,Central,2017-10-17,89,2025-03-31,Starter,12-month,4700,Card,Fiber,49.3,1,0,3,4,0,,R442,2025-05-02T08:00:00Z
+T0990,54,Lake,2018-10-08,77,2025-03-31,Starter,24-month,4300,Card,Fiber,42.4,1,2,0,5,0,,R990,2025-05-02T08:00:00Z
+T0863,50,Metro,2024-09-12,6,2025-03-31,Standard,Month-to-month,5600,Manual transfer,Mobile only,10.1,1,2,1,4,0,,R863,2025-05-02T08:00:00Z
+T0021,65,Coastal,2021-02-12,49,2025-03-31,Standard,Month-to-month,5000,Automatic debit,Mobile only,115.9,1,0,2, ,0,,R21,2025-05-02T08:00:00Z
+T0531,60,Lake,2021-04-02,47,2025-03-31,Plus,Month-to-month,8200,Card,DSL,160.6,0,0,1,4,0,,R531,2025-05-02T08:00:00Z
+T0494,44,Lake,2023-11-13,16,2025-03-31,Starter,24-month,4000,Automatic debit,Fiber,39.4,2,2,5,2,1,2025-04-16,R494,2025-05-02T08:00:00Z
+T0933,43,Highlands,2021-06-27,45,2025-03-31,Starter,Month-to-month,4400,Manual transfer,DSL,16.2,1,0,2,4,0,,R933,2025-05-02T08:00:00Z
+T0709,38,Metro,2023-04-08,23,2025-03-31,Plus,12-month,9300,Automatic debit,Fiber,14.6,3,0,4,4,0,,R709,2025-05-02T08:00:00Z
+T0304,40,Central,2024-01-26,14,2025-03-31,Standard,12-month,6200,Automatic debit,Fiber,127.9,3,0,0,4,0,,H04,2025-05-01T08:00:00Z
+T0849,37,Metro,2023-09-16,18,2025-03-31,Plus,Month-to-month,8400,Automatic debit,DSL,62.7,0,1,0,5,0,,R849,2025-05-02T08:00:00Z
+T0514,49,Lake,2020-02-14,61,2025-03-31,Standard,Month-to-month,5900,Card,DSL,71.4,4,0,7,1,0,,R514,2025-05-02T08:00:00Z
+T0775,63,Metro,2023-09-01,18,2025-03-31,Standard,12-month,5300,Automatic debit,Mobile only,111.8,3,3,5,1,0,,R775,2025-05-02T08:00:00Z
+T0794,61,Lake,2019-01-06,74,2025-03-31,Standard,Month-to-month,6000,Card,Mobile only,52.2,4,2,5,1,1,2025-04-27,R794,2025-05-02T08:00:00Z
+T0568,33,Highlands,2025-03-17,0,2025-03-31,Plus,12-month,9400,Card,Fiber,68.2,0,0,0,4,0,,R568,2025-05-02T08:00:00Z
+T0954,21,Lake,2022-05-28,34,2025-03-31,Standard,Month-to-month,5200,Automatic debit,Mobile only,80.3,1,3,0,4,0,,R954,2025-05-02T08:00:00Z
+T0527,46,Lake,2024-04-05,11,2025-03-31,Standard,12-month,6000,Automatic debit,DSL,108.3,0,0,0,5,0,,R527,2025-05-02T08:00:00Z
+T0980,37,Highlands,2019-06-19,69,2025-03-31,Starter,Month-to-month,5500,Manual transfer,Fiber,13.6,1,0,2,2,0,,R980,2025-05-02T08:00:00Z
+T0039,46,Metro,2022-07-12,32,2025-03-31,Plus,24-month,9100,Automatic debit,Fiber,203.5,3,0,0,5,0,,R39,2025-05-02T08:00:00Z
+T0764,63,Lake,2020-12-08,51,2025-03-31,Starter,24-month,3500,Automatic debit,DSL,46.3,3,0,6,4,0,,R764,2025-05-02T08:00:00Z
+T0042,67,Coastal,2023-01-10,26,2025-03-31, PLUS ,24-month,9200,Manual transfer,Fiber,57.8,3,1,2,4,0,,R42,2025-05-02T08:00:00Z
+T0609,36,Highlands,2025-03-11,0,2025-03-31,Plus,24-month,8100,Card,DSL,178,1,0,2,4,0,,R609,2025-05-02T08:00:00Z
+T0301,46,Central,2018-05-01,82,2025-03-31,Plus,12-month,9300,Automatic debit,Fiber,181.6,1,0,1,4,0,,H01,2025-05-01T08:00:00Z
+T0817,42,Highlands,2024-10-23,5,2025-03-31,Plus,Month-to-month,8900,Automatic debit,DSL,48.4,4,3,2,2,1,2025-04-16,R817,2025-05-02T08:00:00Z
+T0528,57,Highlands,2018-08-18,79,2025-03-31,Starter,Month-to-month,5300,Automatic debit,Fiber,70.8,5,0,1,4,0,,R528,2025-05-02T08:00:00Z
+T0378,38,Lake,2024-11-08,4,2025-03-31,Starter,Month-to-month,4300,Manual transfer,DSL,30.1,0,1,0,4,0,,R378,2025-05-02T08:00:00Z
+T0530,32,Metro,2024-04-27,11,2025-03-31,Standard,Month-to-month,5500,Manual transfer,DSL,106.8,1,0,0,4,0,,R530,2025-05-02T08:00:00Z
+T0903,55,Lake,2024-11-11,4,2025-03-31,Plus,Month-to-month,8100,Automatic debit,DSL,24.4,2,0,4,2,0,,R903,2025-05-02T08:00:00Z
+T0657,61,Central,2024-08-11,7,2025-03-31,Standard,Month-to-month,5800,Automatic debit,Mobile only,94.7,2,0,4,3,1,2025-04-16,R657,2025-05-02T08:00:00Z
+T0026,25,Highlands,2024-10-19,5,2025-03-31,Starter,24-month,3800,Automatic debit,DSL,68.8,0,0,0,unknown,0,,R26,2025-05-02T08:00:00Z
+T0001,61,Coastal,2018-09-25,78,2025-03-31,Starter,Month-to-month,4700,Manual transfer,DSL,N/A,3,0,4,2,1,2025-04-08,R01,2025-05-02T08:00:00Z
+T0168,39,Lake,2022-12-17,27,2025-03-31,Standard,12-month,6700,Manual transfer,Fiber,108.3,1,2,0,5,0,,R168,2025-05-02T08:00:00Z
+T0306,40,Metro,2022-07-03,32,2025-03-31,Standard,Month-to-month,5600,Card,DSL,99.3,7,2,7,2,1,2025-04-14,R306,2025-05-02T08:00:00Z
+T0111,40,Metro,10/11/2024,5,2025-03-31,Starter,Month-to-month,5000,Card,Fiber,27.9,2,0,2,4,0,,R111,2025-05-02T08:00:00Z
+T0489,67,Highlands,2023-02-02,25,2025-03-31,Standard,Month-to-month,5700,Automatic debit,DSL,11.1,4,2,6,1,1,2025-04-02,R489,2025-05-02T08:00:00Z
+T0265,40,Coastal,2018-05-24,82,2025-03-31,Starter,24-month,4900,Card,Fiber,53.4,1,3,1,4,0,,R265,2025-05-02T08:00:00Z
+T0510,59,Coastal,2024-02-25,13,2025-03-31,Starter,Month-to-month,4300,Card,DSL,5.7,4,1,0,4,0,,R510,2025-05-02T08:00:00Z
+T0243,41,Central,2024-12-09,3,2025-03-31,Standard,Month-to-month,5700,Automatic debit,DSL,77.1,2,1,2,4,0,,R243,2025-05-02T08:00:00Z
+T0110,47,Highlands,06/24/2022,33,2025-03-31,Plus,12-month,9500,Automatic debit,Fiber,160.9,1,1,2,5,0,,R110,2025-05-02T08:00:00Z
+T0205,49,Lake,2018-12-07,75,2025-03-31,Standard,Month-to-month,6200,Manual transfer,DSL,36.2,3,2,6,1,1,2025-04-29,R205,2025-05-02T08:00:00Z
+T0540,65,Lake,2024-03-16,12,2025-03-31,Starter,Month-to-month,3700,Automatic debit,Mobile only,7.3,2,0,0,5,0,,R540,2025-05-02T08:00:00Z
+T0080,62,Highlands,2024-08-22,7,2025-03-31,Standard,Month-to-month,7400, automatic debit ,Fiber,98.8,0,0,0,5,0,,R80,2025-05-02T08:00:00Z
+T0451,73,Lake,2019-03-20,72,2025-03-31,Starter,Month-to-month,4100,Card,Mobile only,50.8,2,2,5,2,1,2025-04-27,R451,2025-05-02T08:00:00Z
+T0263,50,Central,2024-08-19,7,2025-03-31,Starter,Month-to-month,3500,Automatic debit,DSL,62,0,0,0,5,0,,R263,2025-05-02T08:00:00Z
+T0353,83,Highlands,2019-03-08,72,2025-03-31,Standard,Month-to-month,4900,Automatic debit,Mobile only,93.9,2,0,5,3,1,2025-04-12,R353,2025-05-02T08:00:00Z
+T0387,45,Highlands,2019-10-01,65,2025-03-31,Standard,12-month,5700,Automatic debit,DSL,96.6,1,0,0,5,0,,R387,2025-05-02T08:00:00Z
+T0154,45,Central,2019-12-27,63,2025-03-31,Starter,12-month,4500,Automatic debit,DSL,67.6,0,1,0,5,1,2025-04-04,R154,2025-05-02T08:00:00Z
+T0507,49,Lake,2022-04-09,35,2025-03-31,Standard,Month-to-month,6300,Automatic debit,DSL,101.6,3,0,0,5,0,,R507,2025-05-02T08:00:00Z
+T0053,43,Coastal,2021-09-06,42,2025-03-31, STARTER ,24-month,3500,Automatic debit,DSL,15.4,2,1,0,4,0,,R53,2025-05-02T08:00:00Z
+T0237,35,Central,2019-12-20,63,2025-03-31,Standard,24-month,6700,Card,Fiber,84.4,1,3,1,3,0,,R237,2025-05-02T08:00:00Z
+T0051,42,Highlands,2025-01-19,2,2025-03-31, STARTER ,Month-to-month,4700,Manual transfer,Fiber,22.6,1,0,0,5,0,,R51,2025-05-02T08:00:00Z
+T0496,49,Central,2022-04-06,35,2025-03-31,Standard,12-month,6100,Automatic debit,DSL,50.3,1,1,2,4,0,,R496,2025-05-02T08:00:00Z
+T0477,64,Coastal,2024-09-26,6,2025-03-31,Starter,Month-to-month,3200,Automatic debit,Mobile only,33.5,4,1,0,3,0,,R477,2025-05-02T08:00:00Z
+T0464,62,Highlands,2021-12-24,39,2025-03-31,Standard,Month-to-month,6000,Manual transfer,Mobile only,54.5,1,3,3,5,0,,R464,2025-05-02T08:00:00Z
+T0617,33,Coastal,2019-03-17,72,2025-03-31,Starter,Month-to-month,5500,Automatic debit,Fiber,33.3,4,3,1,3,0,,R617,2025-05-02T08:00:00Z
+T0778,24,Central,2020-12-22,51,2025-03-31,Standard,24-month,6600,Automatic debit,Fiber,92.6,0,2,0,5,1,2025-04-09,R778,2025-05-02T08:00:00Z
+T0597,33,Coastal,2024-06-25,9,2025-03-31,Starter,Month-to-month,4600,Automatic debit,DSL,72.8,6,0,3,3,0,,R597,2025-05-02T08:00:00Z
+T0150,37,Coastal,2022-03-25,36,2025-03-31,Standard,Month-to-month,6300,Manual transfer,DSL,110.9,0,2,0,5,0,,R150,2025-05-02T08:00:00Z
+T0638,45,Central,2020-05-15,58,2025-03-31,Standard,Month-to-month,6400,Manual transfer,DSL,25.9,6,2,6,1,0,,R638,2025-05-02T08:00:00Z
+T0602,49,Coastal,2019-09-19,66,2025-03-31,Starter,24-month,3400,Automatic debit,DSL,59.7,4,1,0,4,0,,R602,2025-05-02T08:00:00Z
+T0379,36,Central,2020-01-15,62,2025-03-31,Standard,12-month,7100,Automatic debit,Fiber,20.5,0,0,0,5,0,,R379,2025-05-02T08:00:00Z
+T0205,49,Lake,2018-12-07,75,2025-03-31,Standard,Month-to-month,6200,Manual transfer,DSL,36.2,3,2,6,1,1,2025-04-29,D05,2025-05-02T08:00:00Z
+T0018,39,Metro,2025-03-26,0,2025-03-31,Starter,Month-to-month,4900,Card,Fiber,29.2,1,0,3,unknown,0,,R18,2025-05-02T08:00:00Z
+T0516,32,Metro,2023-10-12,17,2025-03-31,Plus,24-month,8600,Automatic debit,Fiber,189.4,0,2,0,5,1,2025-04-30,R516,2025-05-02T08:00:00Z
+T0009,45,Coastal,2018-12-01,75,2025-03-31,Standard,Month-to-month,5600,Manual transfer,DSL,N/A,4,0,1,3,0,,R09,2025-05-02T08:00:00Z
+T0305,32,Metro,2018-05-10,82,2025-03-31,Starter,Month-to-month,3000,Manual transfer,Mobile only,15.4,3,2,3,4,1,2025-04-23,R305,2025-05-02T08:00:00Z
+T0604,45,Metro,2023-02-16,25,2025-03-31,Standard,24-month,6600,Automatic debit,Fiber,16.6,1,0,4,3,0,,R604,2025-05-02T08:00:00Z
+T0178,39,Lake,2024-08-18,7,2025-03-31,Starter,12-month,5400,Card,Fiber,7.1,0,0,0,3,0,,R178,2025-05-02T08:00:00Z
+T0214,56,Metro,2019-10-20,65,2025-03-31,Standard,Month-to-month,6000,Manual transfer,DSL,97.1,5,0,2,2,1,2025-04-08,R214,2025-05-02T08:00:00Z
+T0833,54,Highlands,2024-11-16,4,2025-03-31,Standard,12-month,6700,Card,DSL,105.2,2,1,4,2,0,,R833,2025-05-02T08:00:00Z
+T0558,49,Metro,2025-02-07,1,2025-03-31,Standard,Month-to-month,7000,Manual transfer,Fiber,28.8,0,3,1,5,1,2025-04-02,R558,2025-05-02T08:00:00Z
+T0399,49,Lake,2021-10-08,41,2025-03-31,Starter,12-month,3900,Automatic debit,DSL,23.6,3,3,1,4,0,,R399,2025-05-02T08:00:00Z
+T0755,36,Central,2018-06-17,81,2025-03-31,Standard,12-month,4900,Automatic debit,Mobile only,109.3,1,2,0,3,0,,R755,2025-05-02T08:00:00Z
+T0970,66,Lake,2023-04-20,23,2025-03-31,Standard,Month-to-month,6600,Card,DSL,127.7,1,0,3,4,0,,R970,2025-05-02T08:00:00Z
+T0125,54,Coastal,2022-04-23,35,2025-03-31,Plus,Month-to-month,8400,Manual transfer,DSL,136,2,0,2,3,No,,R125,2025-05-02T08:00:00Z
+T0766,69,Metro,2020-07-18,56,2025-03-31,Plus,12-month,9100,Card,DSL,126,4,0,7,2,0,,R766,2025-05-02T08:00:00Z
+T0513,27,Coastal,2024-03-08,12,2025-03-31,Standard,Month-to-month,6600,Manual transfer,DSL,38.3,5,3,6,2,1,2025-04-26,R513,2025-05-02T08:00:00Z
+T0795,33,Coastal,2019-11-01,64,2025-03-31,Plus,Month-to-month,8700,Automatic debit,Fiber,99.9,1,0,3,3,0,,R795,2025-05-02T08:00:00Z
+T0772,58,Metro,2025-01-19,2,2025-03-31,Standard,Month-to-month,6100,Manual transfer,Mobile only,88.3,6,0,5,3,0,,R772,2025-05-02T08:00:00Z
+T0251,18,Lake,2024-02-17,13,2025-03-31,Standard,Month-to-month,4900,Automatic debit,Mobile only,83.9,5,0,5,2,0,,R251,2025-05-02T08:00:00Z
+T0889,48,Central,2024-09-08,6,2025-03-31,Standard,Month-to-month,5800,Automatic debit,DSL,34.9,0,1,1,5,0,,R889,2025-05-02T08:00:00Z
+T0676,46,Metro,2020-06-26,57,2025-03-31,Plus,12-month,9800,Card,Fiber,74,1,3,3,5,0,,R676,2025-05-02T08:00:00Z
+T0564,30,Coastal,2024-04-12,11,2025-03-31,Starter,12-month,4500,Automatic debit,Fiber,72.3,0,0,0,5,0,,R564,2025-05-02T08:00:00Z
+T0816,22,Highlands,2021-07-19,44,2025-03-31,Standard,12-month,7100,Manual transfer,Fiber,82.9,3,0,3,3,1,2025-04-19,R816,2025-05-02T08:00:00Z
+T0426,67,Central,2024-12-15,3,2025-03-31,Standard,Month-to-month,5800,Card,Mobile only,43.4,4,1,1,4,0,,R426,2025-05-02T08:00:00Z
+T0006,60,Lake,2018-02-09,85,2025-03-31,Starter,12-month,3600,Card,DSL,N/A,2,0,0,3,0,,R06,2025-05-02T08:00:00Z
+T0284,41,Lake,2024-05-22,10,2025-03-31,Starter,Month-to-month,3900,Card,DSL,58.5,4,1,6,2,0,,R284,2025-05-02T08:00:00Z
+T0381,41,Central,2024-07-26,8,2025-03-31,Standard,Month-to-month,6100,Automatic debit,DSL,48.7,0,0,0,4,0,,R381,2025-05-02T08:00:00Z
+T0460,56,Highlands,2020-04-13,59,2025-03-31,Standard,12-month,6100,Automatic debit,DSL,39.5,1,1,1,4,0,,R460,2025-05-02T08:00:00Z
+T0852,48,Metro,2022-04-16,35,2025-03-31,Starter,Month-to-month,3700,Automatic debit,Mobile only,21.2,0,0,1,3,0,,R852,2025-05-02T08:00:00Z
+T0633,50,Highlands,2022-10-01,29,2025-03-31,Plus,24-month,7400,Manual transfer,DSL,210.3,1,1,4,4,0,,R633,2025-05-02T08:00:00Z
+T0996,56,Central,2018-04-11,83,2025-03-31,Standard,Month-to-month,6100,Automatic debit,Mobile only,69.5,2,0,0,5,0,,R996,2025-05-02T08:00:00Z
+T0066,47,Metro,2023-03-17,24,2025-03-31,Standard, 24-MONTH ,5000,Automatic debit,DSL,83.5,2,1,6,3,0,,R66,2025-05-02T08:00:00Z
+T0861,53,Coastal,2022-12-11,27,2025-03-31,Standard,12-month,6500,Automatic debit,Fiber,29,3,2,5,3,0,,R861,2025-05-02T08:00:00Z
+T0910,45,Central,2021-07-20,44,2025-03-31,Standard,12-month,6000,Card,Mobile only,54.3,3,0,5,3,0,,R910,2025-05-02T08:00:00Z
+T0282,52,Highlands,2020-06-12,57,2025-03-31,Starter,12-month,3500,Automatic debit,DSL,60,1,1,3,5,0,,R282,2025-05-02T08:00:00Z
+T0774,69,Central,2021-10-25,41,2025-03-31,Standard,Month-to-month,7200,Automatic debit,Fiber,10.7,4,2,0,5,0,,R774,2025-05-02T08:00:00Z
+T0738,54,Lake,2017-05-05,94,2025-03-31,Standard,Month-to-month,6200,Manual transfer,DSL,33.2,1,0,0,4,0,,R738,2025-05-02T08:00:00Z
+T0914,64,Highlands,2020-11-19,52,2025-03-31,Standard,12-month,6000,Automatic debit,Mobile only,80.8,4,0,1,2,0,,R914,2025-05-02T08:00:00Z
+T0240,62,Central,2024-01-27,14,2025-03-31,Standard,Month-to-month,6900,Manual transfer,Fiber,6.9,0,3,0,5,0,,R240,2025-05-02T08:00:00Z
+T0886,54,Metro,2022-07-05,32,2025-03-31,Starter,12-month,4500,Automatic debit,DSL,70.7,2,0,3,2,0,,R886,2025-05-02T08:00:00Z
+T0081,43,Highlands,2024-03-03,12,2025-03-31,Standard,24-month,USD 55.00,Card,Mobile only,14.5,2,0,4,3,0,,R81,2025-05-02T08:00:00Z
+T0836,55,Lake,2023-11-21,16,2025-03-31,Standard,24-month,6200,Automatic debit,DSL,36.4,2,0,1,5,0,,R836,2025-05-02T08:00:00Z
+T0819,42,Central,2024-07-28,8,2025-03-31,Starter,Month-to-month,5500,Card,Fiber,41.2,0,0,0,5,0,,R819,2025-05-02T08:00:00Z
+T0917,61,Metro,2021-06-18,45,2025-03-31,Plus,24-month,9000,Card,Fiber,135.9,0,0,0,5,0,,R917,2025-05-02T08:00:00Z
+T0726,28,Highlands,2019-12-09,63,2025-03-31,Standard,Month-to-month,6300,Manual transfer,Fiber,128,4,0,3,2,1,2025-04-26,R726,2025-05-02T08:00:00Z
+T0002,38,Lake,2025-01-09,2,2025-03-31,Plus,Month-to-month,8900,Card,Fiber,N/A,1,0,3,4,0,,R02,2025-05-02T08:00:00Z
+T0310,60,Central,2024-03-26,12,2025-03-31,Plus,24-month,8200,Automatic debit,DSL,71,4,0,0,3,1,2025-04-27,R310,2025-05-02T08:00:00Z
+T0013,49,Metro,2025-02-07,1,2025-03-31,Starter,Month-to-month,4700,Card,Fiber,33.1,3,0,0, ,0,,R13,2025-05-02T08:00:00Z
+T0314,46,Metro,2024-11-15,4,2025-03-31,Standard,Month-to-month,5800,Automatic debit,DSL,78.5,4,0,3,1,1,2025-04-17,R314,2025-05-02T08:00:00Z
+T0182,48,Metro,2024-06-05,9,2025-03-31,Standard,12-month,5800,Automatic debit,Mobile only,83.1,6,0,5,1,1,2025-04-16,R182,2025-05-02T08:00:00Z
+T0367,44,Metro,2019-08-28,67,2025-03-31,Standard,12-month,7100,Automatic debit,Fiber,122.8,3,1,4,4,0,,R367,2025-05-02T08:00:00Z
+T0534,31,Lake,2023-12-08,15,2025-03-31,Standard,12-month,6800,Automatic debit,Fiber,31.4,2,3,5,3,0,,R534,2025-05-02T08:00:00Z
+T0057,41,Metro,2018-01-26,86,2025-03-31, STANDARD ,12-month,6400,Automatic debit,Fiber,20.3,1,0,0,4,0,,R57,2025-05-02T08:00:00Z
+T0355,68,Highlands,2023-12-23,15,2025-03-31,Plus,24-month,8900,Automatic debit,Fiber,140.4,4,0,5,3,1,2025-04-30,R355,2025-05-02T08:00:00Z
+T0857,58,Central,2019-06-22,69,2025-03-31,Starter,24-month,3400,Automatic debit,DSL,26.2,3,0,1,3,0,,R857,2025-05-02T08:00:00Z
+T0718,70,Central,2021-08-15,43,2025-03-31,Starter,Month-to-month,4000,Manual transfer,Mobile only,23.2,1,1,0,5,0,,R718,2025-05-02T08:00:00Z
+T0809,18,Central,2024-06-07,9,2025-03-31,Standard,Month-to-month,5700,Card,Mobile only,92.7,2,0,2,3,1,2025-04-27,R809,2025-05-02T08:00:00Z
+T0206,46,Metro,2022-09-13,30,2025-03-31,Standard,12-month,5600,Automatic debit,Mobile only,94.9,1,2,3,3,0,,D06,2025-05-02T08:00:00Z
+T0681,64,Lake,2021-01-15,50,2025-03-31,Starter,12-month,4100,Automatic debit,Mobile only,7.1,5,2,4,1,0,,R681,2025-05-02T08:00:00Z
+T0566,49,Metro,2018-04-22,83,2025-03-31,Plus,Month-to-month,9100,Automatic debit,DSL,91.4,2,0,1,3,1,2025-04-21,R566,2025-05-02T08:00:00Z
+T0219,55,Central,2018-06-10,81,2025-03-31,Plus,Month-to-month,8900,Automatic debit,DSL,117.9,5,1,1,5,0,,R219,2025-05-02T08:00:00Z
+T0675,65,Central,2021-08-13,43,2025-03-31,Plus,Month-to-month,9800,Manual transfer,Fiber,51.7,2,0,0,3,0,,R675,2025-05-02T08:00:00Z
+T0499,35,Lake,2024-07-28,8,2025-03-31,Standard,12-month,7200,Card,Fiber,80.8,0,0,0,5,0,,R499,2025-05-02T08:00:00Z
+T0025,60,Coastal,2025-03-27,0,2025-03-31,Standard,Month-to-month,4900,Manual transfer,Mobile only,104.7,1,0,3, ,1,2025-04-20,R25,2025-05-02T08:00:00Z
+T0257,62,Central,2023-07-16,20,2025-03-31,Starter,24-month,4100,Card,Fiber,28.4,1,0,0,5,0,,R257,2025-05-02T08:00:00Z
+T0493,50,Coastal,2025-02-19,1,2025-03-31,Plus,Month-to-month,9700,Automatic debit,Fiber,191.8,5,0,4,2,1,2025-04-27,R493,2025-05-02T08:00:00Z
+T0488,25,Highlands,2024-05-25,10,2025-03-31,Plus,Month-to-month,8200,Manual transfer,DSL,97.4,2,2,2,4,0,,R488,2025-05-02T08:00:00Z
+T0842,60,Highlands,2023-10-17,17,2025-03-31,Standard,12-month,7400,Card,Fiber,124.7,1,0,2,4,0,,R842,2025-05-02T08:00:00Z
+T0536,70,Lake,2025-01-06,2,2025-03-31,Standard,Month-to-month,6700,Card,DSL,107,4,0,2,4,0,,R536,2025-05-02T08:00:00Z
+T0329,47,Lake,2018-05-02,82,2025-03-31,Plus,24-month,9400,Automatic debit,Fiber,42.9,0,0,0,5,0,,R329,2025-05-02T08:00:00Z
+T0768,59,Lake,2019-03-04,72,2025-03-31,Starter,24-month,4100,Card,DSL,49.5,3,0,0,3,0,,R768,2025-05-02T08:00:00Z
+T0710,66,Metro,2020-02-01,61,2025-03-31,Plus,Month-to-month,9900,Automatic debit,Fiber,145.8,1,0,1,5,0,,R710,2025-05-02T08:00:00Z
+T0049,25,Coastal,2022-12-22,27,2025-03-31, STANDARD ,12-month,7300,Automatic debit,Fiber,104.2,3,0,2,4,1,2025-04-02,R49,2025-05-02T08:00:00Z
+T0824,40,Highlands,2020-12-28,51,2025-03-31,Plus,12-month,9100,Manual transfer,DSL,65,1,0,1,2,0,,R824,2025-05-02T08:00:00Z
+T0562,47,Highlands,2021-06-26,45,2025-03-31,Standard,12-month,6000,Automatic debit,DSL,47.9,1,3,1,4,0,,R562,2025-05-02T08:00:00Z
+T0592,52,Highlands,2023-11-27,16,2025-03-31,Standard,12-month,6700,Automatic debit,DSL,102.3,0,3,0,5,0,,R592,2025-05-02T08:00:00Z
+T0302,34,Lake,2019-03-04,72,2025-03-31,Plus,12-month,9500,Automatic debit,Fiber,48,3,0,4,3,0,,R302,2025-05-02T08:00:00Z
+T0173,55,Coastal,2023-04-08,23,2025-03-31,Starter,12-month,4000,Automatic debit,DSL,57.5,3,0,2,3,0,,R173,2025-05-02T08:00:00Z
+T0680,32,Central,2024-03-05,12,2025-03-31,Standard,Month-to-month,5800,Card,DSL,78.7,1,0,0,3,0,,R680,2025-05-02T08:00:00Z
+T0099,44,Metro,2022-01-06,38,2025-03-31,Standard,12-month,USD 59.00,Automatic debit,DSL,83.9,3,0,4,4,0,,R99,2025-05-02T08:00:00Z
+T0967,54,Central,2020-09-11,54,2025-03-31,Standard,Month-to-month,5900,Manual transfer,DSL,13,3,3,7,2,1,2025-04-02,R967,2025-05-02T08:00:00Z
+T0465,59,Coastal,2024-11-09,4,2025-03-31,Plus,Month-to-month,8200,Automatic debit,DSL,203.8,2,0,6,3,1,2025-04-24,R465,2025-05-02T08:00:00Z
+T0408,31,Metro,2017-11-24,88,2025-03-31,Starter,12-month,3500,Automatic debit,DSL,60.2,0,0,0,5,0,,R408,2025-05-02T08:00:00Z
+T0412,45,Metro,2024-08-05,7,2025-03-31,Standard,Month-to-month,6000,Manual transfer,Mobile only,13.7,0,0,1,5,0,,R412,2025-05-02T08:00:00Z
+T0554,70,Highlands,2025-03-26,0,2025-03-31,Starter,Month-to-month,5500,Automatic debit,Fiber,46.7,2,0,3,4,0,,R554,2025-05-02T08:00:00Z
+T0157,38,Metro,2020-09-06,54,2025-03-31,Starter,24-month,4000,Automatic debit,DSL,32.8,0,3,0,5,0,,R157,2025-05-02T08:00:00Z
+T0360,48,Highlands,2024-11-04,4,2025-03-31,Standard,Month-to-month,6300,Card,Fiber,65.9,0,0,0,4,0,,R360,2025-05-02T08:00:00Z
+T0184,33,Highlands,2018-02-18,85,2025-03-31,Standard,12-month,6400,Automatic debit,DSL,70.8,2,0,0,5,0,,R184,2025-05-02T08:00:00Z
+T0186,36,Lake,2019-09-27,66,2025-03-31,Standard,12-month,6500,Automatic debit,DSL,112.7,4,0,5,3,0,,R186,2025-05-02T08:00:00Z
+T0812,54,Coastal,2018-05-07,82,2025-03-31,Starter,24-month,5000,Automatic debit,Fiber,56.2,0,1,0,5,0,,R812,2025-05-02T08:00:00Z
+T0461,46,Metro,2025-01-11,2,2025-03-31,Plus,12-month,8200,Automatic debit,DSL,52.2,5,0,2,1,0,,R461,2025-05-02T08:00:00Z
+T0277,27,Lake,2022-11-06,28,2025-03-31,Standard,Month-to-month,6700,Card,DSL,49,4,0,7,4,0,,R277,2025-05-02T08:00:00Z
+T0202,72,Coastal,2020-04-11,59,2025-03-31,Standard,12-month,6800,Automatic debit,Fiber,97.4,1,2,2,4,1,2025-04-15,R202,2025-05-02T08:00:00Z
+T0384,44,Metro,2022-11-23,28,2025-03-31,Standard,12-month,6600,Automatic debit,DSL,105.2,4,0,7,1,0,,R384,2025-05-02T08:00:00Z
+T0247,37,Lake,2022-11-01,28,2025-03-31,Plus,12-month,8800,Automatic debit,Fiber,135.3,2,0,5,3,0,,R247,2025-05-02T08:00:00Z
+T0892,33,Lake,2023-09-12,18,2025-03-31,Standard,Month-to-month,5500,Manual transfer,DSL,113.7,2,0,4,2,0,,R892,2025-05-02T08:00:00Z
+T0434,37,Metro,2017-10-14,89,2025-03-31,Standard,12-month,6100,Manual transfer,DSL,75.8,0,1,1,5,0,,R434,2025-05-02T08:00:00Z
+T0915,56,Highlands,2020-03-25,60,2025-03-31,Standard,Month-to-month,5900,Automatic debit,DSL,67.4,5,0,3,1,1,2025-04-25,R915,2025-05-02T08:00:00Z
+T0281,63,Highlands,2021-05-26,46,2025-03-31,Standard,12-month,6800,Automatic debit,Fiber,14.8,1,0,1,5,0,,R281,2025-05-02T08:00:00Z
+T0231,27,Central,2020-06-24,57,2025-03-31,Standard,Month-to-month,7500,Automatic debit,Fiber,107.8,0,1,0,4,0,,R231,2025-05-02T08:00:00Z
+T0635,30,Highlands,2019-11-20,64,2025-03-31,Standard,24-month,6000,Card,DSL,122.9,4,0,1,5,0,,R635,2025-05-02T08:00:00Z
+T0087,39,Coastal,2022-05-05,34,2025-03-31,Standard,Month-to-month,USD 49.00,Card,Mobile only,30.6,1,1,0,5,0,,R87,2025-05-02T08:00:00Z
+T0141,29,Coastal,2025-03-18,0,2025-03-31,Standard,12-month,6800,Automatic debit,Fiber,87,3,3,1,3,0,,R141,2025-05-02T08:00:00Z
+T0761,51,Highlands,2022-10-21,29,2025-03-31,Standard,24-month,5800,Manual transfer,Fiber,49.6,6,1,5,3,0,,R761,2025-05-02T08:00:00Z
+T0455,43,Metro,2021-06-21,45,2025-03-31,Standard,12-month,6800,Automatic debit,Fiber,100.7,2,2,5,2,0,,R455,2025-05-02T08:00:00Z
+T0470,31,Metro,2025-02-06,1,2025-03-31,Standard,Month-to-month,6000,Automatic debit,Mobile only,128.9,1,0,0,5,0,,R470,2025-05-02T08:00:00Z
+T0046,51,Metro,2021-06-04,45,2025-03-31, PLUS ,12-month,7900,Card,DSL,22.5,1,2,4,2,0,,R46,2025-05-02T08:00:00Z
+T0584,44,Coastal,2022-04-07,35,2025-03-31,Plus,Month-to-month,9800,Card,Fiber,118.7,2,2,5,1,1,2025-04-30,R584,2025-05-02T08:00:00Z
+T0328,26,Coastal,2017-09-18,90,2025-03-31,Starter,12-month,3700,Automatic debit,DSL,48.8,1,0,3,5,0,,R328,2025-05-02T08:00:00Z
+T0228,56,Central,2021-09-07,42,2025-03-31,Standard,Month-to-month,6300,Card,DSL,23.2,1,0,3,3,1,2025-04-28,R228,2025-05-02T08:00:00Z
+T0156,61,Lake,2022-05-07,34,2025-03-31,Starter,12-month,3800,Automatic debit,DSL,47.5,0,0,0,3,0,,R156,2025-05-02T08:00:00Z
+T0211,66,Central,2017-06-23,93,2025-03-31,Starter,Month-to-month,4700,Automatic debit,Fiber,57.4,0,0,0,5,0,,R211,2025-05-02T08:00:00Z
+T0323,36,Metro,2021-12-10,39,2025-03-31,Starter,24-month,4000,Card,Fiber,67.3,3,0,1,4,0,,R323,2025-05-02T08:00:00Z
+T0473,55,Metro,2022-04-01,35,2025-03-31,Plus,12-month,9900,Automatic debit,Fiber,122.2,4,0,3,5,0,,R473,2025-05-02T08:00:00Z
+T0091,34,Lake,2025-02-04,1,2025-03-31,Standard,Month-to-month,USD 58.00,Automatic debit,DSL,12.4,0,0,0,5,0,,R91,2025-05-02T08:00:00Z
+T0579,26,Central,2023-11-16,16,2025-03-31,Standard,12-month,6100,Card,DSL,66.8,1,2,1,3,0,,R579,2025-05-02T08:00:00Z
+T0653,50,Lake,2022-06-17,33,2025-03-31,Standard,Month-to-month,6100,Card,DSL,86.2,4,0,6,1,0,,R653,2025-05-02T08:00:00Z
+T0799,57,Highlands,2024-10-03,5,2025-03-31,Standard,Month-to-month,6900,Manual transfer,Fiber,109.3,0,0,0,4,0,,R799,2025-05-02T08:00:00Z
+T0218,56,Lake,2023-10-07,17,2025-03-31,Plus,12-month,9100,Automatic debit,Fiber,97.1,1,0,2,4,0,,R218,2025-05-02T08:00:00Z
+T0045,34,Lake,2020-10-20,53,2025-03-31, STARTER ,12-month,4400,Automatic debit,DSL,49.1,2,1,5,5,0,,R45,2025-05-02T08:00:00Z
+T0486,23,Lake,2018-04-22,83,2025-03-31,Standard,Month-to-month,6300,Automatic debit,Fiber,31.8,2,0,4,2,0,,R486,2025-05-02T08:00:00Z
+T0121,55,Coastal,2017-12-05,87,2025-03-31,Plus,Month-to-month,8700,Manual transfer,Fiber,82.9,4,3,0,5,No,,R121,2025-05-02T08:00:00Z
+T0919,33,Coastal,2023-08-12,19,2025-03-31,Standard,12-month,6000,Card,DSL,95.2,1,0,3,3,1,2025-04-30,R919,2025-05-02T08:00:00Z
+T1000,64,Highlands,2023-05-13,22,2025-03-31,Starter,24-month,4800,Card,Fiber,20.1,6,1,3,5,0,,R1000,2025-05-02T08:00:00Z
+T0911,58,Central,2023-02-16,25,2025-03-31,Standard,Month-to-month,6400,Manual transfer,DSL,72.4,4,0,2,2,0,,R911,2025-05-02T08:00:00Z
+T0269,67,Lake,2022-08-17,31,2025-03-31,Standard,24-month,5700,Automatic debit,DSL,21,7,1,7,3,1,2025-04-23,R269,2025-05-02T08:00:00Z
+T0895,35,Metro,2019-01-17,74,2025-03-31,Plus,24-month,9000,Manual transfer,Fiber,44,0,1,0,5,0,,R895,2025-05-02T08:00:00Z
+T0532,30,Lake,2019-02-12,73,2025-03-31,Standard,Month-to-month,5800,Card,DSL,37.9,5,0,3,2,0,,R532,2025-05-02T08:00:00Z
+T0295,44,Metro,2019-06-11,69,2025-03-31,Standard,Month-to-month,6700,Automatic debit,Fiber,99.5,0,1,1,4,1,2025-04-27,R295,2025-05-02T08:00:00Z
+T0939,68,Coastal,2022-11-11,28,2025-03-31,Plus,Month-to-month,9600,Automatic debit,Fiber,49.9,6,0,4,2,0,,R939,2025-05-02T08:00:00Z
+T0181,59,Lake,2025-03-13,0,2025-03-31,Standard,Month-to-month,7200,Manual transfer,Fiber,105.9,4,3,5,1,1,2025-04-06,R181,2025-05-02T08:00:00Z
+T0213,66,Central,2024-07-04,8,2025-03-31,Starter,12-month,5500,Manual transfer,Fiber,39,6,2,5,1,1,2025-04-03,R213,2025-05-02T08:00:00Z
+T0371,39,Lake,2021-04-28,47,2025-03-31,Starter,12-month,5100,Automatic debit,Fiber,67.2,3,0,2,3,0,,R371,2025-05-02T08:00:00Z
+T0495,18,Metro,2024-12-14,3,2025-03-31,Starter,Month-to-month,3800,Manual transfer,DSL,58.9,4,3,4,1,0,,R495,2025-05-02T08:00:00Z
+T0086,53,Metro,2022-05-20,34,2025-03-31,Plus,Month-to-month,USD 84.00,Automatic debit,DSL,149.8,3,3,6,1,1,2025-04-16,R86,2025-05-02T08:00:00Z
+T0484,68,Lake,2023-02-23,25,2025-03-31,Standard,Month-to-month,6700,Card,DSL,97.5,4,0,1,3,0,,R484,2025-05-02T08:00:00Z
+T0272,43,Metro,2021-09-10,42,2025-03-31,Starter,12-month,4500,Automatic debit,DSL,58.4,1,1,0,5,0,,R272,2025-05-02T08:00:00Z
+T0480,52,Coastal,2017-04-01,95,2025-03-31,Starter,12-month,4600,Manual transfer,DSL,23.1,0,2,0,4,0,,R480,2025-05-02T08:00:00Z
+T0171,49,Central,2023-12-25,15,2025-03-31,Standard,Month-to-month,5600,Manual transfer,DSL,108.6,3,0,6,1,1,2025-04-25,R171,2025-05-02T08:00:00Z
+T0739,42,Coastal,2021-12-12,39,2025-03-31,Plus,12-month,8800,Card,Fiber,78.8,2,0,5,2,0,,R739,2025-05-02T08:00:00Z
+T0179,59,Central,2023-12-09,15,2025-03-31,Standard,Month-to-month,5700,Manual transfer,Mobile only,77.9,5,0,5,4,0,,R179,2025-05-02T08:00:00Z
+T0922,30,Metro,2018-06-11,81,2025-03-31,Standard,12-month,5900,Automatic debit,DSL,91.1,1,0,2,4,0,,R922,2025-05-02T08:00:00Z
+T0620,30,Coastal,2022-10-12,29,2025-03-31,Standard,12-month,6400,Card,Fiber,127.9,1,0,2,2,0,,R620,2025-05-02T08:00:00Z
+T0557,56,Coastal,2023-07-10,20,2025-03-31,Plus,12-month,9300,Manual transfer,Fiber,113.8,1,3,0,4,0,,R557,2025-05-02T08:00:00Z
+T0714,50,Metro,2022-06-18,33,2025-03-31,Standard,24-month,6700,Manual transfer,Fiber,112.3,0,0,0,4,0,,R714,2025-05-02T08:00:00Z
+T0587,42,Highlands,2023-02-24,25,2025-03-31,Starter,Month-to-month,3500,Automatic debit,DSL,22.6,3,0,0,4,0,,R587,2025-05-02T08:00:00Z
+T0106,42,Lake,09/18/2023,18,2025-03-31,Standard,24-month,6700,Automatic debit,Fiber,39.1,2,3,5,2,1,2025-04-29,R106,2025-05-02T08:00:00Z
+T0906,50,Highlands,2025-01-25,2,2025-03-31,Standard,Month-to-month,6500,Manual transfer,DSL,112.4,1,0,0,5,0,,R906,2025-05-02T08:00:00Z
+T0595,51,Coastal,2022-08-27,31,2025-03-31,Standard,Month-to-month,6600,Manual transfer,Fiber,30.7,4,0,5,1,0,,R595,2025-05-02T08:00:00Z
+T0985,18,Central,2024-07-04,8,2025-03-31,Standard,Month-to-month,6500,Automatic debit,Fiber,101.7,1,0,1,4,0,,R985,2025-05-02T08:00:00Z
+T0410,43,Lake,2024-01-25,14,2025-03-31,Standard,24-month,6000,Automatic debit,DSL,29.5,5,0,3,1,0,,R410,2025-05-02T08:00:00Z
+T0213,66,Central,2024-07-04,8,2025-03-31,Starter,12-month,5500,Manual transfer,Fiber,39,6,2,5,1,1,2025-04-03,D13,2025-05-02T08:00:00Z
+T0974,51,Highlands,2024-09-27,6,2025-03-31,Standard,12-month,6000,Card,Mobile only,61.6,2,0,1,2,0,,R974,2025-05-02T08:00:00Z
+T0202,72,Coastal,2020-04-11,59,2025-03-31,Standard,12-month,6800,Automatic debit,Fiber,97.4,1,2,2,4,1,2025-04-15,D02,2025-05-02T08:00:00Z
+T0559,26,Highlands,2025-02-26,1,2025-03-31,Starter,24-month,4200,Automatic debit,Fiber,28.1,2,0,5,3,0,,R559,2025-05-02T08:00:00Z
+T0822,46,Coastal,2024-02-28,13,2025-03-31,Standard,12-month,5500,Automatic debit,Mobile only,105.9,2,0,2,4,0,,R822,2025-05-02T08:00:00Z
+T0210,49,Highlands,2022-03-28,36,2025-03-31,Plus,Month-to-month,9500,Card,Fiber,164.7,0,0,0,4,0,,R210,2025-05-02T08:00:00Z
+T0459,75,Highlands,2024-07-07,8,2025-03-31,Standard,Month-to-month,7200,Automatic debit,Fiber,35.9,2,0,2,2,1,2025-04-24,R459,2025-05-02T08:00:00Z
+T0752,40,Highlands,2025-03-13,0,2025-03-31,Starter,Month-to-month,5100,Automatic debit,Fiber,63.4,0,0,0,5,0,,R752,2025-05-02T08:00:00Z
+T0048,39,Central,2017-08-13,91,2025-03-31, STARTER ,Month-to-month,3300,Manual transfer,Mobile only,53.6,1,0,3,3,1,2025-04-16,R48,2025-05-02T08:00:00Z
+T0785,59,Lake,2022-06-20,33,2025-03-31,Starter,Month-to-month,3700,Automatic debit,Mobile only,27.9,0,0,2,5,0,,R785,2025-05-02T08:00:00Z
+T0721,42,Highlands,2024-12-09,3,2025-03-31,Starter,Month-to-month,3800,Automatic debit,DSL,55.4,3,0,4,2,1,2025-04-05,R721,2025-05-02T08:00:00Z
+T0101,45,Central,10/16/2021,41,2025-03-31,Standard,12-month,7000,Manual transfer,Fiber,42.7,0,0,0,4,0,,R101,2025-05-02T08:00:00Z
+T0920,52,Metro,2024-05-23,10,2025-03-31,Standard,12-month,7000,Card,Fiber,57.4,1,0,4,4,0,,R920,2025-05-02T08:00:00Z
+T0146,22,Coastal,2024-11-12,4,2025-03-31,Standard,Month-to-month,5500,Automatic debit,DSL,110.5,4,0,3,2,1,2025-04-07,R146,2025-05-02T08:00:00Z
+T0560,51,Coastal,2024-07-24,8,2025-03-31,Starter,Month-to-month,4400,Manual transfer,DSL,72.3,0,1,0,5,1,2025-04-30,R560,2025-05-02T08:00:00Z
+T0288,41,Coastal,2022-03-12,36,2025-03-31,Standard,24-month,5800,Automatic debit,Fiber,91,0,3,1,4,0,,R288,2025-05-02T08:00:00Z
+T0041,51,Highlands,2019-05-09,70,2025-03-31, STANDARD ,Month-to-month,6300,Manual transfer,DSL,132.8,5,0,4,4,0,,R41,2025-05-02T08:00:00Z
+T0689,53,Metro,2023-05-28,22,2025-03-31,Standard,12-month,5400,Automatic debit,Mobile only,105.3,4,2,2,3,0,,R689,2025-05-02T08:00:00Z
+T0131,33,Metro,2023-07-09,20,2025-03-31,Starter,24-month,3900,Automatic debit,Fiber,32.1 GB,2,1,2,4,1,2025-04-12,R131,2025-05-02T08:00:00Z
+T0395,37,Central,2019-04-27,71,2025-03-31,Starter,12-month,3500,Manual transfer,DSL,62.3,3,0,0,4,0,,R395,2025-05-02T08:00:00Z
+T0174,65,Central,2022-10-26,29,2025-03-31,Starter,Month-to-month,4900,Automatic debit,Fiber,11.8,1,0,0,4,1,2025-04-18,R174,2025-05-02T08:00:00Z
+T0035,41,Lake,2021-02-23,49,2025-03-31,Plus,Month-to-month,8000,Manual transfer,DSL,177.1,3,0,7, ,0,,R35,2025-05-02T08:00:00Z
+T0965,38,Highlands,2022-08-04,31,2025-03-31,Standard,Month-to-month,6700,Manual transfer,DSL,37.1,2,1,0,5,0,,R965,2025-05-02T08:00:00Z
+T0581,39,Metro,2023-10-12,17,2025-03-31,Standard,24-month,6700,Automatic debit,Fiber,15.6,2,2,0,3,0,,R581,2025-05-02T08:00:00Z
+T0327,56,Lake,2023-03-20,24,2025-03-31,Standard,Month-to-month,5500,Manual transfer,DSL,110.9,4,1,2,3,1,2025-04-22,R327,2025-05-02T08:00:00Z
+T0444,54,Metro,2017-11-21,88,2025-03-31,Standard,12-month,5500,Card,DSL,118.7,4,0,4,4,0,,R444,2025-05-02T08:00:00Z
+T0340,41,Metro,2025-03-06,0,2025-03-31,Standard,Month-to-month,7200,Automatic debit,Fiber,71.8,4,0,3,4,0,,R340,2025-05-02T08:00:00Z
+T0646,34,Lake,2022-07-07,32,2025-03-31,Plus,12-month,8200,Automatic debit,DSL,89.9,0,2,0,5,0,,R646,2025-05-02T08:00:00Z
+T0660,27,Metro,2023-07-28,20,2025-03-31,Standard,Month-to-month,6800,Manual transfer,Fiber,114.7,4,3,1,3,0,,R660,2025-05-02T08:00:00Z
+T0095,50,Metro,2025-03-23,0,2025-03-31,Plus,Month-to-month,USD 95.00,Manual transfer,Fiber,175.5,0,1,1,4,0,,R95,2025-05-02T08:00:00Z
+T0690,37,Highlands,2025-02-02,1,2025-03-31,Plus,Month-to-month,8100,Manual transfer,DSL,210.3,2,3,4,3,0,,R690,2025-05-02T08:00:00Z
+T0268,42,Metro,2023-06-11,21,2025-03-31,Starter,Month-to-month,3800,Manual transfer,Mobile only,19.7,1,1,2,4,0,,R268,2025-05-02T08:00:00Z
+T0336,28,Lake,2020-04-04,59,2025-03-31,Standard,Month-to-month,6800,Automatic debit,Fiber,50.4,2,2,0,4,1,2025-04-18,R336,2025-05-02T08:00:00Z
+T0606,24,Central,2019-11-26,64,2025-03-31,Standard,12-month,6800,Manual transfer,Fiber,120.3,0,0,0,5,0,,R606,2025-05-02T08:00:00Z
+T0330,53,Central,2024-09-08,6,2025-03-31,Starter,24-month,4500,Automatic debit,Fiber,19.4,5,1,2,3,1,2025-04-25,R330,2025-05-02T08:00:00Z
+T0958,35,Central,2022-02-09,37,2025-03-31,Standard,12-month,6500,Card,Fiber,118.8,2,0,2,4,0,,R958,2025-05-02T08:00:00Z
+T0161,39,Highlands,2025-01-25,2,2025-03-31,Starter,Month-to-month,5300,Card,Fiber,24.4,2,0,1,3,0,,R161,2025-05-02T08:00:00Z
+T0502,40,Lake,2025-02-03,1,2025-03-31,Standard,Month-to-month,6800,Automatic debit,Fiber,69.7,1,2,4,4,0,,R502,2025-05-02T08:00:00Z
+T0124,76,Lake,2023-11-01,16,2025-03-31,Starter,Month-to-month,4500,Automatic debit,Fiber,45.1,1,1,3,3,No,,R124,2025-05-02T08:00:00Z
+T0242,54,Central,2023-03-10,24,2025-03-31,Plus,12-month,9800,Automatic debit,Fiber,40.1,1,0,0,4,0,,R242,2025-05-02T08:00:00Z
+T0993,31,Metro,2024-04-20,11,2025-03-31,Standard,12-month,5900,Automatic debit,Mobile only,121.3,0,0,0,4,0,,R993,2025-05-02T08:00:00Z
+T0270,32,Metro,2025-02-19,1,2025-03-31,Standard,12-month,6500,Card,DSL,19,4,0,6,1,1,2025-04-01,R270,2025-05-02T08:00:00Z
+T0677,46,Highlands,2022-04-07,35,2025-03-31,Starter,24-month,3100,Automatic debit,DSL,38.1,0,0,0,4,0,,R677,2025-05-02T08:00:00Z
+T0207,57,Lake,2025-01-24,2,2025-03-31,Starter,Month-to-month,4800,Automatic debit,Fiber,63.9,4,0,0,3,0,,D07,2025-05-02T08:00:00Z
+T0561,28,Coastal,2018-09-18,78,2025-03-31,Starter,12-month,3800,Card,DSL,40,0,0,1,5,0,,R561,2025-05-02T08:00:00Z
+T0290,43,Highlands,2024-12-26,3,2025-03-31,Starter,12-month,3600,Automatic debit,DSL,21.7,4,2,2,3,0,,R290,2025-05-02T08:00:00Z
+T0781,43,Coastal,2017-09-15,90,2025-03-31,Starter,Month-to-month,5200,Automatic debit,Fiber,42.7,3,0,2,3,0,,R781,2025-05-02T08:00:00Z
+T0805,31,Central,2025-03-27,0,2025-03-31,Starter,Month-to-month,3900,Automatic debit,DSL,68.6,5,0,5,2,0,,R805,2025-05-02T08:00:00Z
+T0437,24,Lake,2019-06-27,69,2025-03-31,Standard,12-month,5700,Automatic debit,Mobile only,98.1,0,0,1,5,0,,R437,2025-05-02T08:00:00Z
+T0411,34,Central,2025-03-14,0,2025-03-31,Starter,24-month,4500,Card,Fiber,72.7,2,0,0,5,0,,R411,2025-05-02T08:00:00Z
+T0333,45,Coastal,2025-01-10,2,2025-03-31,Starter,Month-to-month,3700,Manual transfer,DSL,68,0,0,1,5,0,,R333,2025-05-02T08:00:00Z
+T0659,79,Coastal,2024-06-17,9,2025-03-31,Standard,Month-to-month,6600,Automatic debit,DSL,53.4,1,2,3,4,1,2025-04-23,R659,2025-05-02T08:00:00Z
+T0991,67,Highlands,2019-01-02,74,2025-03-31,Plus,12-month,8700,Automatic debit,DSL,179.7,5,0,7,1,1,2025-04-24,R991,2025-05-02T08:00:00Z
+T0797,37,Metro,2022-05-18,34,2025-03-31,Starter,Month-to-month,5500,Manual transfer,Fiber,59.8,1,0,3,5,0,,R797,2025-05-02T08:00:00Z
+T0682,57,Highlands,2017-08-22,91,2025-03-31,Plus,Month-to-month,9500,Automatic debit,Fiber,199.9,5,0,2,3,0,,R682,2025-05-02T08:00:00Z
+T0394,60,Metro,2018-03-01,84,2025-03-31,Standard,12-month,4900,Automatic debit,Mobile only,11.5,2,3,4,4,0,,R394,2025-05-02T08:00:00Z
+T0471,40,Highlands,2020-09-28,54,2025-03-31,Plus,24-month,7500,Card,DSL,195.9,0,3,0,4,0,,R471,2025-05-02T08:00:00Z
+T0104,63,Highlands,01/18/2018,86,2025-03-31,Starter,12-month,5000,Automatic debit,Fiber,21.7,0,0,0,5,0,,R104,2025-05-02T08:00:00Z
+T0625,34,Highlands,2019-05-11,70,2025-03-31,Starter,Month-to-month,4500,Card,DSL,39.9,3,2,6,3,1,2025-04-25,R625,2025-05-02T08:00:00Z
+T0214,56,Metro,2019-10-20,65,2025-03-31,Standard,Month-to-month,6000,Manual transfer,DSL,97.1,5,0,2,2,1,2025-04-08,D14,2025-05-02T08:00:00Z
+T0335,48,Metro,2024-05-15,10,2025-03-31,Starter,Month-to-month,5300,Card,Fiber,39.8,1,0,2,2,1,2025-04-15,R335,2025-05-02T08:00:00Z
+T0359,28,Central,2021-11-21,40,2025-03-31,Plus,Month-to-month,9800,Manual transfer,Fiber,191,2,1,3,3,1,2025-04-06,R359,2025-05-02T08:00:00Z
+T0713,43,Lake,2024-04-02,11,2025-03-31,Standard,Month-to-month,5900,Automatic debit,DSL,10.3,3,3,1,4,0,,R713,2025-05-02T08:00:00Z
+T0402,37,Lake,2025-02-26,1,2025-03-31,Standard,Month-to-month,6600,Automatic debit,Fiber,8.1,3,3,5,3,0,,R402,2025-05-02T08:00:00Z
+T0136,29,Highlands,2024-05-24,10,2025-03-31,Standard,Month-to-month,6000,Automatic debit,DSL,40.8,3,0,6,2,0,,R136,2025-05-02T08:00:00Z
+T0076,57,Coastal,2022-06-23,33,2025-03-31,Starter,12-month,4700, manual transfer ,Fiber,9.8,4,0,3,4,0,,R76,2025-05-02T08:00:00Z
+T0622,67,Lake,2021-07-22,44,2025-03-31,Plus,Month-to-month,9600,Automatic debit,Fiber,7.6,4,0,5,3,0,,R622,2025-05-02T08:00:00Z
+T0695,27,Coastal,2021-10-16,41,2025-03-31,Standard,Month-to-month,6500,Card,DSL,97.9,3,0,4,3,0,,R695,2025-05-02T08:00:00Z
+T0843,30,Central,2021-10-01,41,2025-03-31,Standard,24-month,5600,Automatic debit,DSL,10.9,2,1,6,1,0,,R843,2025-05-02T08:00:00Z
+T0050,51,Metro,2024-05-27,10,2025-03-31, PLUS ,Month-to-month,8000,Card,DSL,184.2,2,0,4,3,0,,R50,2025-05-02T08:00:00Z
+T0238,26,Highlands,2019-08-19,67,2025-03-31,Standard,12-month,5900,Automatic debit,Mobile only,72,2,0,5,3,1,2025-04-07,R238,2025-05-02T08:00:00Z
+T0837,37,Central,2024-06-18,9,2025-03-31,Standard,Month-to-month,6100,Card,DSL,46.2,1,0,0,5,1,2025-04-28,R837,2025-05-02T08:00:00Z
+T0226,54,Metro,2022-03-14,36,2025-03-31,Standard,12-month,5700,Manual transfer,DSL,56.6,3,0,5,2,0,,R226,2025-05-02T08:00:00Z
+T0567,35,Highlands,2018-07-11,80,2025-03-31,Plus,Month-to-month,9800,Card,Fiber,37.7,2,0,0,4,0,,R567,2025-05-02T08:00:00Z
+T0694,41,Lake,2025-02-16,1,2025-03-31,Standard,Month-to-month,6100,Manual transfer,Mobile only,51.9,3,0,0,3,0,,R694,2025-05-02T08:00:00Z
+T0283,46,Coastal,2021-10-08,41,2025-03-31,Standard,12-month,6500,Automatic debit,Fiber,59.7,2,0,0,5,0,,R283,2025-05-02T08:00:00Z
+T0170,33,Highlands,2021-11-25,40,2025-03-31,Standard,Month-to-month,6700,Card,DSL,45.6,1,1,1,3,1,2025-04-17,R170,2025-05-02T08:00:00Z
+T0338,72,Highlands,2022-02-28,37,2025-03-31,Plus,Month-to-month,9600,Manual transfer,Fiber,157.2,4,2,0,3,0,,R338,2025-05-02T08:00:00Z
+T0722,50,Central,2022-07-22,32,2025-03-31,Standard,24-month,5200,Automatic debit,Mobile only,112.5,1,0,0,5,0,,R722,2025-05-02T08:00:00Z
+T0628,33,Highlands,2020-01-03,62,2025-03-31,Starter,24-month,3700,Automatic debit,DSL,21.4,2,0,2,3,0,,R628,2025-05-02T08:00:00Z
+T0576,66,Coastal,2019-03-20,72,2025-03-31,Standard,24-month,4400,Automatic debit,Mobile only,120.6,0,3,0,4,0,,R576,2025-05-02T08:00:00Z
+T0731,42,Coastal,2019-11-02,64,2025-03-31,Starter,24-month,3800,Card,Fiber,46.7,2,0,1,3,0,,R731,2025-05-02T08:00:00Z
+T0167,48,Metro,2023-10-13,17,2025-03-31,Starter,Month-to-month,4400,Manual transfer,Fiber,36.4,2,1,1,2,0,,R167,2025-05-02T08:00:00Z
+T0756,38,Coastal,2021-06-03,45,2025-03-31,Starter,12-month,4100,Manual transfer,Mobile only,27.9,4,0,1,5,0,,R756,2025-05-02T08:00:00Z
+T0896,53,Metro,2021-05-07,46,2025-03-31,Starter,24-month,4000,Automatic debit,Fiber,57.5,3,2,4,3,0,,R896,2025-05-02T08:00:00Z
+T0948,31,Metro,2025-03-04,0,2025-03-31,Standard,Month-to-month,5500,Manual transfer,Mobile only,36.2,4,0,2,4,0,,R948,2025-05-02T08:00:00Z
+T0973,48,Central,2018-08-26,79,2025-03-31,Standard,Month-to-month,5700,Manual transfer,DSL,78.2,1,2,0,4,1,2025-04-15,R973,2025-05-02T08:00:00Z
+T0074,41,Lake,2023-02-23,25,2025-03-31,Standard,Month-to-month,6500, manual transfer ,DSL,51,4,0,0,4,0,,R74,2025-05-02T08:00:00Z
+T0684,63,Central,2025-03-06,0,2025-03-31,Plus,Month-to-month,9100,Automatic debit,DSL,96.3,1,0,1,3,0,,R684,2025-05-02T08:00:00Z
+T0452,57,Coastal,2023-06-10,21,2025-03-31,Starter,Month-to-month,4500,Manual transfer,Fiber,50.5,1,0,0,4,0,,R452,2025-05-02T08:00:00Z
+T0298,52,Central,2023-09-06,18,2025-03-31,Plus,24-month,8300,Automatic debit,Fiber,30.6,3,0,0,4,0,,R298,2025-05-02T08:00:00Z
+T0854,31,Lake,2024-11-22,4,2025-03-31,Plus,Month-to-month,8000,Card,DSL,168.7,3,0,5,2,1,2025-04-24,R854,2025-05-02T08:00:00Z
+T0887,62,Central,2022-01-03,38,2025-03-31,Standard,Month-to-month,6300,Automatic debit,DSL,132.1,3,3,7,2,1,2025-04-04,R887,2025-05-02T08:00:00Z
+T0782,27,Metro,2023-07-19,20,2025-03-31,Standard,24-month,6800,Automatic debit,Fiber,94.9,3,2,4,2,1,2025-04-01,R782,2025-05-02T08:00:00Z
+T0372,39,Highlands,2021-02-22,49,2025-03-31,Starter,Month-to-month,5200,Automatic debit,Fiber,13.1,0,0,0,3,1,2025-04-07,R372,2025-05-02T08:00:00Z
+T0902,38,Central,2022-08-12,31,2025-03-31,Standard,12-month,6300,Automatic debit,Fiber,24.8,2,1,4,4,0,,R902,2025-05-02T08:00:00Z
+T0853,32,Central,2019-04-08,71,2025-03-31,Starter,24-month,3800,Automatic debit,DSL,61.5,5,0,2,4,0,,R853,2025-05-02T08:00:00Z
+T0790,32,Metro,2019-10-17,65,2025-03-31,Starter,Month-to-month,4600,Automatic debit,DSL,17.5,5,1,6,2,0,,R790,2025-05-02T08:00:00Z
+T0326,32,Central,2017-05-13,94,2025-03-31,Standard,Month-to-month,6500,Card,Fiber,38.6,0,0,0,5,0,,R326,2025-05-02T08:00:00Z
+T0203,48,Lake,2023-12-07,15,2025-03-31,Starter,Month-to-month,3400,Manual transfer,Mobile only,33.8,2,3,5,5,0,,D03,2025-05-02T08:00:00Z
+T0368,53,Central,2020-06-01,57,2025-03-31,Starter,24-month,2400,Automatic debit,Mobile only,34.8,2,1,1,4,0,,R368,2025-05-02T08:00:00Z
+T0007,54,Metro,2017-10-24,89,2025-03-31,Starter,12-month,3500,Card,Mobile only,N/A,2,1,5,3,0,,R07,2025-05-02T08:00:00Z
+T0248,42,Highlands,2025-01-10,2,2025-03-31,Standard,Month-to-month,6900,Automatic debit,Fiber,49.3,0,0,0,5,0,,R248,2025-05-02T08:00:00Z
+T0717,52,Coastal,2022-06-08,33,2025-03-31,Starter,24-month,4500,Automatic debit,Fiber,68.7,4,0,1,4,0,,R717,2025-05-02T08:00:00Z
+T0687,41,Metro,2018-03-08,84,2025-03-31,Standard,12-month,6300,Card,DSL,93.3,0,0,1,4,0,,R687,2025-05-02T08:00:00Z
+T0539,53,Highlands,2022-05-11,34,2025-03-31,Starter,24-month,3400,Automatic debit,DSL,69.3,4,0,7,3,0,,R539,2025-05-02T08:00:00Z
+T0821,33,Coastal,2024-07-06,8,2025-03-31,Standard,12-month,6100,Automatic debit,Mobile only,67.2,1,0,2,5,1,2025-04-09,R821,2025-05-02T08:00:00Z
+T0767,43,Lake,2021-07-04,44,2025-03-31,Plus,Month-to-month,8700,Manual transfer,Fiber,89.5,1,0,1,5,0,,R767,2025-05-02T08:00:00Z
+T0320,53,Metro,2022-04-02,35,2025-03-31,Plus,Month-to-month,9200,Card,Fiber,195.1,2,0,5,3,0,,R320,2025-05-02T08:00:00Z
+T0845,55,Central,2024-06-27,9,2025-03-31,Plus,12-month,9500,Automatic debit,Fiber,170.5,3,0,3,3,0,,R845,2025-05-02T08:00:00Z
+T0733,53,Lake,2022-10-28,29,2025-03-31,Starter,12-month,5500,Automatic debit,Fiber,49.3,1,0,2,4,0,,R733,2025-05-02T08:00:00Z
+T0555,36,Metro,2023-08-24,19,2025-03-31,Plus,12-month,9500,Automatic debit,Fiber,85.5,1,0,1,3,0,,R555,2025-05-02T08:00:00Z
+T0925,57,Lake,2021-09-23,42,2025-03-31,Standard,Month-to-month,5400,Manual transfer,Mobile only,23.9,1,2,1,4,0,,R925,2025-05-02T08:00:00Z
+T0222,27,Lake,2020-02-21,61,2025-03-31,Plus,Month-to-month,8100,Manual transfer,DSL,115.4,0,1,0,5,0,,R222,2025-05-02T08:00:00Z
+T0932,40,Lake,2022-09-21,30,2025-03-31,Standard,24-month,6200,Card,Fiber,70.2,2,0,4,3,0,,R932,2025-05-02T08:00:00Z
+T0908,43,Metro,2025-03-23,0,2025-03-31,Plus,Month-to-month,9000,Manual transfer,Fiber,118.7,0,0,1,4,0,,R908,2025-05-02T08:00:00Z
+T0317,34,Lake,2021-06-17,45,2025-03-31,Starter,Month-to-month,3700,Manual transfer,DSL,56.6,4,0,5,2,1,2025-04-09,R317,2025-05-02T08:00:00Z
+T0703,58,Metro,2023-06-04,21,2025-03-31,Standard,12-month,6700,Card,Fiber,41.7,4,0,1,5,1,2025-04-19,R703,2025-05-02T08:00:00Z
+T0626,47,Coastal,2020-02-13,61,2025-03-31,Starter,Month-to-month,3200,Manual transfer,Mobile only,15.5,3,0,4,3,0,,R626,2025-05-02T08:00:00Z
+T0027,57,Highlands,2018-02-09,85,2025-03-31,Plus,24-month,8800,Automatic debit,Fiber,57,0,0,1, ,1,2025-04-24,R27,2025-05-02T08:00:00Z
+T0386,43,Central,2025-01-09,2,2025-03-31,Plus,Month-to-month,9800,Automatic debit,Fiber,39.1,4,1,1,5,0,,R386,2025-05-02T08:00:00Z
+T0305,32,Metro,2018-05-10,82,2025-03-31,Starter,Month-to-month,2700,Manual transfer,Mobile only,15.4,3,2,3,4,1,2025-04-23,H05,2025-05-01T08:00:00Z
+T0033,32,Metro,2019-11-11,64,2025-03-31,Plus,12-month,9700,Manual transfer,Fiber,83.8,6,0,4, ,1,2025-04-27,R33,2025-05-02T08:00:00Z
+T0400,52,Central,2018-03-09,84,2025-03-31,Starter,24-month,4100,Automatic debit,Fiber,40.8,4,0,3,4,0,,R400,2025-05-02T08:00:00Z
+T0640,62,Central,2024-07-19,8,2025-03-31,Plus,Month-to-month,9000,Manual transfer,Fiber,183.9,4,0,3,4,1,2025-04-03,R640,2025-05-02T08:00:00Z
+T0233,60,Coastal,2024-08-28,7,2025-03-31,Standard,Month-to-month,5300,Automatic debit,Mobile only,57.6,4,0,1,5,0,,R233,2025-05-02T08:00:00Z
+T0521,43,Lake,2018-03-03,84,2025-03-31,Starter,12-month,4100,Automatic debit,Mobile only,5.3,0,3,0,5,0,,R521,2025-05-02T08:00:00Z
+T0199,40,Metro,2022-04-09,35,2025-03-31,Starter,12-month,5300,Automatic debit,Fiber,28.3,5,2,5,1,1,2025-04-22,R199,2025-05-02T08:00:00Z
+T0365,69,Metro,2025-02-06,1,2025-03-31,Standard,12-month,5600,Manual transfer,DSL,90.8,1,0,0,5,0,,R365,2025-05-02T08:00:00Z
+T0823,68,Coastal,2023-11-15,16,2025-03-31,Standard,12-month,6000,Automatic debit,Mobile only,123.8,2,0,5,2,0,,R823,2025-05-02T08:00:00Z
+T0090,69,Highlands,2019-03-02,72,2025-03-31,Standard,Month-to-month,USD 57.00,Manual transfer,Mobile only,8.4,3,2,4,3,1,2025-04-22,R90,2025-05-02T08:00:00Z
+T0565,24,Lake,2019-07-18,68,2025-03-31,Starter,Month-to-month,4400,Manual transfer,Fiber,17.8,1,0,3,4,0,,R565,2025-05-02T08:00:00Z
+T0890,24,Coastal,2019-05-27,70,2025-03-31,Starter,24-month,3500,Card,DSL,72.6,5,0,5,3,0,,R890,2025-05-02T08:00:00Z
+T0808,54,Central,2025-02-27,1,2025-03-31,Standard,24-month,6600,Card,Fiber,129.5,1,3,3,3,0,,R808,2025-05-02T08:00:00Z
+T0223,28,Metro,2021-03-27,48,2025-03-31,Starter,Month-to-month,4600,Automatic debit,DSL,51.4,4,0,7,2,1,2025-04-13,R223,2025-05-02T08:00:00Z
+T0318,53,Lake,2020-03-17,60,2025-03-31,Starter,12-month,4600,Manual transfer,DSL,62.7,4,3,6,2,1,2025-04-15,R318,2025-05-02T08:00:00Z
+T0891,29,Coastal,2019-03-13,72,2025-03-31,Standard,Month-to-month,5900,Card,DSL,67.9,2,0,4,3,0,,R891,2025-05-02T08:00:00Z
+T0038,41,Lake,2024-08-12,7,2025-03-31,Plus,Month-to-month,8300,Manual transfer,DSL,128.1,2,0,6,3,0,,R38,2025-05-02T08:00:00Z
+T0428,22,Metro,2018-05-17,82,2025-03-31,Plus,12-month,7900,Automatic debit,DSL,198.6,0,0,1,5,0,,R428,2025-05-02T08:00:00Z
+T0217,41,Lake,2020-06-04,57,2025-03-31,Standard,Month-to-month,6500,Manual transfer,Fiber,61.1,2,0,4,4,1,2025-04-17,R217,2025-05-02T08:00:00Z
+T0924,62,Central,2021-12-09,39,2025-03-31,Plus,12-month,9100,Manual transfer,Fiber,88.4,2,0,1,4,0,,R924,2025-05-02T08:00:00Z
+T0142,50,Coastal,2022-10-13,29,2025-03-31,Starter,12-month,4300,Card,Fiber,29.7,0,1,0,4,0,,R142,2025-05-02T08:00:00Z
+T0036,42,Highlands,2022-02-03,37,2025-03-31,Standard,12-month,6900,Card,Fiber,50.7,0,2,1,unknown,0,,R36,2025-05-02T08:00:00Z
+T0177,48,Coastal,2017-04-20,95,2025-03-31,Standard,Month-to-month,6700,Automatic debit,DSL,123.2,4,0,0,5,1,2025-04-20,R177,2025-05-02T08:00:00Z
+T0191,65,Highlands,2022-05-03,34,2025-03-31,Standard,12-month,6900,Automatic debit,Fiber,96.2,1,0,1,4,0,,R191,2025-05-02T08:00:00Z
+T0882,65,Lake,2023-03-05,24,2025-03-31,Plus,Month-to-month,9900,Automatic debit,Fiber,121.8,4,0,1,3,1,2025-04-05,R882,2025-05-02T08:00:00Z
+T0901,51,Highlands,2022-06-05,33,2025-03-31,Standard,12-month,5500,Automatic debit,DSL,55.2,5,1,1,2,0,,R901,2025-05-02T08:00:00Z
+T0644,22,Highlands,2020-09-11,54,2025-03-31,Standard,Month-to-month,6400,Card,DSL,11.1,4,0,3,3,0,,R644,2025-05-02T08:00:00Z
+T0871,40,Lake,2023-02-18,25,2025-03-31,Starter,12-month,4800,Automatic debit,Fiber,54.5,2,0,0,5,0,,R871,2025-05-02T08:00:00Z
+T0303,45,Coastal,2018-07-13,80,2025-03-31,Standard,24-month,4900,Automatic debit,DSL,109.8,3,0,1,4,1,2025-04-21,H03,2025-05-01T08:00:00Z
+T0406,54,Metro,2023-03-18,24,2025-03-31,Standard,Month-to-month,5000,Automatic debit,Mobile only,67.9,0,0,1,4,0,,R406,2025-05-02T08:00:00Z
+T0325,37,Central,2024-06-07,9,2025-03-31,Starter,12-month,4400,Automatic debit,DSL,44.1,3,0,1,4,0,,R325,2025-05-02T08:00:00Z
+T0720,44,Highlands,2018-11-21,76,2025-03-31,Starter,12-month,4500,Automatic debit,DSL,54.7,4,0,1,3,0,,R720,2025-05-02T08:00:00Z
+T0960,49,Coastal,2018-05-01,82,2025-03-31,Plus,Month-to-month,9200,Manual transfer,Fiber,120.1,1,0,3,2,1,2025-04-02,R960,2025-05-02T08:00:00Z
+T0923,27,Highlands,2023-05-05,22,2025-03-31,Starter,Month-to-month,5100,Automatic debit,Fiber,41.3,1,1,0,5,0,,R923,2025-05-02T08:00:00Z
+T0992,52,Metro,2017-04-24,95,2025-03-31,Standard,12-month,5800,Manual transfer,DSL,94.5,1,0,0,5,0,,R992,2025-05-02T08:00:00Z
+T0193,28,Metro,2020-01-19,62,2025-03-31,Standard,Month-to-month,7000,Manual transfer,Fiber,83.1,4,1,3,4,0,,R193,2025-05-02T08:00:00Z
+T0435,62,Lake,2020-05-18,58,2025-03-31,Starter,12-month,4000,Automatic debit,Mobile only,10.3,4,0,4,4,1,2025-04-24,R435,2025-05-02T08:00:00Z
+T0701,44,Lake,2019-04-20,71,2025-03-31,Starter,Month-to-month,4300,Card,Fiber,35.8,2,3,0,5,0,,R701,2025-05-02T08:00:00Z
+T0414,72,Lake,2021-06-28,45,2025-03-31,Standard,Month-to-month,5900,Manual transfer,DSL,37.9,4,0,4,2,0,,R414,2025-05-02T08:00:00Z
+T0300,36,Lake,2024-10-16,5,2025-03-31,Starter,12-month,2900,Manual transfer,Mobile only,71.4,2,1,3,3,0,,R300,2025-05-02T08:00:00Z
+T0621,41,Central,2018-10-12,77,2025-03-31,Standard,12-month,7400,Card,Fiber,71.6,0,0,0,5,0,,R621,2025-05-02T08:00:00Z
+T0631,42,Lake,2019-03-25,72,2025-03-31,Plus,12-month,8800,Manual transfer,Fiber,104.7,2,0,1,4,1,2025-04-17,R631,2025-05-02T08:00:00Z
+T0760,22,Coastal,2017-12-17,87,2025-03-31,Plus,Month-to-month,9500,Automatic debit,Fiber,88.6,3,0,4,2,0,,R760,2025-05-02T08:00:00Z
+T0934,50,Lake,2019-01-21,74,2025-03-31,Plus,24-month,9100,Automatic debit,Fiber,8.7,2,0,4,3,0,,R934,2025-05-02T08:00:00Z
+T0040,76,Highlands,2023-05-21,22,2025-03-31,Standard,12-month,5500,Automatic debit,Mobile only,115.7,4,0,2,5,0,,R40,2025-05-02T08:00:00Z
+T0995,38,Lake,2019-06-10,69,2025-03-31,Standard,12-month,6700,Automatic debit,DSL,26.8,1,0,1,4,0,,R995,2025-05-02T08:00:00Z
+T0523,68,Highlands,2024-08-06,7,2025-03-31,Standard,Month-to-month,7000,Manual transfer,Fiber,45.8,4,2,4,1,1,2025-04-28,R523,2025-05-02T08:00:00Z
+T0135,51,Coastal,2023-02-14,25,2025-03-31,Starter,Month-to-month,3900,Automatic debit,DSL,47.0 GB,0,0,0,5,0,,R135,2025-05-02T08:00:00Z
+T0937,63,Lake,2024-12-03,3,2025-03-31,Standard,Month-to-month,5300,Automatic debit,Mobile only,116,2,0,0,4,0,,R937,2025-05-02T08:00:00Z
+T0155,62,Highlands,2019-06-13,69,2025-03-31,Standard,Month-to-month,7400,Automatic debit,Fiber,88,2,0,4,4,0,,R155,2025-05-02T08:00:00Z
+T0942,35,Highlands,2018-09-25,78,2025-03-31,Plus,12-month,9600,Automatic debit,Fiber,195.2,6,3,5,2,0,,R942,2025-05-02T08:00:00Z
+T0388,18,Metro,2024-08-15,7,2025-03-31,Standard,Month-to-month,6700,Automatic debit,Fiber,51.8,2,0,2,4,1,2025-04-10,R388,2025-05-02T08:00:00Z
+T0482,52,Metro,2017-11-21,88,2025-03-31,Standard,Month-to-month,7000,Automatic debit,Fiber,79.9,0,0,2,3,0,,R482,2025-05-02T08:00:00Z
+T0189,75,Lake,2019-01-18,74,2025-03-31,Standard,Month-to-month,6100,Automatic debit,Mobile only,80,4,3,1,3,0,,R189,2025-05-02T08:00:00Z
+T0798,41,Metro,2021-06-13,45,2025-03-31,Starter,Month-to-month,3800,Automatic debit,Mobile only,33.3,3,0,4,4,1,2025-04-21,R798,2025-05-02T08:00:00Z
+T0169,49,Lake,2024-09-23,6,2025-03-31,Standard,12-month,5800,Automatic debit,Mobile only,21.2,2,0,0,4,0,,R169,2025-05-02T08:00:00Z
+T0456,29,Metro,2025-01-17,2,2025-03-31,Plus,Month-to-month,9000,Automatic debit,Fiber,40.3,5,0,3,3,0,,R456,2025-05-02T08:00:00Z
+T0600,45,Highlands,2017-11-17,88,2025-03-31,Starter,24-month,3100,Automatic debit,DSL,22.9,3,3,1,5,0,,R600,2025-05-02T08:00:00Z
+T0352,43,Lake,2022-01-10,38,2025-03-31,Plus,Month-to-month,8500,Card,DSL,210.6,3,0,1,4,1,2025-04-16,R352,2025-05-02T08:00:00Z
+T0176,51,Coastal,2021-08-21,43,2025-03-31,Standard,Month-to-month,6500,Manual transfer,DSL,73.3,3,1,5,3,1,2025-04-11,R176,2025-05-02T08:00:00Z
+T0838,34,Metro,2022-06-19,33,2025-03-31,Starter,24-month,4400,Automatic debit,Fiber,15.5,3,0,5,3,0,,R838,2025-05-02T08:00:00Z
+T0208,55,Highlands,2019-05-19,70,2025-03-31,Standard,Month-to-month,6400,Automatic debit,DSL,24.9,1,0,1,5,0,,D08,2025-05-02T08:00:00Z
+T0431,59,Central,2019-10-04,65,2025-03-31,Starter,12-month,5400,Automatic debit,Fiber,64.2,0,1,0,4,0,,R431,2025-05-02T08:00:00Z
+T0096,32,Coastal,2023-12-06,15,2025-03-31,Starter,Month-to-month,USD 38.00,Manual transfer,Mobile only,33.5,2,1,0,5,0,,R96,2025-05-02T08:00:00Z
+T0517,47,Highlands,2023-04-18,23,2025-03-31,Plus,12-month,8900,Automatic debit,DSL,53.4,3,2,0,5,1,2025-04-24,R517,2025-05-02T08:00:00Z
+T0994,50,Lake,2024-09-06,6,2025-03-31,Standard,Month-to-month,6900,Automatic debit,Fiber,70.7,4,0,0,4,0,,R994,2025-05-02T08:00:00Z
+T0645,38,Metro,2024-04-06,11,2025-03-31,Starter,24-month,2500,Automatic debit,Mobile only,69.5,3,0,0,4,0,,R645,2025-05-02T08:00:00Z
+T0337,50,Highlands,2020-07-04,56,2025-03-31,Standard,Month-to-month,6700,Manual transfer,DSL,18.9,1,2,2,3,0,,R337,2025-05-02T08:00:00Z
+T0067,49,Lake,2023-03-16,24,2025-03-31,Standard, 12-MONTH ,6800,Automatic debit,Fiber,132.7,1,2,0,5,0,,R67,2025-05-02T08:00:00Z
+T0258,48,Lake,2019-05-28,70,2025-03-31,Plus,Month-to-month,9800,Manual transfer,Fiber,68.5,6,2,4,3,1,2025-04-15,R258,2025-05-02T08:00:00Z
+T0441,46,Metro,2025-01-10,2,2025-03-31,Starter,Month-to-month,5000,Manual transfer,Fiber,33.8,0,2,1,4,0,,R441,2025-05-02T08:00:00Z
+T0913,70,Highlands,2019-05-20,70,2025-03-31,Standard,Month-to-month,5500,Card,Mobile only,14.3,3,0,2,4,0,,R913,2025-05-02T08:00:00Z
+T0671,46,Coastal,2023-10-04,17,2025-03-31,Standard,12-month,7200,Automatic debit,Fiber,49.4,4,0,5,2,1,2025-04-13,R671,2025-05-02T08:00:00Z
+T0885,38,Highlands,2019-10-28,65,2025-03-31,Standard,12-month,6600,Automatic debit,Fiber,115.3,1,0,2,3,0,,R885,2025-05-02T08:00:00Z
+T0727,42,Coastal,2022-08-13,31,2025-03-31,Standard,Month-to-month,5100,Automatic debit,Mobile only,49.5,1,0,0,4,0,,R727,2025-05-02T08:00:00Z
+T0019,32,Lake,2024-12-23,3,2025-03-31,Plus,12-month,8400,Manual transfer,DSL,45.5,5,0,3, ,0,,R19,2025-05-02T08:00:00Z
+T0261,51,Coastal,2024-12-21,3,2025-03-31,Starter,Month-to-month,3500,Automatic debit,Mobile only,67.9,0,0,0,5,0,,R261,2025-05-02T08:00:00Z
+T0615,21,Metro,2024-08-04,7,2025-03-31,Standard,Month-to-month,6000,Automatic debit,Mobile only,60.1,0,1,1,4,0,,R615,2025-05-02T08:00:00Z
+T0879,37,Central,2023-06-24,21,2025-03-31,Plus,24-month,9400,Manual transfer,Fiber,172,4,3,1,3,0,,R879,2025-05-02T08:00:00Z
+T0563,39,Metro,2022-10-04,29,2025-03-31,Standard,24-month,5100,Manual transfer,Mobile only,41.3,4,2,5,2,0,,R563,2025-05-02T08:00:00Z
+T0868,41,Highlands,2019-11-12,64,2025-03-31,Plus,Month-to-month,9400,Automatic debit,Fiber,123.9,2,0,3,4,0,,R868,2025-05-02T08:00:00Z
+T0332,44,Coastal,2023-01-13,26,2025-03-31,Starter,Month-to-month,3800,Manual transfer,Mobile only,71.2,4,0,2,3,0,,R332,2025-05-02T08:00:00Z
+T0736,60,Highlands,2023-12-11,15,2025-03-31,Starter,12-month,5300,Manual transfer,Fiber,30.3,2,0,0,3,0,,R736,2025-05-02T08:00:00Z
+T0207,57,Lake,2025-01-24,2,2025-03-31,Starter,Month-to-month,4800,Automatic debit,Fiber,63.9,4,0,0,3,0,,R207,2025-05-02T08:00:00Z
+T0185,44,Highlands,2023-07-09,20,2025-03-31,Standard,Month-to-month,5100,Automatic debit,Mobile only,65.6,5,1,4,2,0,,R185,2025-05-02T08:00:00Z
+T0443,58,Highlands,2024-03-18,12,2025-03-31,Plus,12-month,8000,Automatic debit,DSL,115.7,2,0,4,3,0,,R443,2025-05-02T08:00:00Z
+T0397,50,Metro,2024-05-13,10,2025-03-31,Starter,Month-to-month,4000,Automatic debit,DSL,69,3,0,7,3,1,2025-04-18,R397,2025-05-02T08:00:00Z
+T0299,63,Central,2018-12-26,75,2025-03-31,Plus,24-month,8700,Automatic debit,Fiber,9.5,4,0,3,3,0,,R299,2025-05-02T08:00:00Z
+T0989,24,Highlands,2024-02-19,13,2025-03-31,Standard,Month-to-month,5800,Automatic debit,DSL,100.7,0,0,0,5,0,,R989,2025-05-02T08:00:00Z
+T0866,29,Central,2017-11-01,88,2025-03-31,Plus,Month-to-month,9400,Automatic debit,Fiber,212.4,0,0,0,4,0,,R866,2025-05-02T08:00:00Z
+T0966,45,Metro,2024-04-19,11,2025-03-31,Starter,Month-to-month,3700,Automatic debit,DSL,24.9,6,0,3,2,1,2025-04-12,R966,2025-05-02T08:00:00Z
+T0988,59,Metro,2019-01-25,74,2025-03-31,Plus,Month-to-month,9500,Manual transfer,Fiber,146.2,3,1,0,4,0,,R988,2025-05-02T08:00:00Z
+T0571,42,Central,2025-03-25,0,2025-03-31,Standard,Month-to-month,7100,Automatic debit,Fiber,64.6,2,0,1,3,0,,R571,2025-05-02T08:00:00Z
+T0874,44,Lake,2019-09-04,66,2025-03-31,Standard,12-month,6900,Automatic debit,Fiber,124.6,0,0,0,4,1,2025-04-03,R874,2025-05-02T08:00:00Z
+T0574,29,Coastal,2022-11-23,28,2025-03-31,Starter,24-month,4900,Automatic debit,Fiber,58,1,0,0,5,0,,R574,2025-05-02T08:00:00Z
+T0900,61,Central,2025-03-23,0,2025-03-31,Starter,Month-to-month,4300,Automatic debit,Fiber,68.8,0,1,0,5,0,,R900,2025-05-02T08:00:00Z
+T0098,18,Highlands,2022-08-12,31,2025-03-31,Standard,Month-to-month,USD 54.00,Manual transfer,Mobile only,77.3,6,1,5,2,1,2025-04-24,R98,2025-05-02T08:00:00Z
+T0873,31,Central,2022-09-16,30,2025-03-31,Standard,24-month,5900,Automatic debit,DSL,102.3,5,2,5,1,0,,R873,2025-05-02T08:00:00Z
+T0674,63,Coastal,2022-05-06,34,2025-03-31,Starter,Month-to-month,4300,Manual transfer,Fiber,34.9,2,0,5,3,1,2025-04-07,R674,2025-05-02T08:00:00Z
+T0061,60,Lake,2023-09-06,18,2025-03-31,Plus, MONTH-TO-MONTH ,9200,Automatic debit,Fiber,46.5,4,0,0,3,0,,R61,2025-05-02T08:00:00Z
+T0063,48,Central,2023-10-14,17,2025-03-31,Starter, MONTH-TO-MONTH ,3800,Manual transfer,DSL,9.3,3,3,3,3,1,2025-04-18,R63,2025-05-02T08:00:00Z
+T0250,68,Highlands,2022-08-05,31,2025-03-31,Starter,24-month,4500,Automatic debit,Fiber,36.5,4,1,0,4,0,,R250,2025-05-02T08:00:00Z
+T0014,51,Highlands,2023-07-25,20,2025-03-31,Starter,24-month,4500,Manual transfer,Fiber,7.9,0,0,1,unknown,0,,R14,2025-05-02T08:00:00Z
+T0846,43,Central,2024-05-19,10,2025-03-31,Starter,Month-to-month,4900,Manual transfer,Fiber,56.2,3,1,5,4,0,,R846,2025-05-02T08:00:00Z
+T0742,52,Coastal,2023-07-26,20,2025-03-31,Starter,Month-to-month,4000,Card,DSL,41.6,2,0,6,2,0,,R742,2025-05-02T08:00:00Z
+T0012,42,Coastal,2021-03-07,48,2025-03-31,Standard,Month-to-month,7100,Card,Fiber,N/A,2,0,0,4,0,,R12,2025-05-02T08:00:00Z
+T0266,45,Central,2021-04-28,47,2025-03-31,Starter,12-month,4300,Automatic debit,Fiber,61.7,4,0,2,2,0,,R266,2025-05-02T08:00:00Z
+T0629,25,Coastal,2024-08-23,7,2025-03-31,Standard,Month-to-month,5100,Automatic debit,Mobile only,118.1,2,3,2,4,0,,R629,2025-05-02T08:00:00Z
+T0192,74,Coastal,2024-08-04,7,2025-03-31,Standard,Month-to-month,6400,Automatic debit,DSL,40,1,2,2,3,1,2025-04-17,R192,2025-05-02T08:00:00Z
+T0220,54,Metro,2019-02-13,73,2025-03-31,Standard,Month-to-month,7000,Manual transfer,Fiber,9.4,0,0,0,4,0,,D20,2025-05-02T08:00:00Z
+T0545,59,Central,2023-04-27,23,2025-03-31,Plus,Month-to-month,9700,Automatic debit,Fiber,41.9,1,3,0,5,0,,R545,2025-05-02T08:00:00Z
+T0116,59,Metro,2020-01-24,62,2025-03-31,Standard,Month-to-month,5500,Manual transfer,Mobile only,48.6,0,0,0,4,No,,R116,2025-05-02T08:00:00Z
+T0343,48,Metro,2025-01-07,2,2025-03-31,Plus,24-month,8900,Automatic debit,Fiber,166.6,3,0,4,5,0,,R343,2025-05-02T08:00:00Z
+T0467,42,Coastal,2021-08-07,43,2025-03-31,Plus,24-month,7700,Automatic debit,DSL,137.9,2,0,3,4,1,2025-04-11,R467,2025-05-02T08:00:00Z
+T0981,48,Coastal,2021-12-16,39,2025-03-31,Standard,12-month,6200,Automatic debit,DSL,92.4,0,0,1,4,0,,R981,2025-05-02T08:00:00Z
+T0209,35,Central,2023-06-20,21,2025-03-31,Plus,12-month,9500,Automatic debit,Fiber,52.5,2,0,3,3,0,,D09,2025-05-02T08:00:00Z
+T0881,43,Metro,2021-04-19,47,2025-03-31,Plus,24-month,7500,Automatic debit,DSL,206,5,0,7,3,0,,R881,2025-05-02T08:00:00Z
+T0858,55,Central,2024-04-01,11,2025-03-31,Starter,Month-to-month,4300,Card,Fiber,40.3,1,0,0,5,0,,R858,2025-05-02T08:00:00Z
+T0725,47,Lake,2020-10-03,53,2025-03-31,Starter,Month-to-month,4100,Automatic debit,DSL,46.4,2,0,6,3,1,2025-04-14,R725,2025-05-02T08:00:00Z
+T0218,56,Lake,2023-10-07,17,2025-03-31,Plus,12-month,9100,Automatic debit,Fiber,97.1,1,0,2,4,0,,D18,2025-05-02T08:00:00Z
+T0219,55,Central,2018-06-10,81,2025-03-31,Plus,Month-to-month,8900,Automatic debit,DSL,117.9,5,1,1,5,0,,D19,2025-05-02T08:00:00Z
+T0786,48,Metro,2021-02-28,49,2025-03-31,Starter,Month-to-month,4300,Automatic debit,DSL,61.2,1,0,0,5,0,,R786,2025-05-02T08:00:00Z
+T0369,56,Coastal,2024-12-03,3,2025-03-31,Standard,Month-to-month,6700,Card,Fiber,16.1,2,0,0,5,0,,R369,2025-05-02T08:00:00Z
+T0586,36,Central,2022-09-28,30,2025-03-31,Standard,24-month,5200,Automatic debit,DSL,8.2,1,0,0,5,1,2025-04-14,R586,2025-05-02T08:00:00Z
+T0115,52,Lake,02/26/2022,37,2025-03-31,Standard,12-month,6000,Card,DSL,14.7,1,1,2,4,0,,R115,2025-05-02T08:00:00Z
+T0212,47,Highlands,2024-04-19,11,2025-03-31,Starter,24-month,3000,Automatic debit,Mobile only,8.9,4,0,1,4,0,,D12,2025-05-02T08:00:00Z
+T0450,28,Coastal,2023-02-25,25,2025-03-31,Standard,24-month,5000,Card,DSL,75.4,0,0,0,5,0,,R450,2025-05-02T08:00:00Z
+T0666,53,Coastal,2019-02-25,73,2025-03-31,Starter,24-month,4000,Automatic debit,DSL,70.6,1,1,0,5,0,,R666,2025-05-02T08:00:00Z
+T0931,66,Central,2020-05-03,58,2025-03-31,Standard,12-month,6000,Manual transfer,DSL,90.6,4,3,7,1,1,2025-04-11,R931,2025-05-02T08:00:00Z
+T0364,47,Highlands,2021-05-03,46,2025-03-31,Standard,Month-to-month,5100,Card,Mobile only,105.4,1,0,2,2,0,,R364,2025-05-02T08:00:00Z
+T0949,62,Metro,2025-02-18,1,2025-03-31,Starter,Month-to-month,3900,Card,Mobile only,49.2,6,1,5,2,1,2025-04-24,R949,2025-05-02T08:00:00Z
+T0458,40,Lake,2021-08-11,43,2025-03-31,Standard,Month-to-month,6600,Automatic debit,Fiber,101.7,0,0,0,5,0,,R458,2025-05-02T08:00:00Z
+T0322,27,Highlands,2017-12-07,87,2025-03-31,Starter,12-month,4400,Card,Fiber,65.2,2,0,1,4,0,,R322,2025-05-02T08:00:00Z
+T0220,54,Metro,2019-02-13,73,2025-03-31,Standard,Month-to-month,7000,Manual transfer,Fiber,9.4,0,0,0,4,0,,R220,2025-05-02T08:00:00Z
+T0811,37,Highlands,2021-08-06,43,2025-03-31,Standard,Month-to-month,5800,Manual transfer,Mobile only,44.1,3,0,1,3,1,2025-04-22,R811,2025-05-02T08:00:00Z
+T0777,27,Lake,2022-02-18,37,2025-03-31,Starter,Month-to-month,4500,Automatic debit,Fiber,10.6,1,0,3,3,0,,R777,2025-05-02T08:00:00Z
+T0424,18,Lake,2020-04-07,59,2025-03-31,Plus,12-month,9000,Card,DSL,13.4,0,0,1,5,0,,R424,2025-05-02T08:00:00Z
+T0686,47,Central,2021-06-27,45,2025-03-31,Standard,12-month,6000,Automatic debit,DSL,63.1,2,0,6,2,1,2025-04-26,R686,2025-05-02T08:00:00Z
+T0085,45,Central,2024-10-22,5,2025-03-31,Starter,Month-to-month,USD 36.00,Manual transfer,Mobile only,71.7,3,0,5,3,1,2025-04-06,R85,2025-05-02T08:00:00Z
+T0926,45,Lake,2019-07-22,68,2025-03-31,Standard,12-month,7100,Automatic debit,Fiber,73,2,0,0,3,0,,R926,2025-05-02T08:00:00Z
+T0209,35,Central,2023-06-20,21,2025-03-31,Plus,12-month,9500,Automatic debit,Fiber,52.5,2,0,3,3,0,,R209,2025-05-02T08:00:00Z
+T0826,61,Metro,2023-06-12,21,2025-03-31,Starter,24-month,4600,Card,Fiber,29.9,1,3,3,3,0,,R826,2025-05-02T08:00:00Z
+T0245,37,Lake,2021-03-12,48,2025-03-31,Plus,Month-to-month,8900,Automatic debit,Fiber,151,4,1,1,5,0,,R245,2025-05-02T08:00:00Z
+T0546,51,Coastal,2019-02-22,73,2025-03-31,Standard,Month-to-month,6400,Manual transfer,Fiber,14.9,0,1,0,5,0,,R546,2025-05-02T08:00:00Z
+T0647,36,Highlands,2025-03-02,0,2025-03-31,Plus,Month-to-month,8800,Manual transfer,Fiber,194.9,6,2,5,1,1,2025-04-28,R647,2025-05-02T08:00:00Z
+T0274,53,Central,2022-01-21,38,2025-03-31,Standard,Month-to-month,5100,Manual transfer,Mobile only,59.1,1,0,0,5,0,,R274,2025-05-02T08:00:00Z
+T0716,38,Metro,2021-05-22,46,2025-03-31,Starter,12-month,5000,Automatic debit,Fiber,19.9,3,3,0,4,0,,R716,2025-05-02T08:00:00Z
+T0848,32,Central,2025-01-09,2,2025-03-31,Starter,24-month,4700,Manual transfer,Fiber,41.2,2,0,4,2,0,,R848,2025-05-02T08:00:00Z
+T0044,52,Metro,2019-10-17,65,2025-03-31, PLUS ,Month-to-month,8900,Card,Fiber,173,1,0,4,2,0,,R44,2025-05-02T08:00:00Z
+T0054,59,Metro,2024-07-04,8,2025-03-31, STARTER ,Month-to-month,4300,Automatic debit,Fiber,10.4,0,0,0,4,0,,R54,2025-05-02T08:00:00Z
+T0588,40,Highlands,2024-10-10,5,2025-03-31,Starter,Month-to-month,3800,Card,Mobile only,7.2,1,0,2,2,0,,R588,2025-05-02T08:00:00Z
+T0519,67,Highlands,2018-03-18,84,2025-03-31,Standard,12-month,5800,Card,Mobile only,21.9,4,0,0,3,1,2025-04-22,R519,2025-05-02T08:00:00Z
+T0940,52,Lake,2017-09-26,90,2025-03-31,Starter,12-month,3600,Automatic debit,DSL,71.6,3,0,7,1,0,,R940,2025-05-02T08:00:00Z
+T0404,54,Coastal,2024-07-19,8,2025-03-31,Standard,Month-to-month,7400,Automatic debit,Fiber,48.9,3,0,0,4,0,,R404,2025-05-02T08:00:00Z
+T0073,61,Central,2022-08-10,31,2025-03-31,Plus,Month-to-month,9000, manual transfer ,DSL,80.4,4,2,2,3,1,2025-04-25,R73,2025-05-02T08:00:00Z
+T0118,19,Highlands,2022-10-16,29,2025-03-31,Plus,24-month,9300,Manual transfer,Fiber,138.4,2,3,0,4,No,,R118,2025-05-02T08:00:00Z
+T0055,44,Lake,2023-02-01,25,2025-03-31, STANDARD ,12-month,6700,Automatic debit,DSL,12.6,4,0,2,3,0,,R55,2025-05-02T08:00:00Z
+T0641,43,Highlands,2018-12-09,75,2025-03-31,Standard,12-month,7200,Automatic debit,Fiber,74.5,3,3,1,5,0,,R641,2025-05-02T08:00:00Z
+T0028,56,Coastal,2024-05-09,10,2025-03-31,Standard,Month-to-month,6400,Manual transfer,DSL,13.5,3,1,0,unknown,1,2025-04-06,R28,2025-05-02T08:00:00Z
+T0897,61,Metro,2019-10-17,65,2025-03-31,Standard,12-month,5900,Automatic debit,DSL,43.1,6,0,4,2,0,,R897,2025-05-02T08:00:00Z
+T0344,62,Lake,2025-03-19,0,2025-03-31,Starter,Month-to-month,4000,Manual transfer,Mobile only,19.9,0,1,0,4,0,,R344,2025-05-02T08:00:00Z
+T0271,50,Central,2023-03-24,24,2025-03-31,Standard,24-month,5400,Card,DSL,119.8,1,0,2,5,0,,R271,2025-05-02T08:00:00Z
+T0613,46,Highlands,2024-02-25,13,2025-03-31,Standard,Month-to-month,6900,Manual transfer,Fiber,69.7,3,0,0,5,0,,R613,2025-05-02T08:00:00Z
+T0262,54,Metro,2022-12-14,27,2025-03-31,Standard,Month-to-month,6700,Automatic debit,Fiber,6.1,5,1,2,3,1,2025-04-30,R262,2025-05-02T08:00:00Z
+T0941,50,Coastal,2024-12-18,3,2025-03-31,Starter,12-month,4600,Automatic debit,Fiber,58.1,0,0,0,5,0,,R941,2025-05-02T08:00:00Z
+T0469,60,Metro,2018-05-18,82,2025-03-31,Starter,12-month,3600,Automatic debit,DSL,31.6,3,1,7,3,1,2025-04-12,R469,2025-05-02T08:00:00Z
+T0280,47,Coastal,2017-06-09,93,2025-03-31,Starter,Month-to-month,4100,Manual transfer,DSL,26.2,1,0,0,4,0,,R280,2025-05-02T08:00:00Z
+T0801,33,Highlands,2021-05-22,46,2025-03-31,Standard,Month-to-month,5700,Manual transfer,DSL,91,3,3,2,3,1,2025-04-12,R801,2025-05-02T08:00:00Z
+T0201,52,Coastal,2017-06-05,93,2025-03-31,Standard,24-month,6500,Automatic debit,Fiber,74.7,2,3,3,3,0,,D01,2025-05-02T08:00:00Z
+T0273,56,Coastal,2023-01-14,26,2025-03-31,Plus,12-month,9700,Automatic debit,Fiber,161.9,5,0,5,2,1,2025-04-22,R273,2025-05-02T08:00:00Z
+T0208,55,Highlands,2019-05-19,70,2025-03-31,Standard,Month-to-month,6400,Automatic debit,DSL,24.9,1,0,1,5,0,,R208,2025-05-02T08:00:00Z
+T0147,59,Metro,2018-03-28,84,2025-03-31,Standard,Month-to-month,5100,Automatic debit,Mobile only,102.8,0,1,2,3,0,,R147,2025-05-02T08:00:00Z
+T0508,36,Lake,2018-04-14,83,2025-03-31,Standard,24-month,6000,Card,DSL,94.3,3,0,4,2,0,,R508,2025-05-02T08:00:00Z
+T0580,52,Central,2025-02-19,1,2025-03-31,Standard,24-month,5400,Automatic debit,Mobile only,10.6,3,0,5,1,0,,R580,2025-05-02T08:00:00Z
+T0800,28,Metro,2020-08-09,55,2025-03-31,Plus,12-month,9000,Automatic debit,Fiber,113.6,1,0,0,5,0,,R800,2025-05-02T08:00:00Z
+T0137,60,Metro,2019-01-01,74,2025-03-31,Standard,Month-to-month,5600,Automatic debit,Mobile only,92.1,2,1,3,5,0,,R137,2025-05-02T08:00:00Z
+T0818,46,Coastal,2024-03-11,12,2025-03-31,Standard,Month-to-month,6900,Automatic debit,Fiber,89.3,0,0,0,4,0,,R818,2025-05-02T08:00:00Z
+T0128,58,Coastal,2022-07-05,32,2025-03-31,Standard,Month-to-month,6100,Manual transfer,DSL,108.6 GB,2,2,2,3,0,,R128,2025-05-02T08:00:00Z
+T0610,53,Coastal,2022-05-22,34,2025-03-31,Standard,12-month,7300,Automatic debit,Fiber,93.5,1,0,1,5,1,2025-04-07,R610,2025-05-02T08:00:00Z
+T0630,28,Lake,2024-09-02,6,2025-03-31,Standard,Month-to-month,6400,Automatic debit,Fiber,130.3,3,0,3,2,1,2025-04-26,R630,2025-05-02T08:00:00Z
+T0998,48,Lake,2021-06-05,45,2025-03-31,Standard,24-month,6100,Card,Fiber,54.8,0,0,1,5,0,,R998,2025-05-02T08:00:00Z
+T0097,45,Metro,2019-06-26,69,2025-03-31,Starter,12-month,USD 54.00,Automatic debit,Fiber,40.2,0,0,0,5,0,,R97,2025-05-02T08:00:00Z
+T0204,63,Central,2019-01-24,74,2025-03-31,Plus,Month-to-month,9100,Card,DSL,180.4,1,1,0,5,0,,D04,2025-05-02T08:00:00Z
+T0708,57,Highlands,2017-05-01,94,2025-03-31,Plus,12-month,9100,Card,Fiber,66.5,1,0,0,4,0,,R708,2025-05-02T08:00:00Z
+T0457,60,Highlands,2024-10-14,5,2025-03-31,Standard,Month-to-month,7500,Card,Fiber,131.7,3,1,3,3,1,2025-04-04,R457,2025-05-02T08:00:00Z
+T0538,33,Lake,2020-10-07,53,2025-03-31,Plus,Month-to-month,8900,Card,Fiber,178.5,2,1,1,3,1,2025-04-09,R538,2025-05-02T08:00:00Z
+T0351,59,Coastal,2022-09-18,30,2025-03-31,Standard,12-month,6400,Automatic debit,Fiber,95,0,0,0,5,0,,R351,2025-05-02T08:00:00Z
+T0959,52,Coastal,2019-08-10,67,2025-03-31,Starter,12-month,5000,Automatic debit,Fiber,35.4,4,2,0,5,0,,R959,2025-05-02T08:00:00Z
+T0439,35,Metro,2024-06-25,9,2025-03-31,Plus,Month-to-month,8900,Manual transfer,Fiber,69.5,3,0,1,4,0,,R439,2025-05-02T08:00:00Z
+T0377,58,Metro,2024-06-09,9,2025-03-31,Starter,Month-to-month,4200,Manual transfer,DSL,26.4,1,3,3,4,1,2025-04-29,R377,2025-05-02T08:00:00Z
+T0860,54,Metro,2024-09-06,6,2025-03-31,Plus,Month-to-month,9200,Manual transfer,Fiber,93.6,1,1,1,5,0,,R860,2025-05-02T08:00:00Z
+T0825,18,Metro,2024-04-28,11,2025-03-31,Plus,Month-to-month,9600,Card,Fiber,157.8,4,0,0,5,1,2025-04-20,R825,2025-05-02T08:00:00Z
+T0847,45,Highlands,2025-03-22,0,2025-03-31,Plus,Month-to-month,8100,Manual transfer,DSL,41.8,1,3,3,2,0,,R847,2025-05-02T08:00:00Z
+T0844,22,Lake,2024-12-17,3,2025-03-31,Starter,12-month,4000,Automatic debit,DSL,41.9,3,0,1,3,0,,R844,2025-05-02T08:00:00Z
+T0688,20,Coastal,2025-01-17,2,2025-03-31,Standard,12-month,7400,Automatic debit,Fiber,21.1,2,0,2,4,0,,R688,2025-05-02T08:00:00Z
+T0152,35,Metro,2023-07-04,20,2025-03-31,Standard,Month-to-month,7300,Card,Fiber,13.2,0,0,0,4,1,2025-04-17,R152,2025-05-02T08:00:00Z
+T0639,33,Metro,2021-06-14,45,2025-03-31,Standard,12-month,5700,Automatic debit,DSL,73.1,0,2,1,4,1,2025-04-16,R639,2025-05-02T08:00:00Z
+T0807,58,Metro,2022-12-27,27,2025-03-31,Standard,Month-to-month,6900,Manual transfer,Fiber,86.3,3,1,2,4,0,,R807,2025-05-02T08:00:00Z
+T0999,49,Coastal,2022-08-06,31,2025-03-31,Starter,Month-to-month,5300,Card,Fiber,28.7,1,2,1,5,0,,R999,2025-05-02T08:00:00Z
+T0440,53,Lake,2024-09-17,6,2025-03-31,Starter,Month-to-month,4600,Card,Fiber,20.8,5,1,1,2,0,,R440,2025-05-02T08:00:00Z
+T0374,68,Coastal,2021-06-20,45,2025-03-31,Standard,Month-to-month,6700,Manual transfer,Fiber,27.8,1,2,2,5,0,,R374,2025-05-02T08:00:00Z
+T0712,69,Lake,2025-03-20,0,2025-03-31,Plus,12-month,9800,Automatic debit,Fiber,170.8,1,1,0,4,0,,R712,2025-05-02T08:00:00Z
+T0024,43,Central,2017-07-16,92,2025-03-31,Plus,12-month,9200,Manual transfer,Fiber,167.8,0,2,0,unknown,0,,R24,2025-05-02T08:00:00Z
+T0938,24,Metro,2025-03-19,0,2025-03-31,Standard,Month-to-month,6400,Card,Fiber,118.3,3,0,0,5,0,,R938,2025-05-02T08:00:00Z
+T0227,35,Coastal,2024-07-07,8,2025-03-31,Standard,Month-to-month,5700,Automatic debit,DSL,126.5,2,0,1,3,0,,R227,2025-05-02T08:00:00Z
+T0418,63,Highlands,2024-11-14,4,2025-03-31,Standard,Month-to-month,7200,Card,Fiber,6.7,2,0,0,3,0,,R418,2025-05-02T08:00:00Z
+T0309,52,Central,2025-03-25,0,2025-03-31,Starter,Month-to-month,3800,Manual transfer,DSL,42.9,0,2,0,5,0,,R309,2025-05-02T08:00:00Z

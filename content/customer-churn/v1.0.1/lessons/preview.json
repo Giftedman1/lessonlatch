@@ -1,0 +1,26 @@
+[
+  {
+    "id": "case",
+    "title": "The April retention decision",
+    "minutes": 25,
+    "objectives": [
+      "Define voluntary churn for a fixed eligible cohort.",
+      "Write a testable retention hypothesis and identify a denominator.",
+      "Plan a five-hour portfolio project using Excel, SQL and Power BI."
+    ],
+    "explanation": [
+      "HarborLine Mobile is a fictional telecom operator. Its retention lead can fund one small pilot next month. The finance partner needs a transparent exposure metric, and the customer operations lead needs a segment that can be identified before a customer leaves. Your job is to give the team a defensible starting point.",
+      "The eligible population is 1,000 accounts active at the close of 31 March 2025. The outcome is voluntary disconnection from 1 April through 30 April. Divide the count of eligible customers who leave by the entire eligible cohort under the same filters. March activity can support the analysis. April disconnection is an outcome.",
+      "You will clean a messy export in Excel and SQLite, compare segments in SQL and an Excel PivotTable, then build a Power BI report. Your portfolio submission includes the quality log, query file, dashboard and one-page executive brief.",
+      "Example from the preview extract. T0001 and T0004 are both Starter subscribers with three support contacts. One churned and one stayed. A contact count alone cannot explain either outcome."
+    ],
+    "steps": [
+      "Open the five-row public extract and find two different tenure or support-contact patterns.",
+      "Write a hypothesis of the form: among accounts active at cutoff, customers with X have a higher April churn rate than comparable accounts with Y.",
+      "List which fields, dates and segment counts you would need to test that hypothesis. Outline your four deliverables and who would read each.",
+      "Self-check: include accounts active at the 31 March cutoff in the denominator. In the numerator count only those eligible accounts that voluntarily disconnected in April."
+    ],
+    "outcome": "Save a short hypothesis, its numerator and denominator, and a one-paragraph project plan in your own notes.",
+    "mistake": "A five-row preview illustrates the fields. It is too small to estimate April churn for the full cohort."
+  }
+]

@@ -1,0 +1,28 @@
+# Optional learner-owned Pudge lab. Save as compose.yml in a fresh project folder.
+# From the pinned Testnet template, prepare one reviewed config.yml per role.
+# Before startup see Version-pinned Testnet setup for the required settings and key files.
+# Validate only: docker compose -p fiber-course config --quiet
+# Each .secrets.env contains only FIBER_SECRET_KEY_PASSWORD; never print it.
+# No host ports. The lab requires outbound HTTPS for the chosen CKB Testnet RPC.
+services:
+  payer:
+    image: nervos/fiber:0.10.1@sha256:a808a66e9b3d0f8b31fc848e6a96b7e225add71213b266f01e1a5780abdfbbab
+    command: ["fnn", "-d", "/fiber", "-c", "/fiber/config.yml"]
+    env_file:
+      - ./payer.secrets.env
+    volumes:
+      - ./payer-data:/fiber
+    networks:
+      - lab
+  merchant:
+    image: nervos/fiber:0.10.1@sha256:a808a66e9b3d0f8b31fc848e6a96b7e225add71213b266f01e1a5780abdfbbab
+    command: ["fnn", "-d", "/fiber", "-c", "/fiber/config.yml"]
+    env_file:
+      - ./merchant.secrets.env
+    volumes:
+      - ./merchant-data:/fiber
+    networks:
+      - lab
+networks:
+  lab:
+    driver: bridge

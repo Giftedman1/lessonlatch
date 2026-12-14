@@ -1,0 +1,66 @@
+[
+  {
+    "id": "profile",
+    "title": "Import and profile the export",
+    "minutes": 30,
+    "objectives": [
+      "Identify the grain, column types and missing markers.",
+      "Build a raw profile before transforming the export."
+    ],
+    "explanation": [
+      "The raw extract has one row per exported record, which can differ from one row per customer. Customer ID is text. Counts and cents are integers after cleaning; activation and churn dates are dates; usage is decimal GB. Explicitly recording types prevents Excel from silently overriding the source representation.",
+      "The profile should include row count, distinct ID count and number of repeated keys, along with candidate missing tokens per field. Profile dollar-formatted charges and mixed date strings as text first.",
+      "Example. T0001's customer ID remains text and its usage field is missing in the original export. Counting it in the eligible cohort and leaving that field unknown are separate decisions."
+    ],
+    "steps": [
+      "Open raw.csv in desktop Excel through Data → Get Data → From Text/CSV and choose Transform Data. Keep the source columns as text for profiling and remove any automatic Changed Type step.",
+      "Use Column Quality, Column Distribution and Column Profile for the entire dataset. In a reference query, count rows and group by customer_id to count distinct keys and IDs with more than one row.",
+      "Inspect an example each of a charge with USD, a slash date and a satisfaction field with an unknown marker. Log the affected field, proposed rule and audit check.",
+      "Before cleaning, open the preparation guide and set up a separate Power Query cleaning query and an in-memory SQLite reference session."
+    ],
+    "outcome": "Produce a staging profile, with counts for records, unique IDs and duplicate keys, and at least four documented quality issues.",
+    "mistake": "The source row count is not the number of customers. Do not infer schema types from Excel's first screen."
+  },
+  {
+    "id": "clean",
+    "title": "Resolve records and standardize fields",
+    "minutes": 35,
+    "objectives": [
+      "Apply an explicit, deterministic duplicate rule.",
+      "Normalize categorical values and convert dates, cents and missing markers consistently."
+    ],
+    "explanation": [
+      "Keep the row with the greatest UTC export_updated_at per account. Break ties by the alphabetically earliest source_row_id. An older export can contain a different charge, so simply keeping the first imported row can change the result.",
+      "Unknown satisfaction and usage stay blank. Trim and standardize category labels with the dictionary, parse slash dates with an explicit US locale, and convert USD-prefixed dollar amounts into integer cents. Keep plain integer charges as cents.",
+      "Example. T0201 is one of the repeated account keys. After comparing its provenance fields and checking that its business values agree, keep one record under the documented tie-breaker."
+    ],
+    "steps": [
+      "Group by customer_id in Power Query, sort each nested group by export_updated_at descending and source_row_id ascending, and take its first row. Use power-query.txt in a blank query with a Text parameter named RawCsvPath if you want a reusable implementation.",
+      "Replace usage N/A and whitespace or unknown satisfaction with null. Trim and map plan, contract and payment labels. Strip the GB suffix from usage and convert to decimal.",
+      "For charge fields starting with USD, parse the number with US decimal conventions, multiply by 100 and round to an integer. For slash dates use MM/dd/yyyy; parse ISO values otherwise. Map Yes/No and 1/0 to binary values.",
+      "Export one cleaned row per customer with the canonical column names. Match the record count and types first, then reconcile against the independent SQLite output."
+    ],
+    "outcome": "Produce a cleaned CSV with consistent units, valid categories and one record per customer.",
+    "mistake": "SATISFACTION 0 is not a valid replacement for missing. Do not multiply already-normalized cents by 100."
+  },
+  {
+    "id": "validate",
+    "title": "Reconcile and sign off the clean dataset",
+    "minutes": 20,
+    "objectives": [
+      "Verify row and key counts in SQLite.",
+      "Test ranges, date windows and the separation of predictor and outcome fields."
+    ],
+    "explanation": [
+      "Validation is an evidence trail. An old row removed by deduplication needs a different explanation from an unknown value kept for analysis. Use the data dictionary as a contract and compare your clean output to the reference before doing EDA.",
+      "Example. Compare the clean table's row count and distinct ID count. Equal results show there are no duplicate keys, while the date and missing-value checks establish different constraints."
+    ],
+    "steps": [
+      "Follow the preparation guide to load raw.csv into the all-text raw_telecom table. Skip its header. In the same SQLite session, run clean.sql and validation.sql in that order and compare the results with the Power Query profile.",
+      "Confirm that each churn date falls in April and that churn dates are blank for customers who stayed. Inspect type, range, category and null checks.",
+      "Complete the data-quality report and record any differences. Keep churn_date, churned and export metadata outside the pre-cutoff predictor list."
+    ],
+    "outcome": "Deliver a clean CSV and quality log. Check for 1,025 raw records, 1,000 cleaned accounts, 12 unknown usage values, 24 unknown satisfaction ratings and zero invalid cleaned rows.",
+    "mistake": "Export timestamps track export order. They do not describe an event available at the March cutoff."
+  }
+]

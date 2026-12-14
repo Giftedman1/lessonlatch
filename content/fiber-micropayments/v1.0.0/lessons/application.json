@@ -1,0 +1,46 @@
+[
+  {
+    "id": "design",
+    "title": "Designing a micropayment application",
+    "minutes": 30,
+    "objectives": [
+      "Draw the trust boundary for a pay-per-resource application.",
+      "Define a durable intent that separates price, scope, payment identity and workflow state."
+    ],
+    "explanation": [
+      "Reserve authority for server-side components. The browser can request a quote, confirm it with consent and read status. It does not choose the price, mark payment verified, mint access or directly call a node. The trusted adapter exercises only the configured payer and merchant roles for its environment.",
+      "Persist the intended account, resource, principal, fee cap, network and merchant before dispatch. Ordinary invoices can allocate a new hash if blindly recreated. A production design should persist a write-ahead expected identity where supported, then bind the real invoice to the intent before giving a send permit. If issuance becomes uncertain without a known hash, pause rather than inventing one.",
+      "The offline starter creates a unique simulated invoice identifier and gates changes inside SQLite transactions. It intentionally has no RPC client, identity provider or HTTP interface. The production responsibilities you need to add are separated from the learning exercise."
+    ],
+    "steps": [
+      "Sketch buyer, server, trusted adapter, ledger and protected resource. Mark which arrows are allowed from the browser.",
+      "Inspect the starter guide and run the command in a fresh local folder. Locate the intent and grant uniqueness constraints.",
+      "Knowledge check: a client changes 3,000,000 to 1,000,000 in a confirmation request. Where must the canonical amount come from?",
+      "Resources for this lesson: Payment lifecycle diagram; Offline starter guide; Offline application reference (TXT)."
+    ],
+    "outcome": "Submit a diagram and a field list with an authoritative source for every field. The price comes from the server-side offer.",
+    "mistake": "An invoice and an intent have different lifetimes. Keep secrets and encoded invoices out of browser storage, developer logs and public examples."
+  },
+  {
+    "id": "access",
+    "title": "Connecting payments to digital access",
+    "minutes": 30,
+    "objectives": [
+      "Grant and check one account-scoped entitlement after matched merchant evidence.",
+      "Demonstrate that a second account, replayed evidence or a payer-only result cannot acquire access."
+    ],
+    "explanation": [
+      "A verified purchase can grant account-scoped permission to use a resource. The permission does not transfer copyright or give redistribution rights. Learning completion is a separate activity record. A receipt explains the transaction; the entitlement is what the resource endpoint checks on every request.",
+      "An idempotent grant uses a stable key such as account plus resource. Check and update the intent and insert the grant in one transaction, so a crash cannot leave the buyer with a settled result but no recoverable grant. Persist both; reads should not create charges.",
+      "The starter keeps the grant in SQLite so you can replay and restart. The simulated observation represents a response received over a trusted merchant connection. In a deployed system it must never be accepted as a browser-supplied proof."
+    ],
+    "steps": [
+      "Run the starter and open the Entitlement and access exercise. Demonstrate denied access before confirming merchant evidence.",
+      "Run the wrong account, wrong asset and repeated Paid checks. Compare the single grant and the fee-pending state.",
+      "Knowledge check: if a payer reports Success but merchant state is Received, which part of the product should change and which must stay locked?",
+      "Resources for this lesson: Entitlement and access-control exercise; Offline application reference (TXT); Offline application tests (TXT)."
+    ],
+    "outcome": "Show before/after access and one grant despite multiple observations. The status may say verification is in progress; the resource remains locked until matched Paid evidence.",
+    "mistake": "Do not expose private object keys as access credentials. Bind reads to an authenticated identity and expiry-check any permitted signed resource link."
+  }
+]

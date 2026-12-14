@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ckb",
+    "title": "Understanding Nervos CKB",
+    "minutes": 20,
+    "objectives": [
+      "Convert native CKB into integer shannons and back.",
+      "Classify a funding transaction and an in-channel payment by layer."
+    ],
+    "explanation": [
+      "Nervos CKB is the Layer 1 chain in this exercise. Transactions consume previously live cells and create new cells; a cell has capacity and a lock, and can have a type and data. Spending an input requires satisfying its lock. A channel funding transaction creates an on-chain output associated with the channel.",
+      "Native CKB is represented in shannons. One CKB is 100,000,000 shannons. Convert a decimal input as text or choose an integer in advance. JavaScript floating-point multiplication is a poor basis for an authorisation limit. Example: 0.03 CKB is exactly 3,000,000 shannons, encoded as 0x2dc6c0 in the pinned Fiber RPC.",
+      "Pudge is CKB's public Testnet. A chain endpoint answers block and transaction queries; a Fiber node answers channel and payment queries. A committed CKB channel funding transaction is evidence about funding, not a receipt for a later off-chain purchase."
+    ],
+    "steps": [
+      "Use the glossary to label cell, funding outpoint, native token, chain endpoint and shannon.",
+      "Compute 0.02 CKB and 0.00001 CKB in shannons. Compute the total reservation for a 0.03 CKB principal and that fee cap.",
+      "Knowledge check: which system can establish that a funding transaction committed? Which system reports an invoice as Paid?",
+      "Resources for this lesson: CKB and Fiber glossary."
+    ],
+    "outcome": "Return 2,000,000; 1,000; and 3,001,000 shannons, plus a two-row CKB/Fiber evidence table.",
+    "mistake": "If an RPC returns a hex value, convert it using BigInt and preserve integer precision. Never interpret a reference USD price as a CKB exchange rate."
+  },
+  {
+    "id": "channels",
+    "title": "Fiber Network and payment channels",
+    "minutes": 20,
+    "objectives": [
+      "Read channel balances from each participant’s perspective.",
+      "Explain why a funded wallet and a ready channel do not guarantee a usable route."
+    ],
+    "explanation": [
+      "A bilateral channel has local and remote balances from the queried node’s perspective. A wallet's on-chain balance is separate. Sending in one direction consumes balance on that side and shifts it towards the other participant. The balance shown is not necessarily immediately usable if value is already committed to pending transfers or minimums apply.",
+      "An invoice communicates a requested payment. A payment hash identifies the condition tying payment to proof; a preimage is sensitive and must not become public telemetry. A route can cross several channels. Every forward hop needs sufficient usable liquidity. A conditional transfer may be held while a payment is unresolved.",
+      "In a simplified direct channel with balances 80 and 20, a fee-free payment of 5 from the first party results in 75 and 25 once pending transfers clear. Both parties see the same allocation with local and remote reversed. This model deliberately omits funding reserve and route fees."
+    ],
+    "steps": [
+      "Trace the payment channel diagram from chain funding to a verified resource purchase.",
+      "Draw the two node perspectives before and after the 5-unit payment. Add a separate wallet line and annotate that its value is unspecified.",
+      "Knowledge check: would a wallet with 10,000 Testnet CKB fix a peer with zero outgoing balance on an existing channel without further work? Explain why.",
+      "Resources for this lesson: CKB and Fiber glossary; Payment channel architecture."
+    ],
+    "outcome": "Produce a before/after directional ledger and identify one cause of route failure despite a correctly formed invoice.",
+    "mistake": "If nodes disagree, compare the expected peer, final channel ID, enabled/ready state and pending transfers before interpreting balances. Do not create another channel just to test an ambiguous result."
+  }
+]

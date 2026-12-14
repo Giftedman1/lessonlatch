@@ -1,0 +1,7 @@
+customer_id,tenure_months,plan,monthly_charge_cents,support_contacts,churned
+S001,2,starter,1500,3,1
+S002,14,standard,3500,0,0
+S003,7,standard,3500,2,1
+S004,26,plus,6500,1,0
+S005,1,starter,1500,0,0
+S006,19,plus,6500,4,1

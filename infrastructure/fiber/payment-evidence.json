@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "lab": "LessonLatch Fiber Payment Lab",
+  "observed_date_utc": "2026-12-11",
+  "amount_encoding": "base-10 shannon strings; 100000000 shannons per CKB",
+  "network": {
+    "ckb": "Pudge",
+    "fiber_invoice_currency": "Fibt",
+    "genesis_hash": "0x10639e0895502b5688a6be8cf69460d76541bfa4821629d86d62ba0aae3f9606",
+    "primary_ckb_rpc": "https://testnet.ckbapp.dev/",
+    "effective_ckb_rpc": "https://testnet.ckb.dev/"
+  },
+  "fiber": {
+    "release": "v0.10.1",
+    "reference_commit": "d9b6bbd74faf5b168244e3ddea5b6762a04e0a71",
+    "binary_commit_description": "d9b6bbd-dirty 2026-11-14",
+    "binary_build_provenance": "unresolved",
+    "image_tag": "fiber:local",
+    "image_id": "sha256:f20c9fe0c372f0160eb93d285528b067d1eac1cad5208bf6902345f212ce1e73",
+    "image_platform": "linux/amd64",
+    "compose_version": "v5.6.1",
+    "compose_files": [
+      "compose.yml",
+      "compose.ckb-fallback.yml"
+    ],
+    "config_sha256": {
+      "compose.yml": "55737a8bbd03cbe33065480da1318c901853c2cb922fbbadea380375e614f35e",
+      "compose.ckb-fallback.yml": "9d8926c868856d74efa80c10a8ae0aed12211fab232b91b0a0f1e1aa6831c6c6",
+      "testnet.yml": "0e9a07b20f4cce4b065fcc625ab429f4d33aeae4b087fa07da1e74e4411146b7",
+      "node.sh": "f2e8210483acb23b98bb393a72401c8b378daad2b7403fe79f7871f2f36bc1e2",
+      "Start-FiberLab.ps1": "1437ee5786042015cf16012a9784952908349814f90b35c93347df5b95507db0"
+    }
+  },
+  "channel": {
+    "temporary_id": "0x964020720f5ccc0accecc7770aefb79dc2f83b942b74646674ce8535dbcd0898",
+    "id": "0x31981325e248876bca6621030911fdf7de492056f7512e49fb65c6605594dee7",
+    "public": false,
+    "asset": "CKB",
+    "state_by_node": {
+      "learner": "ChannelReady",
+      "merchant": "ChannelReady"
+    },
+    "both_ready_observed_at_utc": "2026-12-11T14:54:22.1742067Z",
+    "funding": {
+      "transaction_hash": "0x6c3883a193485b811b179516de4669b3da386d21aafdde0de703a6aabcaec5a9",
+      "output_index": 0,
+      "outpoint_hex": "0x6c3883a193485b811b179516de4669b3da386d21aafdde0de703a6aabcaec5a900000000",
+      "block_height": 23353129,
+      "block_hash": "0x3cf2fef7378d78b905b7b01a78041e6989504bf81cfada8c6d8d237ce16bf15d",
+      "block_timestamp_utc": "2026-12-11T14:53:38.879Z",
+      "status": "committed",
+      "output_capacity_shannons": "30000000000",
+      "contribution_shannons": {
+        "learner": "20000000000",
+        "merchant": "10000000000"
+      },
+      "fee_shannons": "710",
+      "fee_method": "sum resolved input capacities minus sum output capacities",
+      "fee_share_shannons": {
+        "learner": "464",
+        "merchant": "246"
+      },
+      "previous_inputs": [
+        {
+          "role": "learner",
+          "transaction_hash": "0x8ad278c3241e85e494c5fd59d7ea2195c6b7ab2be0d90b5235cb3cd268155448",
+          "output_index": 0,
+          "capacity_shannons": "1000000000000",
+          "confirmations_at_prefunding_check": 10
+        },
+        {
+          "role": "merchant",
+          "transaction_hash": "0xfaf6bc2bb1d4a1af8f566fd093d5008e2447c1cf2345cccef8ecc1a95e10563a",
+          "output_index": 0,
+          "capacity_shannons": "1000000000000",
+          "confirmations_at_prefunding_check": 5
+        }
+      ],
+      "confirmed_by": [
+        {
+          "rpc": "https://testnet.ckbapp.dev/",
+          "observed_at_utc": "2026-12-11T15:01:50.4936579Z"
+        },
+        {
+          "rpc": "https://testnet.ckb.dev/",
+          "observed_at_utc": "2026-12-11T15:01:51.6242062Z"
+        }
+      ]
+    },
+    "spendable_balances": {
+      "before": {
+        "learner": {
+          "local_shannons": "10000000000",
+          "remote_shannons": "0",
+          "pending_tlcs": 0
+        },
+        "merchant": {
+          "local_shannons": "0",
+          "remote_shannons": "10000000000",
+          "pending_tlcs": 0
+        }
+      },
+      "after": {
+        "learner": {
+          "local_shannons": "9999000000",
+          "remote_shannons": "1000000",
+          "pending_tlcs": 0
+        },
+        "merchant": {
+          "local_shannons": "1000000",
+          "remote_shannons": "9999000000",
+          "pending_tlcs": 0
+        }
+      }
+    }
+  },
+  "payment": {
+    "hash": "0x9cbeed23540f5dda4acce616cc154820936029d13e3bcb53a3bc0b6affd768a4",
+    "amount_shannons": "1000000",
+    "routing_fee_shannons": "0",
+    "quoted_routing_fee_shannons": "0",
+    "payer": {
+      "method": "get_payment",
+      "status": "Success"
+    },
+    "merchant": {
+      "method": "get_invoice",
+      "status_before_submission": "Open",
+      "status": "Paid",
+      "verified_hash_amount_currency": true
+    },
+    "submitted_at_utc": "2026-12-11T14:54:33.8041892Z",
+    "merchant_paid_first_observed_at_utc": "2026-12-11T14:54:34.9214903Z",
+    "duration_ms": {
+      "submit_to_merchant_paid_observed": 1104,
+      "submit_to_payer_success_observed": 1631,
+      "payer_record_created_to_last_updated": 83
+    },
+    "observation_clock": "local monotonic stopwatch including CLI and RPC overhead"
+  },
+  "checks": [
+    {
+      "scenario": "malformed_invoice_dry_run",
+      "result": "rejected",
+      "cli_exit": 1,
+      "rpc_code": -32000
+    },
+    {
+      "scenario": "no_route_before_funding_dry_run",
+      "result": "rejected",
+      "cli_exit": 1
+    },
+    {
+      "scenario": "merchant_cancel_open_invoice",
+      "result": "Cancelled"
+    },
+    {
+      "scenario": "expired_invoice_dry_run_before_and_after_funding",
+      "result": "rejected",
+      "merchant_status": "Expired",
+      "cli_exit": 1
+    },
+    {
+      "scenario": "insufficient_liquidity_dry_run",
+      "result": "rejected",
+      "requested_shannons": "10100000000",
+      "payer_local_shannons": "9999000000",
+      "merchant_invoice_status_before_cancellation": "Open",
+      "cli_exit": 1
+    },
+    {
+      "scenario": "duplicate_before_container_recreation",
+      "result": "rejected",
+      "cli_exit": 1,
+      "payer_session_unchanged": true,
+      "balances_unchanged": true
+    },
+    {
+      "scenario": "container_recreation",
+      "result": "passed",
+      "identities_channel_and_receipts_persisted": true,
+      "balances_unchanged": true
+    },
+    {
+      "scenario": "duplicate_after_container_recreation",
+      "result": "rejected",
+      "cli_exit": 1,
+      "balances_unchanged": true
+    }
+  ],
+  "primary_funding_attempt": {
+    "result": "closed",
+    "funding_rpc_attempts": 5,
+    "error_summary": "CKB RPC error decoding response body",
+    "payout_inputs_still_live_after_failure": true
+  }
+}

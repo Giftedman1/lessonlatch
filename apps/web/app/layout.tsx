@@ -1,0 +1,105 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Image from "next/image";
+import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
+import "./globals.css";
+import "./discovery.css";
+import { readDiscovery } from "../lib/discovery";
+import { serverSupabase } from "../lib/supabase";
+import { CourseSearch } from "./course-search";
+import { SiteNavigation } from "./site-navigation";
+
+const brand = Fraunces({
+  subsets: ["latin"],
+  weight: "600",
+  variable: "--fraunces",
+});
+const ui = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--inter",
+});
+const figures = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--plex",
+});
+
+export const metadata: Metadata = {
+  title: { default: "LessonLatch", template: "%s | LessonLatch" },
+  description: "Unlock knowledge. Pay as you progress.",
+  icons: { icon: "/ledger/logo-favicon.svg" },
+};
+
+export default async function Layout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const [{ courses, source }, supabase] = await Promise.all([
+    readDiscovery(),
+    serverSupabase(),
+  ]);
+  const user = supabase ? (await supabase.auth.getUser()).data.user : null;
+  return (
+    <html
+      lang="en"
+      className={[brand.variable, ui.variable, figures.variable].join(" ")}
+    >
+      <body>
+        <a href="#content" className="skip">
+          Skip to content
+        </a>
+        <header className="topbar discovery-topbar">
+          <div className="shell topbar-inner">
+            <Link className="logo" href="/" aria-label="LessonLatch home">
+              <Image
+                src="/ledger/logo-horizontal.svg"
+                width={182}
+                height={40}
+                alt="LessonLatch"
+                priority
+              />
+            </Link>
+            <CourseSearch
+              available={source === "database"}
+              courses={courses.map(
+                ({ slug, displayTitle, educator, keywords }) => ({
+                  slug,
+                  displayTitle,
+                  educator,
+                  keywords,
+                }),
+              )}
+            />
+            <SiteNavigation signedIn={Boolean(user)} email={user?.email} />
+          </div>
+        </header>
+        <main className="shell page" id="content" tabIndex={-1}>
+          {children}
+        </main>
+        <footer className="footer discovery-footer">
+          <div className="shell">
+            <Link href="/" className="logo" aria-label="LessonLatch home">
+              <Image
+                src="/ledger/logo-horizontal.svg"
+                width={151}
+                height={33}
+                alt="LessonLatch"
+              />
+            </Link>
+            <nav aria-label="Footer navigation">
+              <Link href="/catalogue">Explore courses</Link>
+              <Link href="/how-it-works">How it works</Link>
+              <Link href="/#educators">For educators</Link>
+              <Link href="/#faq">FAQ</Link>
+            </nav>
+            <span className="muted micro">
+              Reference USD prices · CKB Testnet
+            </span>
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}

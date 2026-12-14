@@ -1,0 +1,50 @@
+{
+  "opportunity": [
+    "use-case-worksheet"
+  ],
+  "ckb": [
+    "glossary"
+  ],
+  "channels": [
+    "glossary",
+    "channel-architecture"
+  ],
+  "setup": [
+    "testnet-setup",
+    "docker-example",
+    "offline-rpc"
+  ],
+  "invoice": [
+    "invoice-rpc",
+    "merchant-verification",
+    "offline-rpc",
+    "recorded-observations"
+  ],
+  "design": [
+    "payment-lifecycle",
+    "starter-guide",
+    "starter-reference"
+  ],
+  "access": [
+    "entitlement-exercise",
+    "starter-reference",
+    "starter-tests"
+  ],
+  "limits": [
+    "spending-worksheet",
+    "starter-tests"
+  ],
+  "reconcile": [
+    "recovery-exercises",
+    "payment-lifecycle",
+    "case-study",
+    "recorded-observations"
+  ],
+  "capstone": [
+    "final-project",
+    "rubric",
+    "starter-guide",
+    "starter-reference",
+    "starter-tests"
+  ]
+}

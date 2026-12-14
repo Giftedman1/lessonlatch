@@ -1,0 +1,150 @@
+import { randomUUID, createHash } from "node:crypto";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+
+const assets = Object.freeze({ toolkit: 3000000, templates: 3000000 });
+const maxFee = 1000;
+const network = "simulation";
+const merchant = "merchant-fixture";
+const assetType = "simulated-native-ckb";
+const budget = 6000000;
+const integer = (value) => Number.isSafeInteger(value) && value >= 0;
+const label = (value) => typeof value === "string" && /^[a-z0-9-]{1,60}$/.test(value);
+
+export function openLibrary(filename) {
+  const db = new DatabaseSync(filename);
+  db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=2000;");
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS intent (
+      id TEXT PRIMARY KEY, account TEXT NOT NULL, asset TEXT NOT NULL, request_key TEXT NOT NULL,
+      hash TEXT NOT NULL UNIQUE, principal INTEGER NOT NULL, max_fee INTEGER NOT NULL,
+      state TEXT NOT NULL, fee INTEGER, UNIQUE(account,request_key),
+      CHECK(state IN ('reserved','submitted','review','paid_fee_pending','settled')),
+      CHECK(principal>0 AND max_fee>=0 AND (fee IS NULL OR fee BETWEEN 0 AND max_fee))
+    ) STRICT;
+    CREATE UNIQUE INDEX IF NOT EXISTS live_offer ON intent(account,asset)
+      WHERE state != 'settled';
+    CREATE TABLE IF NOT EXISTS entitlement (
+      account TEXT NOT NULL, asset TEXT NOT NULL, intent_id TEXT NOT NULL UNIQUE REFERENCES intent(id),
+      PRIMARY KEY(account,asset)
+    ) STRICT;`);
+
+  function transact(operation) {
+    db.exec("BEGIN IMMEDIATE");
+    try {
+      const result = operation();
+      db.exec("COMMIT");
+      return result;
+    } catch (error) {
+      db.exec("ROLLBACK");
+      throw error;
+    }
+  }
+  function order(account, id) {
+    const found = db.prepare("SELECT * FROM intent WHERE id=? AND account=?").get(id, account);
+    if (!found) throw Error("Order unavailable");
+    return found;
+  }
+  function exposure(account) {
+    return db.prepare(`
+      SELECT COALESCE(SUM(CASE WHEN state='settled' THEN 0 ELSE principal+max_fee END),0) AS reserved,
+        COALESCE(SUM(CASE WHEN state='settled' THEN principal+fee ELSE 0 END),0) AS settled
+      FROM intent WHERE account=?`).get(account);
+  }
+  function access(account, asset) {
+    return !!db.prepare("SELECT 1 FROM entitlement WHERE account=? AND asset=?").get(account, asset);
+  }
+  function confirm(account, asset, key) {
+    if (!label(account) || !label(key) || !Object.hasOwn(assets, asset))
+      throw Error("Invalid account, resource or key");
+    return transact(() => {
+      const existing = db.prepare("SELECT * FROM intent WHERE account=? AND request_key=?").get(account, key);
+      if (existing) {
+        if (existing.asset !== asset) throw Error("Key conflicts with saved purchase");
+        return existing;
+      }
+      if (access(account, asset)) throw Error("Account already has access");
+      if (db.prepare("SELECT 1 FROM intent WHERE account=? AND asset=?").get(account, asset))
+        throw Error("Existing purchase still needs attention");
+      const principal = assets[asset];
+      const { reserved, settled } = exposure(account);
+      if (principal + maxFee + reserved + settled > budget) throw Error("Spending limit exceeded");
+      const id = randomUUID();
+      // Synthetic identity only. There is no actual Fiber invoice or preimage in this program.
+      const hash = createHash("sha256").update("offline-simulation:" + id).digest("hex");
+      db.prepare("INSERT INTO intent VALUES(?,?,?,?,?,?,?,'reserved',NULL)")
+        .run(id, account, asset, key, hash, principal, maxFee);
+      return order(account, id);
+    });
+  }
+  function submit(account, id) {
+    return transact(() => {
+      if (order(account, id).state !== "reserved") throw Error("Already submitted or unresolved");
+      // A local state change which stands in for granting a one-use send permission.
+      db.prepare("UPDATE intent SET state='submitted' WHERE id=?").run(id);
+      return order(account, id);
+    });
+  }
+  function uncertain(account, id) {
+    return transact(() => {
+      if (order(account, id).state !== "submitted") throw Error("Invalid state");
+      db.prepare("UPDATE intent SET state='review' WHERE id=?").run(id);
+      return order(account, id);
+    });
+  }
+  function merchantEvidence(account, id, evidence) {
+    return transact(() => {
+      const current = order(account, id);
+      if (current.state === "reserved" || evidence.hash !== current.hash ||
+          evidence.network !== network || evidence.merchant !== merchant ||
+          evidence.assetType !== assetType || evidence.principal !== current.principal ||
+          evidence.status !== "Paid") throw Error("Merchant payment is unverified");
+      if (current.state === "settled" || current.state === "paid_fee_pending") return current;
+      db.prepare("INSERT INTO entitlement VALUES(?,?,?)").run(account, current.asset, id);
+      db.prepare("UPDATE intent SET state='paid_fee_pending' WHERE id=?").run(id);
+      return order(account, id);
+    });
+  }
+  function payerFee(account, id, observation) {
+    return transact(() => {
+      const current = order(account, id);
+      if (observation.hash !== current.hash || observation.status !== "Success" ||
+          !integer(observation.fee) || observation.fee > current.max_fee)
+        throw Error("Payer fee is unverified or exceeds the cap");
+      if (current.state === "settled") {
+        if (observation.fee !== current.fee) throw Error("Fee evidence changed");
+        return current;
+      }
+      if (current.state !== "paid_fee_pending") throw Error("Merchant verification required first");
+      db.prepare("UPDATE intent SET fee=?, state='settled' WHERE id=?").run(observation.fee, id);
+      return order(account, id);
+    });
+  }
+  return { confirm, submit, uncertain, merchantEvidence, payerFee, exposure, access, order, close: () => db.close() };
+}
+
+export function simulatedPaid(intent) {
+  return { status: "Paid", hash: intent.hash, network, merchant, assetType, principal: intent.principal };
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  const folder = mkdtempSync(join(tmpdir(), "fiber-course-simulation-"));
+  const lab = openLibrary(join(folder, "course.sqlite"));
+  try {
+    const account = "learner-a";
+    const intent = lab.confirm(account, "toolkit", "demo-order");
+    lab.submit(account, intent.id);
+    lab.uncertain(account, intent.id);
+    console.log(JSON.stringify({ mode: network, stage: "under review", access: lab.access(account, "toolkit"), ...lab.exposure(account) }));
+    lab.merchantEvidence(account, intent.id, simulatedPaid(intent));
+    lab.payerFee(account, intent.id, { status: "Success", hash: intent.hash, fee: 400 });
+    console.log(JSON.stringify({ mode: network, stage: "settled", access: lab.access(account, "toolkit"), otherAccount: lab.access("learner-b", "toolkit"), ...lab.exposure(account) }));
+  } finally {
+    lab.close();
+    rmSync(folder, { recursive: true, force: true });
+  }
+}

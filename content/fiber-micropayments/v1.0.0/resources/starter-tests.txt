@@ -1,0 +1,63 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { openLibrary, simulatedPaid } from "./starter.mjs";
+
+test("same key is idempotent, changed scope and second simultaneous reservation are denied", () => {
+  const db = openLibrary(":memory:");
+  try {
+    const order = db.confirm("learner-a", "toolkit", "one");
+    assert.equal(db.confirm("learner-a", "toolkit", "one").id, order.id);
+    assert.throws(() => db.confirm("learner-a", "templates", "one"), /conflicts/);
+    assert.throws(() => db.confirm("learner-a", "toolkit", "two"), /still needs attention/);
+    assert.throws(() => db.confirm("learner-a", "templates", "two"), /Spending limit/);
+    assert.equal(db.exposure("learner-a").reserved, 3001000);
+  } finally { db.close(); }
+});
+
+test("payer Success, Received and mismatched merchant binding do not unlock access", () => {
+  const db = openLibrary(":memory:");
+  try {
+    const order = db.confirm("learner-a", "toolkit", "one");
+    db.submit("learner-a", order.id);
+    assert.throws(() => db.payerFee("learner-a", order.id, { status: "Success", hash: order.hash, fee: 400 }), /Merchant verification/);
+    for (const patch of [{ status: "Received" }, { merchant: "other" }, { network: "mainnet" }, { assetType: "different" }, { principal: 1 }, { hash: "unrelated" }]) {
+      assert.throws(() => db.merchantEvidence("learner-a", order.id, { ...simulatedPaid(order), ...patch }), /unverified/);
+    }
+    assert.equal(db.access("learner-a", "toolkit"), false);
+    assert.throws(() => db.order("learner-b", order.id), /unavailable/);
+  } finally { db.close(); }
+});
+
+test("review survives restart, Paid replay creates one grant and fee reconciliation releases unused hold", () => {
+  const folder = mkdtempSync(join(tmpdir(), "fiber-course-test-"));
+  const path = join(folder, "lab.sqlite");
+  const first = openLibrary(path);
+  const order = first.confirm("learner-a", "toolkit", "one");
+  first.submit("learner-a", order.id);
+  first.uncertain("learner-a", order.id);
+  first.close();
+  const later = openLibrary(path);
+  try {
+    assert.equal(later.order("learner-a", order.id).state, "review");
+    assert.throws(() => later.submit("learner-a", order.id), /unresolved/);
+    assert.equal(later.exposure("learner-a").reserved, 3001000);
+    assert.equal(later.access("learner-a", "toolkit"), false);
+    const evidence = simulatedPaid(order);
+    for (const _ of [1,2]) assert.equal(later.merchantEvidence("learner-a", order.id, evidence).state, "paid_fee_pending");
+    assert.equal(later.access("learner-a", "toolkit"), true);
+    assert.equal(later.access("learner-b", "toolkit"), false);
+    assert.equal(later.exposure("learner-a").reserved, 3001000);
+    assert.throws(() => later.payerFee("learner-a", order.id, { status: "Success", hash: order.hash, fee: 1001 }), /exceeds the cap/);
+    later.payerFee("learner-a", order.id, { status: "Success", hash: order.hash, fee: 400 });
+    assert.equal(later.exposure("learner-a").settled, 3000400);
+    assert.equal(later.exposure("learner-a").reserved, 0);
+    assert.equal(later.merchantEvidence("learner-a", order.id, evidence).state, "settled");
+    assert.throws(() => later.confirm("learner-a", "toolkit", "another"), /already has access/);
+  } finally {
+    later.close();
+    rmSync(folder, { recursive: true, force: true });
+  }
+});

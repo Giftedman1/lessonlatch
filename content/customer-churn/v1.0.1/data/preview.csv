@@ -1,0 +1,6 @@
+customer_id,plan,tenure_months,support_contacts,churned
+T0001,Starter,78,3,1
+T0002,Plus,2,1,0
+T0003,Standard,54,6,0
+T0004,Starter,83,3,0
+T0005,Standard,25,4,0

@@ -1,0 +1,18 @@
+{
+  "dateWat": "2026-12-14",
+  "method": "Local gate check and hosted read-only transaction compared to Phase 5H. Storage metadata inventory compared to the approved read-back record; object bodies were not downloaded again.",
+  "matchesPhase5H": true,
+  "mismatches": [],
+  "localAdmission": "closed",
+  "pudgeDisarmed": true,
+  "receipts": 8,
+  "entitlements": 15,
+  "aggregateExposure": "27001000",
+  "legacyReservation": "3001000",
+  "publishedCourseSlugs": [
+    "customer-churn-analysis"
+  ],
+  "stagedFiberCourses": 1,
+  "stagedPrivateObjects": 27,
+  "stageStorageMetadataMatches": true
+}

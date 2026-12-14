@@ -1,0 +1,250 @@
+{
+  "bucket": "lessonlatch-content",
+  "objects": [
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/foundations/lessons.json",
+      "checkpointId": "70388228-18b1-44df-960b-a75e34478e38",
+      "sha256": "06c23913d3fe14a17ae3bc80e5d6f96c053943b0e085d9439314a9ff8b1c03d0",
+      "bytes": 4076,
+      "mime": "application/json",
+      "httpMime": "application/json",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/first-payment/lessons.json",
+      "checkpointId": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "sha256": "9bebcb6481770d125f24681dbe0624c146e585ad70784df6f2dc73fcb3dd8fa0",
+      "bytes": 4996,
+      "mime": "application/json",
+      "httpMime": "application/json",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/application/lessons.json",
+      "checkpointId": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "sha256": "ef82ca708f4a0c07ccdaece89cc34f657a127c7823bad319bb817f83bc1c771b",
+      "bytes": 4305,
+      "mime": "application/json",
+      "httpMime": "application/json",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/reliability/lessons.json",
+      "checkpointId": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "sha256": "d86fc2c343ddd2e3fa6548d277aaf2823e524c26122ad20de422d967f286f2a5",
+      "bytes": 6559,
+      "mime": "application/json",
+      "httpMime": "application/json",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/foundations/glossary.md",
+      "checkpointId": "70388228-18b1-44df-960b-a75e34478e38",
+      "sha256": "c3907ac0013e72d4288b78898972dba8512d7009d5ad5f240ec08c4a333c331b",
+      "bytes": 1960,
+      "mime": "text/markdown",
+      "httpMime": "text/markdown",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/foundations/channel-architecture.md",
+      "checkpointId": "70388228-18b1-44df-960b-a75e34478e38",
+      "sha256": "951bf4817206594dd02bcc1344f3325432fe69dd12e58ca8fb3d38adbc8e3105",
+      "bytes": 1157,
+      "mime": "text/markdown",
+      "httpMime": "text/markdown",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/first-payment/testnet-setup.md",
+      "checkpointId": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "sha256": "7d2bfedbaf3cacf0ac044c989e9f4df6e778ef9146a8289d81135097d3adeb90",
+      "bytes": 6271,
+      "mime": "text/markdown",
+      "httpMime": "text/markdown",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/first-payment/docker-example.txt",
+      "checkpointId": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "sha256": "1967aae748c2b76ea7e16720c6cf7398a14c6c13c29adc82dc2456e58061af3b",
+      "bytes": 1099,
+      "mime": "text/plain",
+      "httpMime": "text/plain",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/first-payment/invoice-rpc.md",
+      "checkpointId": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "sha256": "27c11be869a6b22ae31ca90cdf09c446f6dad2a291a160527fb3fcf985095a31",
+      "bytes": 3313,
+      "mime": "text/markdown",
+      "httpMime": "text/markdown",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/first-payment/merchant-verification.md",
+      "checkpointId": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "sha256": "b63f450684ae4375dc972eb7bfe4e22cd8a7b1dd6ab756ca5589f3ca0b91aaaf",
+      "bytes": 1708,
+      "mime": "text/markdown",
+      "httpMime": "text/markdown",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/first-payment/offline-rpc.json",
+      "checkpointId": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "sha256": "0885a5d62a05ebbbf71422076d7521f846156249f8166bcb7f87270aa61f0803",
+      "bytes": 2823,
+      "mime": "application/json",
+      "httpMime": "application/json",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/first-payment/recorded-observations.json",
+      "checkpointId": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "sha256": "947e06e9c5532c60da10eb5b362798d6f2c2f16ea42e7446b968f8301853891c",
+      "bytes": 1533,
+      "mime": "application/json",
+      "httpMime": "application/json",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/reliability/recorded-observations.json",
+      "checkpointId": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "sha256": "947e06e9c5532c60da10eb5b362798d6f2c2f16ea42e7446b968f8301853891c",
+      "bytes": 1533,
+      "mime": "application/json",
+      "httpMime": "application/json",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/application/payment-lifecycle.md",
+      "checkpointId": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "sha256": "f7ff408359c2fa34330fb57bc5d2d13500595f08846303665a6d2ef0b2065c21",
+      "bytes": 891,
+      "mime": "text/markdown",
+      "httpMime": "text/markdown",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/reliability/payment-lifecycle.md",
+      "checkpointId": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "sha256": "f7ff408359c2fa34330fb57bc5d2d13500595f08846303665a6d2ef0b2065c21",
+      "bytes": 891,
+      "mime": "text/markdown",
+      "httpMime": "text/markdown",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/application/starter-guide.md",
+      "checkpointId": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "sha256": "a16859fc181d3d2b6d0dfca30371b816baec43a47d40872c7ef952024c27abb9",
+      "bytes": 2145,
+      "mime": "text/markdown",
+      "httpMime": "text/markdown",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/reliability/starter-guide.md",
+      "checkpointId": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "sha256": "a16859fc181d3d2b6d0dfca30371b816baec43a47d40872c7ef952024c27abb9",
+      "bytes": 2145,
+      "mime": "text/markdown",
+      "httpMime": "text/markdown",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/application/starter-reference.txt",
+      "checkpointId": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "sha256": "c735c7f03bf6185fe9e58ac20f3e260df39342ee4babe60df766137a846c931a",
+      "bytes": 7169,
+      "mime": "text/plain",
+      "httpMime": "text/plain",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/reliability/starter-reference.txt",
+      "checkpointId": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "sha256": "c735c7f03bf6185fe9e58ac20f3e260df39342ee4babe60df766137a846c931a",
+      "bytes": 7169,
+      "mime": "text/plain",
+      "httpMime": "text/plain",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/application/starter-tests.txt",
+      "checkpointId": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "sha256": "b6716c6a8d105df4a8b4a38ba260ad7457900a0a8cc19b421cc3812cfb38f5dd",
+      "bytes": 3462,
+      "mime": "text/plain",
+      "httpMime": "text/plain",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/reliability/starter-tests.txt",
+      "checkpointId": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "sha256": "b6716c6a8d105df4a8b4a38ba260ad7457900a0a8cc19b421cc3812cfb38f5dd",
+      "bytes": 3462,
+      "mime": "text/plain",
+      "httpMime": "text/plain",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/application/entitlement-exercise.md",
+      "checkpointId": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "sha256": "735263a41c34ee4671e01aeca0c695e790b324153c1e9de6c363b1e1e4f55968",
+      "bytes": 1176,
+      "mime": "text/markdown",
+      "httpMime": "text/markdown",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/reliability/spending-worksheet.md",
+      "checkpointId": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "sha256": "69d16fe25c8cdbd3f056cd06ed4b19b276d603180bef09492357fac9eca530c9",
+      "bytes": 1089,
+      "mime": "text/markdown",
+      "httpMime": "text/markdown",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/reliability/recovery-exercises.md",
+      "checkpointId": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "sha256": "5d0ca8ef7de6e5948094193cda52cb4815db6f937124c811f296453ede28c596",
+      "bytes": 1410,
+      "mime": "text/markdown",
+      "httpMime": "text/markdown",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/reliability/case-study.md",
+      "checkpointId": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "sha256": "3835b2bf3fee2dd83c1409fcee9a46f9d7fe535ad883f84f4ee417b7b803abb5",
+      "bytes": 1958,
+      "mime": "text/markdown",
+      "httpMime": "text/markdown",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/reliability/final-project.md",
+      "checkpointId": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "sha256": "93cb677e63cade0cf99d3e60024b6a18038eeb41a4640c5fe36d935eb9d36cdb",
+      "bytes": 1364,
+      "mime": "text/markdown",
+      "httpMime": "text/markdown",
+      "verified": true
+    },
+    {
+      "objectKey": "fiber-micropayments/v1.0.0/reliability/rubric.md",
+      "checkpointId": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "sha256": "02b3ad1fbc6572f8e88814bd8d8d576b8687f5c917f18ed2de51caedf03e7c34",
+      "bytes": 1417,
+      "mime": "text/markdown",
+      "httpMime": "text/markdown",
+      "verified": true
+    }
+  ],
+  "createOnly": true,
+  "publishableSessionDenied": true
+}

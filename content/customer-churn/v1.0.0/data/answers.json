@@ -1,0 +1,249 @@
+{
+  "dataset_version": "1.0.0",
+  "seed": 20251204,
+  "snapshot_date": "2025-03-31",
+  "outcome_start": "2025-04-01",
+  "outcome_end_exclusive": "2025-05-01",
+  "unit": "USD cents",
+  "hashes": {
+    "raw": "29b96726d93e275f53223dd2bda902d200c1893fbbdf5d2f944615491f689475",
+    "clean": "ae21c7bc29db82cfaaff8b3915e9058c5852709c2c5db4917b6b87ebc48b9dea",
+    "preview": "b9e53eed0542362a40f35c3df8698135836777f84e7c457c8df3f0b3b81142c5"
+  },
+  "totals": {
+    "customers": 1000,
+    "churned": 225,
+    "churn_rate": 0.225,
+    "churned_monthly_charge_cents": 1392600
+  },
+  "groups": {
+    "plan": {
+      "Plus": {
+        "customers": 206,
+        "churned": 47,
+        "churn_rate": 0.22815534,
+        "churned_monthly_charge_cents": 428600
+      },
+      "Standard": {
+        "customers": 450,
+        "churned": 107,
+        "churn_rate": 0.23777778,
+        "churned_monthly_charge_cents": 662600
+      },
+      "Starter": {
+        "customers": 344,
+        "churned": 71,
+        "churn_rate": 0.20639535,
+        "churned_monthly_charge_cents": 301400
+      }
+    },
+    "contract_type": {
+      "12-month": {
+        "customers": 304,
+        "churned": 45,
+        "churn_rate": 0.14802632,
+        "churned_monthly_charge_cents": 294200
+      },
+      "24-month": {
+        "customers": 176,
+        "churned": 23,
+        "churn_rate": 0.13068182,
+        "churned_monthly_charge_cents": 135400
+      },
+      "Month-to-month": {
+        "customers": 520,
+        "churned": 157,
+        "churn_rate": 0.30192308,
+        "churned_monthly_charge_cents": 963000
+      }
+    },
+    "region": {
+      "Central": {
+        "customers": 198,
+        "churned": 47,
+        "churn_rate": 0.23737374,
+        "churned_monthly_charge_cents": 279900
+      },
+      "Coastal": {
+        "customers": 183,
+        "churned": 39,
+        "churn_rate": 0.21311475,
+        "churned_monthly_charge_cents": 253900
+      },
+      "Highlands": {
+        "customers": 213,
+        "churned": 48,
+        "churn_rate": 0.22535211,
+        "churned_monthly_charge_cents": 297200
+      },
+      "Lake": {
+        "customers": 208,
+        "churned": 41,
+        "churn_rate": 0.19711538,
+        "churned_monthly_charge_cents": 252800
+      },
+      "Metro": {
+        "customers": 198,
+        "churned": 50,
+        "churn_rate": 0.25252525,
+        "churned_monthly_charge_cents": 308800
+      }
+    },
+    "tenure": {
+      "0–5": {
+        "customers": 168,
+        "churned": 44,
+        "churn_rate": 0.26190476,
+        "churned_monthly_charge_cents": 275900
+      },
+      "12–23": {
+        "customers": 129,
+        "churned": 26,
+        "churn_rate": 0.20155039,
+        "churned_monthly_charge_cents": 174500
+      },
+      "24+": {
+        "customers": 598,
+        "churned": 125,
+        "churn_rate": 0.2090301,
+        "churned_monthly_charge_cents": 759000
+      },
+      "6–11": {
+        "customers": 105,
+        "churned": 30,
+        "churn_rate": 0.28571429,
+        "churned_monthly_charge_cents": 183200
+      }
+    },
+    "charge": {
+      "$50–74.99": {
+        "customers": 491,
+        "churned": 116,
+        "churn_rate": 0.23625255,
+        "churned_monthly_charge_cents": 705200
+      },
+      "$75+": {
+        "customers": 211,
+        "churned": 49,
+        "churn_rate": 0.23222749,
+        "churned_monthly_charge_cents": 443600
+      },
+      "Under $50": {
+        "customers": 298,
+        "churned": 60,
+        "churn_rate": 0.20134228,
+        "churned_monthly_charge_cents": 243800
+      }
+    },
+    "support": {
+      "0": {
+        "customers": 196,
+        "churned": 21,
+        "churn_rate": 0.10714286,
+        "churned_monthly_charge_cents": 124400
+      },
+      "1–2": {
+        "customers": 396,
+        "churned": 71,
+        "churn_rate": 0.17929293,
+        "churned_monthly_charge_cents": 455100
+      },
+      "3+": {
+        "customers": 408,
+        "churned": 133,
+        "churn_rate": 0.32598039,
+        "churned_monthly_charge_cents": 813100
+      }
+    },
+    "interruptions": {
+      "0": {
+        "customers": 323,
+        "churned": 32,
+        "churn_rate": 0.09907121,
+        "churned_monthly_charge_cents": 200900
+      },
+      "1–2": {
+        "customers": 304,
+        "churned": 54,
+        "churn_rate": 0.17763158,
+        "churned_monthly_charge_cents": 363900
+      },
+      "3+": {
+        "customers": 373,
+        "churned": 139,
+        "churn_rate": 0.37265416,
+        "churned_monthly_charge_cents": 827800
+      }
+    },
+    "satisfaction": {
+      "3": {
+        "customers": 252,
+        "churned": 67,
+        "churn_rate": 0.26587302,
+        "churned_monthly_charge_cents": 417900
+      },
+      "1–2": {
+        "customers": 185,
+        "churned": 83,
+        "churn_rate": 0.44864865,
+        "churned_monthly_charge_cents": 501700
+      },
+      "4–5": {
+        "customers": 539,
+        "churned": 68,
+        "churn_rate": 0.12615955,
+        "churned_monthly_charge_cents": 421500
+      },
+      "Unknown": {
+        "customers": 24,
+        "churned": 7,
+        "churn_rate": 0.29166667,
+        "churned_monthly_charge_cents": 51500
+      }
+    },
+    "contract_tenure": {
+      "12-month | 12+ months": {
+        "customers": 254,
+        "churned": 39,
+        "churn_rate": 0.15354331,
+        "churned_monthly_charge_cents": 254100
+      },
+      "12-month | Under 12 months": {
+        "customers": 50,
+        "churned": 6,
+        "churn_rate": 0.12,
+        "churned_monthly_charge_cents": 40100
+      },
+      "24-month | 12+ months": {
+        "customers": 152,
+        "churned": 19,
+        "churn_rate": 0.125,
+        "churned_monthly_charge_cents": 117400
+      },
+      "24-month | Under 12 months": {
+        "customers": 24,
+        "churned": 4,
+        "churn_rate": 0.16666667,
+        "churned_monthly_charge_cents": 18000
+      },
+      "Month-to-month | 12+ months": {
+        "customers": 321,
+        "churned": 93,
+        "churn_rate": 0.28971963,
+        "churned_monthly_charge_cents": 562000
+      },
+      "Month-to-month | Under 12 months": {
+        "customers": 199,
+        "churned": 64,
+        "churn_rate": 0.32160804,
+        "churned_monthly_charge_cents": 401000
+      }
+    }
+  },
+  "empty_filter": {
+    "customers": 0,
+    "churned": 0,
+    "churn_rate": null,
+    "churned_monthly_charge_cents": 0
+  }
+}

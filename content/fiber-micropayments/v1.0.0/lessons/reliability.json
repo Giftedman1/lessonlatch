@@ -1,0 +1,68 @@
+[
+  {
+    "id": "limits",
+    "title": "Spending limits and duplicate prevention",
+    "minutes": 20,
+    "objectives": [
+      "Calculate and reserve the maximum authorised amount with integer arithmetic.",
+      "Explain how idempotency differs from transport retry and from a protocol guarantee."
+    ],
+    "explanation": [
+      "A fee cap sets the upper bound the payer accepts for one payment. A spending limit is an application control over settled and reserved amounts for an account. Independent protocol or operator actions can bypass an application budget unless the wallet boundary is controlled. Record what your cap can actually enforce.",
+      "Example: a limit of 6,000,000 shannons cannot accept two concurrent 3,001,000 reservations. Two separate reads may both believe there is room. A transactional check with a lock admits only one. On reconciliation, charge principal plus actual fee and release the unused hold.",
+      "An idempotency key names one user-approved purchase request. Replays of the same key and immutable scope return the prior intent. Reusing that key with changed scope must fail. Another key for an unresolved same resource still needs a business-level uniqueness guard."
+    ],
+    "steps": [
+      "Fill in the Spending-control worksheet for the example and a boundary case exactly at the cap.",
+      "Run the starter’s limit, replay and conflicting scope checks. Locate where the transaction serializes the calculation.",
+      "Knowledge check: if the real fee is 400 shannons and the maximum fee was 1,000, how much of the hold is released after the fee is verified?",
+      "Resources for this lesson: Spending-control worksheet; Offline application tests (TXT)."
+    ],
+    "outcome": "Return 600 shannons and demonstrate that a conflicting request or simultaneous over-budget reservation is rejected.",
+    "mistake": "Do not use a disabled button as a financial lock. Avoid assuming a reserved amount is money already transferred."
+  },
+  {
+    "id": "reconcile",
+    "title": "Payment reconciliation and failure recovery",
+    "minutes": 20,
+    "objectives": [
+      "Write a state decision table for uncertain issuance, a known hash and a delayed Paid observation.",
+      "Show that recovery can preserve liability and grant access once without dispatching again."
+    ],
+    "explanation": [
+      "A timeout only means your application missed an observation. It does not establish what the network or node did. If you have a durable hash, query the original payment and merchant invoice on the correct nodes. If identity was never bound, isolate issuance and route it to review. Keep the reservation while the outcome is uncertain.",
+      "Paid from the expected merchant can confirm principal and authorize access if the scope matches. The payer fee may be reported separately. Keep the maximum fee held until sufficient evidence lets you close that part of the accounting. Unknown does not mean zero.",
+      "In the LessonLatch legacy incident the existing issuance permit did not establish settlement and there was no send permit. Reissuing could create a new payment identity with unresolved exposure. In a separate controlled acceptance lane, the same-hash merchant check and durable evidence supported one release of access per completed payment."
+    ],
+    "steps": [
+      "Run the recovery cases. Stop after a simulated timeout and reopen the database; inspect what stayed reserved and locked.",
+      "Apply a known matching Paid observation only through the simulated adapter, replay it, then reconcile the fee. Compare the persisted intent, access and fee state.",
+      "Knowledge check: why is expiry or a missing RPC response alone insufficient evidence to release a reservation after dispatch?",
+      "Resources for this lesson: Duplicate prevention and recovery drills; Payment lifecycle diagram; LessonLatch technical case study; Recorded Phase 4 observations (sanitized JSON)."
+    ],
+    "outcome": "Produce a decision table and replay evidence showing one grant, zero new sends and the correct final charge.",
+    "mistake": "Do not automatically issue a new invoice, send again or release an ambiguous hold. Verify network, role and original payment identity before interpreting late evidence."
+  },
+  {
+    "id": "capstone",
+    "title": "Building your final micropayment project",
+    "minutes": 20,
+    "objectives": [
+      "Define acceptance tests for a small pay-per-use product and justify remaining production constraints.",
+      "Package reproducible evidence and self-assess it against the rubric."
+    ],
+    "explanation": [
+      "Design a resource library, a simulation token for a tool or another narrow digital product. Sell one clearly defined unit. A portfolio submission should show a buyer who can access only what the merchant has verified, plus a second buyer or scope that stays denied.",
+      "The 20 minutes in this lesson are for drafting and planning. Allow another 2–4 hours for an independent prototype, test runs and documentation. The optional Testnet extension can take longer because installation, acquisition of test funds and channel opening are separate from learning time.",
+      "A useful demonstration shows both the happy path and a stopped flow. Label offline simulation and any actual Pudge evidence separately. Include an honest production limitations section covering auth, custody, observability, durable process recovery and review of network or commercial assumptions."
+    ],
+    "steps": [
+      "Read the final project specification and choose the offline starter or your own equivalent. Write an architecture diagram and three failure cases.",
+      "Plan reproducible commands and a short demo: reserve, verify independently, unlock, replay safely, and leave a distinct uncertain purchase under review.",
+      "Use the assessment rubric to identify one missing piece before building. Knowledge check: what would a reviewer need to distinguish a simulated success from a tested Testnet settlement?",
+      "Resources for this lesson: Final project specification; Assessment rubric and expected evidence; Offline starter guide; Offline application reference (TXT); Offline application tests (TXT)."
+    ],
+    "outcome": "Produce a capstone plan with a runnable path, expected outputs, clear limitations and a self-scored evidence checklist.",
+    "mistake": "Do not share funded node credentials or production controls. A project does not need a live payment or a finished video to meet the core assessment."
+  }
+]

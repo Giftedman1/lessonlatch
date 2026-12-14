@@ -1,0 +1,17 @@
+{
+  "name": "@lessonlatch/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "simulate": "tsx src/main.ts",
+    "pudge": "node --env-file=.env.pudge.local --import tsx src/pudge-connected.ts",
+    "pudge:independent": "node --env-file=.env.pudge-independent.local --import tsx src/pudge-connected.ts",
+    "connected": "node --env-file=.env.local --import tsx src/connected.ts"
+  },
+  "dependencies": {
+    "@lessonlatch/domain": "0.1.0",
+    "@lessonlatch/fiber": "0.1.0",
+    "@lessonlatch/validation": "0.1.0"
+  }
+}

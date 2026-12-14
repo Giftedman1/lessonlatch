@@ -1,0 +1,68 @@
+
+# Fiber private node data
+infrastructure/fiber/learner/
+infrastructure/fiber/merchant/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+
+# Logs
+*.log
+
+# Generated TypeScript and local deployment metadata
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+coverage/
+
+
+# Local review and release preparation artifacts
+/LessonLatch-Phase*.zip
+/media/
+/design/
+/artifacts/
+/docs/PHASE5G6A*_*.md
+/docs/LESSONLATCH_VIDEO_*.md
+/docs/VIDEO_NARRATION_PROVIDER_ASSESSMENT.md
+/docs/video-source-packs/
+/docs/evidence/*
+!/docs/evidence/phase4f/
+!/docs/evidence/phase5g5d/
+!/docs/evidence/phase5h/
+/docs/evidence/phase4f/*
+!/docs/evidence/phase4f/browser-verification.md
+/docs/evidence/phase5g5d/*
+!/docs/evidence/phase5g5d/hosted-record-inventory.json
+!/docs/evidence/phase5g5d/storage-readback.json
+/docs/evidence/phase5h/*
+!/docs/evidence/phase5h/edge-public-acceptance.json
+!/docs/evidence/phase5h/hosted-read-only-access.json
+!/docs/evidence/phase5h/preservation.json
+!/docs/evidence/phase5h/production-isolation.json
+!/docs/evidence/phase5h/product-demo.json
+!/docs/evidence/phase5h/PRODUCT_DEMO_TRANSCRIPT.md
+
+# Local databases, credentials and browser state
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+storageState.json
+auth-state.json
+.playwright/
+
+!/docs/evidence/phase6a1/
+/docs/evidence/phase6a1/*
+!/docs/evidence/phase6a1/preservation.json

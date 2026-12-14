@@ -1,0 +1,82 @@
+.course-artwork {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(7px, 1.4vw, 16px);
+  padding: clamp(9px, 1.9vw, 27px);
+  background: var(--ll-ink);
+  color: var(--ll-paper);
+  border-radius: var(--ll-r-md);
+  container-type: inline-size;
+}
+.course-artwork-title {
+  display: grid;
+  gap: 7px;
+}
+.course-artwork-title span {
+  color: #f0a685;
+  font: 400 clamp(0.43rem, 3.1cqw, 0.78rem)/1.2 var(--ll-font-figure);
+  text-transform: uppercase;
+}
+.course-artwork-title strong {
+  font: 600 clamp(0.87rem, 9.8cqw, 2.4rem)/1.07 var(--ll-font-brand);
+  letter-spacing: -0.035em;
+}
+.course-artwork-extract {
+  color: var(--ll-ink);
+  background: var(--ll-paper);
+  border-top: 3px solid var(--ll-action);
+  border-radius: 4px;
+  padding: clamp(3px, 1.4cqw, 8px);
+  font: 400 clamp(0.37rem, 2cqw, 0.76rem)/1.25 var(--ll-font-figure);
+  min-width: 0;
+}
+.course-artwork-extract > p {
+  margin-bottom: 3px;
+}
+.course-artwork-extract table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font: inherit;
+}
+.course-artwork-extract th,
+.course-artwork-extract td {
+  padding: 2px 0;
+  text-align: start;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--ll-border);
+  font: inherit;
+}
+.course-artwork-extract thead {
+  color: var(--ll-owned);
+}
+.course-artwork-compact {
+  aspect-ratio: 4 / 3;
+  padding: clamp(6px, 1.4vw, 14px);
+  grid-template-columns: minmax(0, 1fr) 24%;
+  gap: 4px;
+}
+.course-artwork-compact .course-artwork-extract {
+  padding: 2px;
+  min-height: 38%;
+  align-self: end;
+  margin-bottom: 5px;
+  background: repeating-linear-gradient(
+    var(--ll-paper) 0 4px,
+    var(--ll-stone) 4px 5px
+  );
+}
+.course-artwork-compact .course-artwork-extract > * {
+  display: none;
+}
+@container (max-width: 220px) {
+  .course-artwork-extract th:nth-child(2),
+  .course-artwork-extract td:nth-child(2) {
+    display: none;
+  }
+}

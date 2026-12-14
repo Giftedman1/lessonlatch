@@ -1,0 +1,90 @@
+# Phase 4F · Direct full-course purchase
+
+## Current status
+
+At local preparation, the proposed learner is `lessonlatch-pudge-full-course@example.invalid`. Hosted Auth returned zero accounts for that email on 13 December 2026. At that point hosted slots 1 and 2 were the only slots, and both were consumed. Both actual Pudge programs are disarmed, and the established local admission gates are closed.
+
+Read-only hosted checks matched all twelve applied migration checksums and version records. The pinned Customer Churn Analysis price version is `40000000-0000-4000-8000-000000000001` at $12.00 and 12,000,000 shannons. It covers Data preparation, Exploratory data analysis, and Dashboard and recommendations. The existing independent learner retains all three entitlements, two actual receipts and the existing 15,000,000-shannon authorized limit. A fresh sign-in rendered all three protected workspaces and all nine lessons. All 22 downloads were verified against their release digests. Replay left the ledger unchanged.
+
+Both independent nodes reported ChannelReady, with 99.88 CKB payer-side, 0.12 CKB merchant-side and zero pending TLCs. Private merchant stdin readiness passed. Shared occupied exposure is 15,001,000 shannons, including the legacy 3,001,000-shannon reservation. Historical simulated records remain at five purchases, five receipts and nine entitlements.
+
+## Staged database and launcher changes
+
+- [Migration 202612120013](../supabase/proposed/202612120013_pudge_direct_full_course.sql) adds a single unused slot 3 to the existing independent program. Normalized LF SHA-256 is `dd745d7c71ee497d7c2c435a86e5c79998bc573791dc65ac3628855b45df77e1`. The migration checks the disarmed Phase 4E baseline and requires the operator to provide the exact separately approved Auth UUID as a transaction-local `lessonlatch.phase4f_learner` setting. The row must match the dedicated confirmed email and have no slots, prior purchases, receipts, entitlements, budget or price pin. The migration pins the existing price version and binds the immutable slot without granting budget consent.
+- The offer requires no target checkpoint, zero financial and ownership history, and coverage of exactly all three paid checkpoints. It requires 12,000,000 shannons principal, up to 1,000 shannons routing fee and at most 12,001,000 shannons total. Validation applies at quote and confirmation. The program sub-cap becomes 24,001,000 shannons to include its existing 12,000,000 settled and the new maximum liability. The shared cap remains 1,000,000,000 shannons. Slots 1 and 2, the legacy reservation, content and prior evidence are preserved.
+- The local launcher supports the dedicated slot 3 profile on loopback port 3220. Its preflight rechecks the Auth UUID and email, unused slot, pinned price, absence of prior consent, original balances, hosted disarm, worker registration and recent heartbeat. It reuses the private payer and merchant identities, channel and machine credentials. The full-course worker accepts only 12,000,000 shannons. It uses the existing durable write-ahead SHA-256 identity, private stdin and single-use issuance and send permits.
+- The learner signs in with the new dedicated account and explicitly authorizes 15,000,000 shannons through the spending-limit control before a separate quote confirmation. An expired or changed quote must be refreshed within the same approved window. Account provisioning and migration review come first. No acceptance window or purchase execution is part of this phase.
+
+When authorized, apply the exact SQL and both migration-history entries in one transaction, under the migration and spending advisory locks. Verify all twelve checksums, the Auth UUID, prior ledger fingerprints, scope, permissions and immutable consumed slots before and after the change. Commit only if the historical ledger is unchanged and both actual programs remain disabled. Roll back before commit on any mismatch. After commit and before admission, use a separately approved forward correction if needed. Once admitted, preserve all identities, permits and liabilities for read-only reconciliation.
+
+## Supervisor resilience
+
+Phase 4E recorded a Supabase TLS connection reset that terminated the supervisor and left a stale local gate and hosted arm. The local gate now expires within five seconds of the last verified hosted state and is capped by the original deadline. Both the checkout server and worker check it. The worker also rechecks the gate before requesting permits and immediately before mutating Fiber RPCs. Database errors revoke the gate and stop the worker before bounded reconnect attempts to disarm hosted state. A stalled check cannot renew an expired local lease. If disarm is unreachable, local admission and mutation stay closed while the original hosted deadline runs out. Recovery never opens a new window, repeats invoice issuance, or retries a send. A mutation already dispatched when connectivity is lost is reconciled by its durable hash.
+
+## Separate execution and evidence plan
+
+After migration and learner readiness verification, request approval for exactly one Pudge Testnet browser purchase, capped at 12,001,000 shannons including fees. Only the learner confirms it. The launcher command is `node --import tsx scripts/configure-supabase-dev.mjs --operate-independent-full-course-window`, with the approved UUID supplied privately as `LESSONLATCH_PHASE4F_LEARNER_UUID`. The launcher's 25-minute window is scoped to the independent program. Disarm after settlement, uncertainty, or expiry. Keep reconciliation read-only.
+
+Capture screenshots where available of the zero-ownership dashboard, explicit budget consent, full-course quote and exact three-checkpoint coverage, verified payment, receipt and full ownership, protected workspace and educator results. Preserve sanitized browser text and machine evidence alongside screenshots. Omit credentials, invoice strings, preimages and signed Storage links. Record native payer-session timing separately from persisted application confirmation and settlement timings.
+
+Verify one receipt, three new entitlements, $12.00 credit, $0.00 remaining price, fresh sign-in, all nine lessons and 22 downloads, repeat access without financial activity and independent learning completion. Independently read payer Success and merchant Paid for the same payment hash and reconcile the routing fee, fee hold, original reservation, exact directional liquidity and the shared cap. Zero-fee expectations are 0.03 CKB available learner budget, 99.76 CKB payer-side and 0.24 CKB merchant-side, 27,001,000 shannons occupied and 972,999,000 remaining. Actual results must use independently verified fees.
+
+At zero routing fee, expected aggregate educator totals are two actual learners, three settled purchases, one checkpoint purchase, one upgrade and one direct full-course purchase. Gross is $24.00 / 0.24 CKB, illustrative commission $2.88 / 0.0288 CKB and illustrative net $21.12 / 0.2112 CKB. Keep simulated earnings separate. No actual commission or payout transfer is planned.
+
+**Hosted preparation approved and completed.** See the verified hosted and browser results below.
+
+## Local regression results
+
+All 36 unit and worker tests, the complete disposable PostgreSQL suite, formatting, lint, strict TypeScript and the local production build passed. The staged migration was exercised in disposable PostgreSQL with a separate confirmed fixture learner. The script refused a missing approved UUID and the old learner, required explicit budget consent and rejected wrong learner, price version, price, coverage, purchase type and excessive fee. Simultaneous confirmations produced one purchase and same-key replay returned the existing purchase. The fixture verified private write-ahead identity, one issuance and one send permit, three entitlements, one receipt, fee-hold release, the projected shared exposure and educator totals. The recovery tests verified expiry against the original deadline, a local revocation and bounded reconnect/disarm without reopening. These local results do not represent a live upgrade or purchase.
+
+## Approved hosted preparation completed
+
+On 13 December 2026, migration 202612120013 was applied to lessonlatch-dev after comparing all twelve predecessor checksums, the staged checksum and dependencies. All thirteen checksums and Supabase migration versions matched after commit. The SQL and two history rows committed together. The financial and entitlement fingerprint matched before application, before commit, after commit and after browser review.
+
+- Dedicated learner `lessonlatch-pudge-full-course@example.invalid` has confirmed hosted Auth UUID `07366ca0-45b2-4689-9fc5-f9e06f475b19` and the authenticated learner role. Credentials are in the Gitignored local test fixture. Database and application checks returned zero purchases, receipts, entitlements, Learn-to-Own credit, settled or reserved funds, authorized budget, issuance permits and send permits.
+- Slot 3 is the only unused slot. It is bound to the new UUID and exact course price version. The scoped offer permits only a direct full-course purchase with all three paid checkpoints, zero existing ownership, 12,000,000 shannons principal and a 1,000-shannon fee cap. Negative scope checks rejected the earlier learner, wrong price version and coverage, checkpoint offers and excess fees. The prior consumed slots, two receipts and three entitlements were preserved.
+- Both independent nodes are ChannelReady with 99.88 CKB payer-side, 0.12 CKB merchant-side and zero pending TLCs. Private stdin is ready. Shared occupied exposure is 15,001,000 shannons, with 984,999,000 remaining. The legacy reservation remains 3,001,000 shannons with one issuance permit, zero send permits and zero settlement. Five simulated purchases, five receipts and nine entitlements are intact.
+- Authenticated isolation checks returned null for both previous receipts, zero visible prior budget rows under RLS, and denied signing for 30 protected Storage paths including the three lesson documents. Educator earnings access was denied for the new learner.
+- The isolated [course preview](http://127.0.0.1:3222/courses/customer-churn-analysis) shows zero of three owned, $0.00 credit, $12.00 / 0.12 CKB remaining and checkout paused. The free preview opens, and each paid workspace displays its locked state. The [spending limit form](http://127.0.0.1:3222/account#budget) is prefilled with 15,000,000 shannons, displays no authorized limit and leaves consent unchecked. The preview runs on port 3222 so port 3220 remains available for a separately approved acceptance window.
+
+## Recovery and regression verification
+
+Local fault injection exercised a transient connection reset followed by disarming through a fresh connection, loss and changes of verified hosted state, a forcibly stopped supervisor, an interrupted mock execution worker, a stale lease and the original window deadline. Admission and mutation use the same finite local lease. Child-process interruption revokes admission immediately, while abrupt supervisor loss leaves a lease that expires within five seconds and never beyond the original deadline. A revoked or expired lease cannot be renewed. The existing legacy read-only reconciliation was left running and the independent execution worker was not started. Both hosted programs and all local admission gates are closed.
+
+All 39 unit and worker tests, the full disposable PostgreSQL suite, formatting, lint, strict TypeScript and the local production build passed. The concurrent confirmation test was corrected to replay whichever test quote won the race. The rerun confirmed one purchase, successful same-key replay of the winner, and rejection of the other quote. No live payment activity was used for fault injection or database testing.
+
+**Execution approval requested.** Open one bounded 25-minute window for the dedicated learner and one direct full-course Testnet purchase capped at 12,001,000 shannons inclusive of fees. The founder must save the 15,000,000-shannon budget consent and confirm the purchase as separate browser actions. Checkout remains paused pending that approval.
+
+## Founder-approved slot 3 window opened
+
+The 25-minute window opened at **12:00:38.270 WAT** on 13 December 2026 and expires at **12:25:38.270 WAT**. Local admission and the dedicated worker heartbeat were verified. The independent learner began with no budget consent, orders, or execution permits. The original program remained disarmed. The earlier learner's receipts, ownership and 22 protected downloads were rechecked before arming.
+
+Use the [armed course page](http://127.0.0.1:3220/courses/customer-churn-analysis) on port 3220. The founder saves explicit consent to the 15,000,000-shannon budget and separately selects **Buy full course** to review and confirm one purchase. The window supervisor closes admission and stops execution on settlement, uncertainty or expiry. The outcome is pending founder confirmation.
+
+### Budget-session diagnostic
+
+The reported pending purchase matched the legacy learner's existing unresolved order. Hosted data showed a legacy budget authorization timestamp of 12:03:27.682 WAT with the same 15,000,000-shannon limit and 3,001,000-shannon reservation, and no new order. Slot 3 still had no authorized budget, orders, quotes, or issuance or send permits. A direct read of the current isolated browser's authenticated session verified the approved Phase 4F learner UUID and empty account history. The pending message was valid for the legacy account and did not represent a Phase 4F purchase. The original armed expiry remained in force.
+
+### Founder requested shutdown and a fresh manual session
+
+At **12:11:41.305 WAT on 13 December 2026**, the independent hosted arm was explicitly closed. Both programs were verified disarmed, the local gate was closed and the independent execution worker stopped. Slot 3 had no order, budget row, write-ahead identity, invoice or issuance/send permits. The source of the blocking status was a renewed authorization timestamp on the legacy account at 12:09:41.814 WAT. Its limit, unresolved 3,001,000-shannon hold and existing permit counts were preserved. The independent route remained ChannelReady at 99.88 / 0.12 CKB with zero pending TLCs.
+
+The same Supabase session cookie was observed on different ports on the same loopback hostname. Changing the port cannot isolate authentication. A clean client without cookies was redirected from the loopback review dashboard to sign-in. The founder will close existing private windows, then manually authenticate in a fresh Chrome Incognito or Edge InPrivate window using the [disarmed sign-in page](http://127.0.0.1:3222/sign-in?next=%2Faccount). The local test fixture holds the Phase 4F password. Manual verification of the dedicated account, empty purchase history and zero reserved funds is required before reopening.
+
+### Renewed window after manual Incognito confirmation
+
+The founder confirmed the manually signed-in private session showed no prior budget or reservation. A separate authenticated read verified the dedicated learner's empty library and purchase activity. Hosted slot 3 remained empty with zero permits and no budget row. The old disarmed review listener on port 3220 was stopped before reusing the port, and the port 3222 sign-in server was preserved. The new 25-minute window opened at **12:18:49.738 WAT** on 13 December 2026 and expires at **12:43:49.738 WAT**. The independent worker heartbeat and authenticated full-course button were verified; the legacy program remained disarmed. The founder continues in the same Incognito profile and separately saves budget consent and confirms any purchase.
+
+## Phase 4F actual settlement verified
+
+The dedicated learner consented to **15,000,000 shannons** at **12:21:02.304 WAT**, then separately confirmed one direct full-course purchase at **12:22:38.625 WAT** in the recovered Incognito session. The initial shared-cookie window closed with zero slot 3 activity. The renewed window completed before expiry.
+
+- Purchase and receipt `26b88811-9a42-435c-80be-09f6e1428aef`. Payer **Success** and merchant **Paid** shared `0x4eacc78b8dde940ebb3ffb63617a88d7c116af2d73773f259a6bc0338f05f00f`. The durable expected hash preceded exactly one issuance permit and one send permit. One attempt, one invoice identity and one receipt exist.
+- Actual principal **12,000,000 shannons**, fee **0**, unused fee reservation released **1,000 shannons**. Zero held and **3,000,000 shannons** available. Three new entitlements granted full ownership, **$12.00 credit**, and **$0.00 remaining**.
+- Fresh sign-in, protected access to all nine lessons, all 22 download digests, read-only free replay and a rolled-back completion test passed. The previous learner's two receipts, amounts, hashes, checkpoint coverage, full ownership and budget matched.
+- Payer **99.88 → 99.76 CKB**, merchant **0.12 → 0.24 CKB**, both nodes **ChannelReady** with zero pending TLCs. Shared cap **27,001,000 occupied**, **972,999,000 remaining**. Legacy unresolved hold **3,001,000** unchanged; five simulated purchases, five receipts and nine entitlements preserved.
+- Educator totals **2 unique learners**, **3 settlements**, one of each purchasing model, gross **$24.00 / 0.24 CKB**, illustrative commission **$2.88 / 0.0288 CKB**, illustrative net **$21.12 / 0.2112 CKB**. Simulated reporting remains separate.
+- Native Fiber payer session **161 ms**. Application confirmation to merchant verification **16.824 s**, and to the final drained payer observation **17.821 s**. Browser display latency was not measured.
+- Both programs are disarmed, the local gate is closed, and the independent worker is stopped. Independent read-only payer and merchant reconciliation remains available.
+
+[Phase 4F browser evidence](evidence/phase4f/browser-verification.md) · [Technical evidence](PHASE4_PAYMENT_EVIDENCE.json) · [Consolidated Phase 4 summary](PHASE4_PAYMENT_ACCEPTANCE_SUMMARY.md)

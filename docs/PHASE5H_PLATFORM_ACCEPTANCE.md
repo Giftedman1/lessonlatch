@@ -1,0 +1,30 @@
+# Phase 5H · Final platform acceptance and hackathon readiness
+
+14 December 2026 WAT. This pass uses the existing [Phase 5H checklist](PHASE5G2_PHASE5H_CHECKLIST.md) and [visual refinement register](PHASE5F_REFINEMENT_PLAN.md). Testing used a loopback production build, read-only checks against existing hosted records, and disposable fixtures for purchasing and database tests.
+
+## Verified in this pass
+
+| Area | Result and evidence |
+| --- | --- |
+| Build and engineering | Formatting, lint, strict TypeScript, 42 project tests and production build passed. The disposable database suite covered permission boundaries, checkout scopes, consent, idempotency, leases, delayed settlement, shared caps, fee reconciliation, receipts and separate educator reporting. |
+| Public and responsive | Edge passed 42 combinations across six public routes and seven widths from 320 to 1,440 px. Keyboard skip navigation and title/landmark presence passed. Reduced motion was enabled for the checks. Tablet-sized landscape and 2× visual viewport scaling were exercised. Firefox rendered the catalogue and free preview in headless desktop mode. [Edge evidence](evidence/phase5h/edge-public-acceptance.json) · [Firefox catalogue](evidence/phase5h/firefox-catalogue.png) · [Firefox preview](evidence/phase5h/firefox-preview.png) |
+| Isolated checkout browser | Passed checkpoint quotes at seven widths, upgrade credit and coverage, full-course coverage, explicit spending consent, insufficient-budget denial, quote expiry and refresh, paused checkout and duplicate confirmation. Rapid double activation sent one confirmation with one idempotency key, and pending access stayed locked. All writes were fixture-only. [Quote expiry screenshot](evidence/phase5h/checkout-browser/expired-quote.jpg) · [Pending fixture screenshot](evidence/phase5h/checkout-browser/pending-purchase.jpg) |
+| Hosted learner access | Free preview and public sample served. Anonymous protected download returned 401; signed-in non-owner returned 404. The entitled account's download matched the release SHA-256 and its signed URL was refused after 65 seconds. Cross-account receipt returned 404, anonymous receipt returned 401, existing learner signed in and the educator report opened. [Read-only access evidence](evidence/phase5h/hosted-read-only-access.json) |
+| Content visibility | Customer Churn v1.0.0 is the only published course. The Fiber preview and public worksheet returned 404. Twenty-seven production trace manifests include Churn v1.0.0 and exclude the Churn v1.0.1 draft and staged Fiber content. [Build isolation](evidence/phase5h/production-isolation.json) |
+| Educational video | Deferred by the founder. The Remotion directory is outside npm workspace globs, Remotion was absent from the app workspace dependency graph, and the production public directory and traced files contained no educational media. The local NotebookLM prototype and all three silent exports remain available. The educational workstream is outside release criteria. |
+
+The accessibility automation checked visible structure and navigation. It did not establish screen-reader behavior. Physical iOS Safari, physical Android Chrome, desktop Safari, native 200% browser zoom, OS text scaling, full screen-reader and translated long-label walkthroughs remain open. Firefox coverage comprised two public render checks. The v1.0.1 Customer Churn candidate still awaits founder desktop Excel/Power Query, Power BI and DAX validation before its separate publication. Expanded catalogue stress testing remains separate from this one-course public launch. Offline submission UX, clipboard success and denial, confirmation focus return and protected-release rollback were not re-exercised in the browser during this pass.
+
+## Hackathon submission evidence
+
+The separate **94-second, 720p captioned product walkthrough** shows course discovery, preview, checkpoint quote, archived merchant-verified payment, Learn-to-Own, and educator reporting. It uses screenshots and on-screen text with no soundtrack. Isolated checkout screens are explicitly labelled and the actual 0.03 CKB payment is historical Phase 4D Pudge Testnet evidence. All 2,820 frames decoded and no new payment was made. [Product demo MP4](evidence/phase5h/LessonLatch-Hackathon-Product-Demo.mp4) · [Transcript and timestamps](evidence/phase5h/PRODUCT_DEMO_TRANSCRIPT.md) · [Media verification](evidence/phase5h/product-demo.json)
+
+Submission description: LessonLatch lets learners preview a course, buy a checkpoint, and apply eligible purchase credit toward the rest. Three accepted Pudge Testnet models demonstrated merchant-verified access on a private route. Testnet and simulated reporting remain separate. The course purchase evidence is historical, and checkout remains closed. [Phase 4 payment acceptance summary](PHASE4_PAYMENT_ACCEPTANCE_SUMMARY.md)
+
+Before submitting, confirm the event's link and media requirements and review the captioned demo. Record the final deployment origin, project link and indexing policy only after the founder authorizes deployment. For a Churn-only build, keep `LESSONLATCH_FIBER_RELEASE_SEAL` unset, use the approved Churn content configuration, and keep actual payment execution and admission disabled. Verify the public entry points again on that approved host. Staged Fiber activation is independent and follows its separate runbook. [Fiber activation and rollback](FIBER_COORDINATED_ACTIVATION_RUNBOOK.md)
+
+## Preservation and remaining approvals
+
+Hosted financial, catalogue, entitlement, educator and staged Storage fingerprints were checked against the start state. Both Pudge programs are disarmed, local admission is closed, and the original **3,001,000-shannon reservation** is intact. There are 8 receipts, 15 entitlements and 27 staged private Fiber objects. [Preservation evidence](evidence/phase5h/preservation.json)
+
+This is a local readiness review. Deployment, an external submission and Fiber public activation remain separately authorized actions.

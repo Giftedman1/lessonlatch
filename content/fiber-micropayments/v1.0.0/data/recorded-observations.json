@@ -1,0 +1,55 @@
+{
+  "mode": "recorded Phase 4 evidence, normalized sanitized projection",
+  "network": "CKB Pudge Testnet",
+  "fiberVersion": "0.10.1",
+  "scope": "One private route; three completed application purchases",
+  "measurements": [
+    {
+      "label": "checkpoint",
+      "referenceCents": 300,
+      "principalShannons": 3000000,
+      "feeShannons": 0,
+      "payerStatus": "Success",
+      "merchantStatus": "Paid",
+      "payerSessionMs": 276,
+      "confirmationToMerchantVerificationMs": 16404,
+      "confirmationToFinalPayerObservationMs": 17729
+    },
+    {
+      "label": "upgrade",
+      "referenceCents": 900,
+      "principalShannons": 9000000,
+      "feeShannons": 0,
+      "payerStatus": "Success",
+      "merchantStatus": "Paid",
+      "payerSessionMs": 215,
+      "confirmationToMerchantVerificationMs": 15346,
+      "confirmationToFinalPayerObservationMs": 17042
+    },
+    {
+      "label": "full course",
+      "referenceCents": 1200,
+      "principalShannons": 12000000,
+      "feeShannons": 0,
+      "payerStatus": "Success",
+      "merchantStatus": "Paid",
+      "payerSessionMs": 161,
+      "confirmationToMerchantVerificationMs": 16824,
+      "confirmationToFinalPayerObservationMs": 17821
+    }
+  ],
+  "legacyUnresolved": {
+    "issuancePermits": 1,
+    "sendPermits": 0,
+    "settledShannons": 0,
+    "reservedShannons": 3001000
+  },
+  "exclusions": [
+    "human quote review",
+    "browser display time",
+    "wallet or account identifiers",
+    "encoded invoices",
+    "payment hashes",
+    "preimages"
+  ]
+}

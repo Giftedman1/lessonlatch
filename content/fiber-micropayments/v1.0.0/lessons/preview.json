@@ -1,0 +1,24 @@
+[
+  {
+    "id": "opportunity",
+    "title": "Understanding the micropayment opportunity",
+    "minutes": 20,
+    "objectives": [
+      "Compare three pricing options for a small digital resource.",
+      "Choose a payment unit and explain when a channel-based design is justified."
+    ],
+    "explanation": [
+      "When someone wants a single worksheet, an all-or-nothing subscription can cost more than the immediate need. But a payment on every click can also interrupt learning. Choose a unit with a clear user outcome, such as a finished practice pack, rather than charging for accidental actions.",
+      "Consider a fictional service with USD 0.20 fixed handling cost on a USD 0.25 order. The fixed part alone consumes 80% before any other costs. These numbers illustrate the arithmetic, not a provider’s fee. Bundling ten equivalent items into one order reduces the fixed cost per item, but asks the learner to buy more up front.",
+      "Payment channels offer another trade-off. Parties fund a channel and can update how its capacity is allocated between them without submitting a separate Layer 1 transaction for each in-channel payment. They still need liquidity, node availability and a way to decide when to grant access."
+    ],
+    "steps": [
+      "Open the public Micropayment use-case worksheet. Pick a resource and define the unit a buyer receives.",
+      "Compare a one-off payment, a bundle and a progressive model. Calculate fixed cost as a share of two different order sizes using hypothetical figures.",
+      "Write one reason a channel could help and one reason you would keep a simpler purchase model. Knowledge check: does removing a per-purchase Layer 1 transaction remove all costs?",
+      "Resources for this lesson: Micropayment use-case worksheet."
+    ],
+    "outcome": "Produce a one-page comparison with a numeric example, a recommended payment unit and two trade-offs. The knowledge-check answer is no: funding, routing and operations still matter.",
+    "mistake": "Do not confuse cheap payment transport with a compelling product. If the buyer has no clear reason to buy increments, redesign the offer before picking a network."
+  }
+]

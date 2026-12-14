@@ -1,0 +1,57 @@
+{
+  "duration": 94,
+  "frames": 2820,
+  "resolution": [
+    1280,
+    720
+  ],
+  "codec": "h264",
+  "audioTracks": 0,
+  "bytes": 787650,
+  "sha256": "b5eeb63a0cb72955e89bd083e44a73f41098a4f7729335dd9a98ccbd77ff22b1",
+  "origin": "captioned archival product screenshots; no educational video reuse; no payments",
+  "spots": [
+    {
+      "seconds": 12,
+      "label": "Product overview",
+      "heading": "Unlock knowledge. Pay as you progress.",
+      "source": "phase5g2/homepage-hero-desktop.png"
+    },
+    {
+      "seconds": 14,
+      "label": "Public course preview",
+      "heading": "Try the course before buying",
+      "source": "phase5g2/free-preview-desktop.png"
+    },
+    {
+      "seconds": 14,
+      "label": "Archived checkout fixture",
+      "heading": "See what the purchase unlocks",
+      "source": "phase5g2/checkout-checkpoint-confirmation-mobile.png"
+    },
+    {
+      "seconds": 16,
+      "label": "Recorded Phase 4D · actual Pudge Testnet",
+      "heading": "Merchant verification unlocks access",
+      "source": "phase4d/payment-status.jpg"
+    },
+    {
+      "seconds": 14,
+      "label": "Archived Learn-to-Own fixture",
+      "heading": "Apply credit toward the remaining course",
+      "source": "phase5g2/checkout-upgrade-confirmation-mobile.png"
+    },
+    {
+      "seconds": 14,
+      "label": "Recorded educator reporting",
+      "heading": "Compare actual and simulated activity",
+      "source": "phase5g2/educator-revenue-desktop.png"
+    },
+    {
+      "seconds": 10,
+      "label": "Submission summary",
+      "heading": "Three tested purchase models",
+      "source": "phase5g2/course-details-desktop.png"
+    }
+  ]
+}

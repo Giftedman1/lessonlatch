@@ -1,0 +1,109 @@
+{
+  "mode": "artificial offline teaching fixture; no network settlement",
+  "network": "Pudge example context, invented fixture only",
+  "expected": {
+    "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "principalShannons": 1000000,
+    "maxRoutingFeeShannons": 1000,
+    "merchant": "fixture-merchant",
+    "currency": "Fibt"
+  },
+  "observations": {
+    "newInvoice": {
+      "jsonrpc": "2.0",
+      "id": "issue",
+      "result": {
+        "invoice_address": "[omitted in fixture]",
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0xf4240",
+          "data": {
+            "payment_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      }
+    },
+    "dryRun": {
+      "jsonrpc": "2.0",
+      "id": "estimate",
+      "result": {
+        "payment_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "Created",
+        "fee": "0x190"
+      }
+    },
+    "payer": {
+      "jsonrpc": "2.0",
+      "id": "payer",
+      "result": {
+        "payment_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "status": "Success",
+        "fee": "0x190"
+      }
+    },
+    "merchantOpen": {
+      "jsonrpc": "2.0",
+      "id": "merchant",
+      "result": {
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0xf4240",
+          "data": {
+            "payment_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "status": "Open"
+      }
+    },
+    "merchantReceived": {
+      "jsonrpc": "2.0",
+      "id": "merchant",
+      "result": {
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0xf4240",
+          "data": {
+            "payment_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "status": "Received"
+      }
+    },
+    "merchantPaid": {
+      "jsonrpc": "2.0",
+      "id": "merchant",
+      "result": {
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0xf4240",
+          "data": {
+            "payment_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "status": "Paid"
+      }
+    },
+    "wrongAmount": {
+      "jsonrpc": "2.0",
+      "id": "merchant",
+      "result": {
+        "invoice": {
+          "currency": "Fibt",
+          "amount": "0xf4241",
+          "data": {
+            "payment_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        },
+        "status": "Paid"
+      }
+    },
+    "noRoute": {
+      "jsonrpc": "2.0",
+      "id": "estimate",
+      "error": {
+        "code": -32000,
+        "message": "Illustrative route unavailable"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+name: lessonlatch-fiber
+
+x-fiber-node: &fiber-node
+  image: fiber:local
+  pull_policy: never
+  entrypoint: ["/usr/bin/tini", "--", "/bin/sh", "/lab/node.sh"]
+  healthcheck:
+    test: ["CMD", "fnn-cli", "info"]
+    interval: 5s
+    timeout: 4s
+    retries: 12
+    start_period: 20s
+  stop_grace_period: 30s
+
+services:
+  learner:
+    <<: *fiber-node
+    hostname: learner
+    volumes:
+      - learner-data:/fiber
+      - learner-password:/lab-secret:ro
+      - ./node.sh:/lab/node.sh:ro
+      - ./testnet.yml:/lab/testnet.yml:ro
+  merchant:
+    <<: *fiber-node
+    hostname: merchant
+    volumes:
+      - merchant-data:/fiber
+      - merchant-password:/lab-secret:ro
+      - ./node.sh:/lab/node.sh:ro
+      - ./testnet.yml:/lab/testnet.yml:ro
+
+volumes:
+  learner-data:
+  merchant-data:
+  learner-password:
+    name: lessonlatch-fiber-learner-password
+  merchant-password:
+    name: lessonlatch-fiber-merchant-password

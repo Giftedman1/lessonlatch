@@ -1,0 +1,51 @@
+{
+  "id": "3d95fdd4-1357-483e-b307-4b737bbb662d",
+  "slug": "fiber-micropayments",
+  "folder": "fiber-micropayments",
+  "activeVersion": "1.0.0",
+  "sealSha256": "9c2fcb333abfb1e52a6033b9e33196b6fa997bcfc39d21cc644bc3ec1c88521b",
+  "profile": {
+    "category": "Blockchain & Fintech",
+    "keywords": [
+      "Fiber Network",
+      "Nervos CKB",
+      "payment channels",
+      "micropayments",
+      "Pudge Testnet",
+      "entitlements",
+      "reconciliation"
+    ],
+    "artwork": {
+      "source": "/course-artwork/fiber-payment-channels.webp"
+    },
+    "study": {
+      "overview": "This course is offline-first. The optional Fiber v0.10.1 Testnet extension has not been freshly executed.",
+      "independentWork": "Allow another 2–4 hours of independent capstone work."
+    },
+    "tools": ["Node.js", "SQLite", "Docker (optional)"],
+    "outcomes": [
+      "Explain channel direction and report a payment observation.",
+      "Design an auditable pay-per-use application.",
+      "Grant one account-scoped entitlement only after verified payment.",
+      "Reserve an exact debit and reconcile uncertain payment states."
+    ],
+    "audience": "Intermediate developers, technical founders, fintech builders and technically inclined students.",
+    "prerequisites": "Basic programming and command-line familiarity. No previous blockchain experience is required. Docker and a learner-owned Pudge route are optional.",
+    "project": "Build a small pay-per-use resource library and demonstrate both matched merchant verification and an uncertain outcome.",
+    "deliverables": [
+      {
+        "label": "Design",
+        "text": "Payment and access architecture"
+      },
+      {
+        "label": "Build",
+        "text": "Runnable offline starter or equivalent prototype"
+      },
+      {
+        "label": "Verify",
+        "text": "Reproducible tests and a documented demonstration"
+      }
+    ],
+    "resources": "Public use-case worksheet and private labs, diagrams, offline starter, reference tests and a capstone rubric."
+  }
+}

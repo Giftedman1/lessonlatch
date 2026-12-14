@@ -1,0 +1,70 @@
+{
+  "dateWat": "2026-12-14",
+  "source": "Read-only hosted queries and local payment gate checks",
+  "before": {
+    "disarmed": true,
+    "exposure": "27001000",
+    "legacy": "3001000",
+    "receipts": 8,
+    "entitlements": 15,
+    "fingerprint": "d6c109b66376deaf25b49794ca699026",
+    "price_versions": 2,
+    "checkpoint_prices": 7,
+    "asset_rows": 60,
+    "published_courses": 1,
+    "fiber_courses": 1,
+    "fiber_checkpoint_collisions": 5,
+    "fiber_actual_intents": 0,
+    "pudge_course_pin_preserved": true,
+    "catalogue_fingerprint": "1bc758f15c24384ef16c34e2e77060de",
+    "educator_mapping": [
+      {
+        "displayName": "LessonLatch",
+        "publishedCourses": 1,
+        "authAccountLinked": true,
+        "attributedReceipts": 8,
+        "linkedAuthAccountExists": true,
+        "linkedAuthAccountEligibleForDashboard": true
+      }
+    ],
+    "fiber_private_objects": 27,
+    "fiber_storage_fingerprint": "759ed6ba8755d8ea3b3def83a154851c",
+    "fiber_unpublished_courses": 1
+  },
+  "after": {
+    "disarmed": true,
+    "exposure": "27001000",
+    "legacy": "3001000",
+    "receipts": 8,
+    "entitlements": 15,
+    "fingerprint": "d6c109b66376deaf25b49794ca699026",
+    "price_versions": 2,
+    "checkpoint_prices": 7,
+    "asset_rows": 60,
+    "published_courses": 1,
+    "fiber_courses": 1,
+    "fiber_checkpoint_collisions": 5,
+    "fiber_actual_intents": 0,
+    "pudge_course_pin_preserved": true,
+    "catalogue_fingerprint": "1bc758f15c24384ef16c34e2e77060de",
+    "educator_mapping": [
+      {
+        "displayName": "LessonLatch",
+        "publishedCourses": 1,
+        "authAccountLinked": true,
+        "attributedReceipts": 8,
+        "linkedAuthAccountExists": true,
+        "linkedAuthAccountEligibleForDashboard": true
+      }
+    ],
+    "fiber_private_objects": 27,
+    "fiber_storage_fingerprint": "759ed6ba8755d8ea3b3def83a154851c",
+    "fiber_unpublished_courses": 1
+  },
+  "hostedSnapshotsMatch": true,
+  "localAdmission": {
+    "before": "closed",
+    "after": "closed"
+  },
+  "scope": "No production writes, payments, payouts, deployments, or Fiber activation performed during acceptance."
+}

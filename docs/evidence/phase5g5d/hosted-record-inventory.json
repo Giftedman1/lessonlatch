@@ -1,0 +1,261 @@
+{
+  "course": {
+    "id": "3d95fdd4-1357-483e-b307-4b737bbb662d",
+    "slug": "fiber-micropayments",
+    "title": "Building Micropayment Applications with Fiber Network",
+    "summary": "From payment channels to real-world applications. An intermediate project course with a complete offline path.",
+    "educator_id": "10000000-0000-4000-8000-000000000001",
+    "published": false,
+    "learn_to_own": true
+  },
+  "checkpoints": [
+    {
+      "id": "7b9ce056-ac55-4ad3-abc1-bbf152ccbcea",
+      "course_id": "3d95fdd4-1357-483e-b307-4b737bbb662d",
+      "ordinal": 1,
+      "title": "Free preview",
+      "summary": "Explore micropayment use cases, compare payment models and plan your project.",
+      "is_preview": true
+    },
+    {
+      "id": "70388228-18b1-44df-960b-a75e34478e38",
+      "course_id": "3d95fdd4-1357-483e-b307-4b737bbb662d",
+      "ordinal": 2,
+      "title": "CKB and Fiber foundations",
+      "summary": "Learn how CKB, Pudge Testnet and payment channels fit together.",
+      "is_preview": false
+    },
+    {
+      "id": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "course_id": "3d95fdd4-1357-483e-b307-4b737bbb662d",
+      "ordinal": 3,
+      "title": "Executing your first payment",
+      "summary": "Trace a payment offline and verify a merchant invoice. An isolated Fiber v0.10.1 Testnet extension is optional.",
+      "is_preview": false
+    },
+    {
+      "id": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "course_id": "3d95fdd4-1357-483e-b307-4b737bbb662d",
+      "ordinal": 4,
+      "title": "Building a micropayment application",
+      "summary": "Build an offline micropayment workflow and grant access after verified settlement.",
+      "is_preview": false
+    },
+    {
+      "id": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "course_id": "3d95fdd4-1357-483e-b307-4b737bbb662d",
+      "ordinal": 5,
+      "title": "Reliable payment products",
+      "summary": "Practise spending limits and payment reconciliation, then plan a portfolio capstone.",
+      "is_preview": false
+    }
+  ],
+  "priceVersions": [
+    {
+      "id": "7974652f-5b48-44c2-9de8-4d935d0dd538",
+      "course_id": "3d95fdd4-1357-483e-b307-4b737bbb662d",
+      "published": false,
+      "full_cents": 1400,
+      "full_shannons": 14000000,
+      "commission_bps": 1200
+    }
+  ],
+  "checkpointPrices": [
+    {
+      "price_version_id": "7974652f-5b48-44c2-9de8-4d935d0dd538",
+      "course_id": "3d95fdd4-1357-483e-b307-4b737bbb662d",
+      "checkpoint_id": "70388228-18b1-44df-960b-a75e34478e38",
+      "cents": 200,
+      "shannons": 2000000
+    },
+    {
+      "price_version_id": "7974652f-5b48-44c2-9de8-4d935d0dd538",
+      "course_id": "3d95fdd4-1357-483e-b307-4b737bbb662d",
+      "checkpoint_id": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "cents": 300,
+      "shannons": 3000000
+    },
+    {
+      "price_version_id": "7974652f-5b48-44c2-9de8-4d935d0dd538",
+      "course_id": "3d95fdd4-1357-483e-b307-4b737bbb662d",
+      "checkpoint_id": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "cents": 400,
+      "shannons": 4000000
+    },
+    {
+      "price_version_id": "7974652f-5b48-44c2-9de8-4d935d0dd538",
+      "course_id": "3d95fdd4-1357-483e-b307-4b737bbb662d",
+      "checkpoint_id": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "cents": 500,
+      "shannons": 5000000
+    }
+  ],
+  "assets": [
+    {
+      "id": "15c28092-67dc-4842-990c-f7854f7915e1",
+      "checkpoint_id": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "object_key": "fiber-micropayments/v1.0.0/application/entitlement-exercise.md",
+      "published": false
+    },
+    {
+      "id": "48a76c4c-4a49-420f-9536-454cdba82d78",
+      "checkpoint_id": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "object_key": "fiber-micropayments/v1.0.0/application/lessons.json",
+      "published": false
+    },
+    {
+      "id": "a287bec2-8a93-451b-9dbb-a5018d05d96c",
+      "checkpoint_id": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "object_key": "fiber-micropayments/v1.0.0/application/payment-lifecycle.md",
+      "published": false
+    },
+    {
+      "id": "4cbc6bbf-0ce7-45b5-99a7-c8ac4176a970",
+      "checkpoint_id": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "object_key": "fiber-micropayments/v1.0.0/application/starter-guide.md",
+      "published": false
+    },
+    {
+      "id": "541b2004-7856-4d47-90b0-2a316a919e30",
+      "checkpoint_id": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "object_key": "fiber-micropayments/v1.0.0/application/starter-reference.txt",
+      "published": false
+    },
+    {
+      "id": "c0fa8257-e56b-4dfe-bf8b-5bd84dbedb30",
+      "checkpoint_id": "650cab87-eb35-4881-8103-88bb4b224ca8",
+      "object_key": "fiber-micropayments/v1.0.0/application/starter-tests.txt",
+      "published": false
+    },
+    {
+      "id": "f04567b0-d9c4-497f-a914-4a6dbd811c90",
+      "checkpoint_id": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "object_key": "fiber-micropayments/v1.0.0/first-payment/docker-example.txt",
+      "published": false
+    },
+    {
+      "id": "470ec37c-c885-4baf-8550-b1400c6c61c5",
+      "checkpoint_id": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "object_key": "fiber-micropayments/v1.0.0/first-payment/invoice-rpc.md",
+      "published": false
+    },
+    {
+      "id": "a8cadc24-e56e-447a-bf32-a7ede45422fb",
+      "checkpoint_id": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "object_key": "fiber-micropayments/v1.0.0/first-payment/lessons.json",
+      "published": false
+    },
+    {
+      "id": "de8e545d-14f9-4bdf-b46a-16ef04d4772e",
+      "checkpoint_id": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "object_key": "fiber-micropayments/v1.0.0/first-payment/merchant-verification.md",
+      "published": false
+    },
+    {
+      "id": "7e80e96e-9845-4437-aada-d0e81ae31029",
+      "checkpoint_id": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "object_key": "fiber-micropayments/v1.0.0/first-payment/offline-rpc.json",
+      "published": false
+    },
+    {
+      "id": "540f0ad7-fbd2-4601-b7a5-421514378a63",
+      "checkpoint_id": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "object_key": "fiber-micropayments/v1.0.0/first-payment/recorded-observations.json",
+      "published": false
+    },
+    {
+      "id": "d87f5508-ae44-41b4-83d4-34215512036f",
+      "checkpoint_id": "b5e16e79-7c2f-4777-ad0d-e21ab9516303",
+      "object_key": "fiber-micropayments/v1.0.0/first-payment/testnet-setup.md",
+      "published": false
+    },
+    {
+      "id": "c8a936b9-e5e4-45cd-bb0b-7492ac1f1cb3",
+      "checkpoint_id": "70388228-18b1-44df-960b-a75e34478e38",
+      "object_key": "fiber-micropayments/v1.0.0/foundations/channel-architecture.md",
+      "published": false
+    },
+    {
+      "id": "f6dab8ca-f503-4e91-b96e-341b18a863a4",
+      "checkpoint_id": "70388228-18b1-44df-960b-a75e34478e38",
+      "object_key": "fiber-micropayments/v1.0.0/foundations/glossary.md",
+      "published": false
+    },
+    {
+      "id": "1f89b254-a790-4cd8-b7c9-ca15d8dbe5fe",
+      "checkpoint_id": "70388228-18b1-44df-960b-a75e34478e38",
+      "object_key": "fiber-micropayments/v1.0.0/foundations/lessons.json",
+      "published": false
+    },
+    {
+      "id": "ed788dee-1934-4ca2-b80a-ff3ccc646e00",
+      "checkpoint_id": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "object_key": "fiber-micropayments/v1.0.0/reliability/case-study.md",
+      "published": false
+    },
+    {
+      "id": "9664a1d8-4247-472c-9019-aca37078cdcd",
+      "checkpoint_id": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "object_key": "fiber-micropayments/v1.0.0/reliability/final-project.md",
+      "published": false
+    },
+    {
+      "id": "bc58089b-6bce-4321-b624-6ee5ae87d8ad",
+      "checkpoint_id": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "object_key": "fiber-micropayments/v1.0.0/reliability/lessons.json",
+      "published": false
+    },
+    {
+      "id": "3d04252a-75ab-4d37-9a79-45784660454b",
+      "checkpoint_id": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "object_key": "fiber-micropayments/v1.0.0/reliability/payment-lifecycle.md",
+      "published": false
+    },
+    {
+      "id": "07471e6d-fb16-4e94-8738-e909d835443e",
+      "checkpoint_id": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "object_key": "fiber-micropayments/v1.0.0/reliability/recorded-observations.json",
+      "published": false
+    },
+    {
+      "id": "ba2464a4-a041-4052-b7e1-421f45af787e",
+      "checkpoint_id": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "object_key": "fiber-micropayments/v1.0.0/reliability/recovery-exercises.md",
+      "published": false
+    },
+    {
+      "id": "0ae3107e-a7e2-48c1-90ca-d988a10be115",
+      "checkpoint_id": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "object_key": "fiber-micropayments/v1.0.0/reliability/rubric.md",
+      "published": false
+    },
+    {
+      "id": "5024b476-4194-4c16-8a65-7a91f81a264c",
+      "checkpoint_id": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "object_key": "fiber-micropayments/v1.0.0/reliability/spending-worksheet.md",
+      "published": false
+    },
+    {
+      "id": "a2d62e9f-509e-4932-a491-cf7aedc54b26",
+      "checkpoint_id": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "object_key": "fiber-micropayments/v1.0.0/reliability/starter-guide.md",
+      "published": false
+    },
+    {
+      "id": "06a5d428-b7eb-4040-9802-4560ba240134",
+      "checkpoint_id": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "object_key": "fiber-micropayments/v1.0.0/reliability/starter-reference.txt",
+      "published": false
+    },
+    {
+      "id": "8ac70c03-becb-4304-9626-85dc879495b3",
+      "checkpoint_id": "7353ddfa-b25d-41db-8b38-6e3660c4ba5c",
+      "object_key": "fiber-micropayments/v1.0.0/reliability/starter-tests.txt",
+      "published": false
+    }
+  ],
+  "bucket": "lessonlatch-content",
+  "storagePrefix": "fiber-micropayments/v1.0.0/",
+  "releaseSeal": "9c2fcb333abfb1e52a6033b9e33196b6fa997bcfc39d21cc644bc3ec1c88521b",
+  "educator": "LessonLatch"
+}

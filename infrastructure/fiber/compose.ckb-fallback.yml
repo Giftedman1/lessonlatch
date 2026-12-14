@@ -1,0 +1,8 @@
+# Alternate Pudge JSON-RPC endpoint listed by Nervos.
+services:
+  learner:
+    environment:
+      CKB_NODE_RPC_URL: https://testnet.ckb.dev/
+  merchant:
+    environment:
+      CKB_NODE_RPC_URL: https://testnet.ckb.dev/

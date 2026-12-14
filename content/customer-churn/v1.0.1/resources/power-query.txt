@@ -1,0 +1,42 @@
+// Excel Power Query. Create a text parameter named RawCsvPath, then paste this
+// into Home > Advanced Editor of a blank query. Use the unchanged dataset 1.0.0 raw.csv.
+let
+    Source = Csv.Document(File.Contents(RawCsvPath), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Grouped = Table.Group(Headers, {"customer_id"}, {
+        {"selected", each Table.First(
+            Table.Sort(_, {{"export_updated_at", Order.Descending}, {"source_row_id", Order.Ascending}})
+        ), type record}
+    }),
+    Columns = List.RemoveItems(Table.ColumnNames(Headers), {"customer_id", "export_updated_at", "source_row_id"}),
+    Selected = Table.ExpandRecordColumn(Grouped, "selected", Columns, Columns),
+    AsDate = (value as text) as date =>
+        if Text.Contains(value, "/")
+        then Date.FromText(value, [Format="MM/dd/yyyy", Culture="en-US"])
+        else Date.FromText(value, [Format="yyyy-MM-dd", Culture="en-US"]),
+    NullMarker = (value as text) as logical => List.Contains({"","n/a","unknown"}, Text.Lower(Text.Trim(value))),
+    AsInt = (value as text) as number => Int64.From(Number.FromText(Text.Trim(value), "en-US")),
+    Standard = Table.TransformColumns(Selected, {
+        {"age", AsInt, Int64.Type},
+        {"activated_on", AsDate, type date},
+        {"tenure_months", AsInt, Int64.Type},
+        {"snapshot_date", AsDate, type date},
+        {"plan", each Text.Proper(Text.Trim(_)), type text},
+        {"contract_type", each if Text.Lower(Text.Trim(_)) = "month-to-month" then "Month-to-month" else Text.Lower(Text.Trim(_)), type text},
+        {"monthly_charge_cents", each if Text.StartsWith(_, "USD ")
+            then Int64.From(Number.Round(Number.FromText(Text.Range(_, 4), "en-US") * 100, 0))
+            else AsInt(_), Int64.Type},
+        {"payment_method", each if Text.Lower(Text.Trim(_)) = "automatic debit" then "Automatic debit"
+            else if Text.Lower(Text.Trim(_)) = "manual transfer" then "Manual transfer" else Text.Proper(Text.Trim(_)), type text},
+        {"data_usage_gb", each if NullMarker(_) then null else Number.FromText(Text.Replace(Text.Trim(_), " GB", ""), "en-US"), type nullable number},
+        {"support_contacts", AsInt, Int64.Type},
+        {"late_payments", AsInt, Int64.Type},
+        {"service_interruptions", AsInt, Int64.Type},
+        {"satisfaction_score", each if NullMarker(_) then null else AsInt(_), Int64.Type},
+        {"churned", each if List.Contains({"yes","1"}, Text.Lower(Text.Trim(_))) then 1
+            else if List.Contains({"no","0"}, Text.Lower(Text.Trim(_))) then 0 else error "Unexpected churn flag", Int64.Type},
+        {"churn_date", each if _ = null or Text.Trim(_) = "" then null else AsDate(_), type nullable date}
+    }),
+    Sorted = Table.Sort(Standard, {{"customer_id", Order.Ascending}})
+in
+    Sorted

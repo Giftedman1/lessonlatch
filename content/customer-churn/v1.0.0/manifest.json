@@ -1,0 +1,344 @@
+{
+  "version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "course": {
+    "id": "20000000-0000-4000-8000-000000000001",
+    "slug": "customer-churn-analysis",
+    "title": "Customer Churn Analysis — From Raw Data to Business Decisions"
+  },
+  "checkpoints": [
+    {
+      "key": "preview",
+      "id": "30000000-0000-4000-8000-000000000001",
+      "title": "Free preview",
+      "minutes": 20
+    },
+    {
+      "key": "preparation",
+      "id": "30000000-0000-4000-8000-000000000002",
+      "title": "Data preparation",
+      "minutes": 75
+    },
+    {
+      "key": "analysis",
+      "id": "30000000-0000-4000-8000-000000000003",
+      "title": "Exploratory data analysis",
+      "minutes": 95
+    },
+    {
+      "key": "dashboard",
+      "id": "30000000-0000-4000-8000-000000000004",
+      "title": "Dashboard and recommendations",
+      "minutes": 110
+    }
+  ],
+  "resources": [
+    {
+      "id": "preview-data",
+      "label": "Preview data extract",
+      "file": "data/preview.csv",
+      "format": "csv",
+      "checkpoints": [
+        "preview"
+      ],
+      "solution": false,
+      "storageKeys": {}
+    },
+    {
+      "id": "raw",
+      "label": "Raw telecom export",
+      "file": "data/raw.csv",
+      "format": "csv",
+      "checkpoints": [
+        "preparation"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "preparation": "customer-churn/v1.0.0/preparation/raw.csv"
+      }
+    },
+    {
+      "id": "cleaned",
+      "label": "Canonical cleaned cohort",
+      "file": "data/clean.csv",
+      "format": "csv",
+      "checkpoints": [
+        "preparation",
+        "analysis",
+        "dashboard"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "preparation": "customer-churn/v1.0.0/preparation/clean.csv",
+        "analysis": "customer-churn/v1.0.0/analysis/clean.csv",
+        "dashboard": "customer-churn/v1.0.0/dashboard/clean.csv"
+      }
+    },
+    {
+      "id": "dictionary",
+      "label": "Data dictionary",
+      "file": "resources/data-dictionary.md",
+      "format": "md",
+      "checkpoints": [
+        "preparation",
+        "analysis",
+        "dashboard"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "preparation": "customer-churn/v1.0.0/preparation/data-dictionary.md",
+        "analysis": "customer-churn/v1.0.0/analysis/data-dictionary.md",
+        "dashboard": "customer-churn/v1.0.0/dashboard/data-dictionary.md"
+      }
+    },
+    {
+      "id": "prep-guide",
+      "label": "Data preparation guide and exercises",
+      "file": "resources/preparation-guide.md",
+      "format": "md",
+      "checkpoints": [
+        "preparation"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "preparation": "customer-churn/v1.0.0/preparation/preparation-guide.md"
+      }
+    },
+    {
+      "id": "clean-sql",
+      "label": "SQLite cleaning view",
+      "file": "resources/clean.sql",
+      "format": "sql",
+      "checkpoints": [
+        "preparation"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "preparation": "customer-churn/v1.0.0/preparation/clean.sql"
+      }
+    },
+    {
+      "id": "power-query",
+      "label": "Power Query M transformation",
+      "file": "resources/power-query.txt",
+      "format": "txt",
+      "checkpoints": [
+        "preparation"
+      ],
+      "solution": true,
+      "storageKeys": {
+        "preparation": "customer-churn/v1.0.0/preparation/power-query.txt"
+      }
+    },
+    {
+      "id": "checks-sql",
+      "label": "SQLite quality checks",
+      "file": "resources/validation.sql",
+      "format": "sql",
+      "checkpoints": [
+        "preparation"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "preparation": "customer-churn/v1.0.0/preparation/validation.sql"
+      }
+    },
+    {
+      "id": "defects",
+      "label": "Data-quality defect manifest",
+      "file": "data/defects.json",
+      "format": "json",
+      "checkpoints": [
+        "preparation"
+      ],
+      "solution": true,
+      "storageKeys": {
+        "preparation": "customer-churn/v1.0.0/preparation/defects.json"
+      }
+    },
+    {
+      "id": "quality-log",
+      "label": "Data-quality report template",
+      "file": "resources/quality-log.md",
+      "format": "md",
+      "checkpoints": [
+        "preparation"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "preparation": "customer-churn/v1.0.0/preparation/quality-log.md"
+      }
+    },
+    {
+      "id": "prep-solution",
+      "label": "Data preparation worked solution",
+      "file": "resources/prep-solution.md",
+      "format": "md",
+      "checkpoints": [
+        "preparation"
+      ],
+      "solution": true,
+      "storageKeys": {
+        "preparation": "customer-churn/v1.0.0/preparation/prep-solution.md"
+      }
+    },
+    {
+      "id": "analysis-guide",
+      "label": "EDA guide and PivotTable exercises",
+      "file": "resources/analysis-guide.md",
+      "format": "md",
+      "checkpoints": [
+        "analysis"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "analysis": "customer-churn/v1.0.0/analysis/analysis-guide.md"
+      }
+    },
+    {
+      "id": "eda-sql",
+      "label": "SQLite exercises",
+      "file": "resources/eda-exercises.sql",
+      "format": "sql",
+      "checkpoints": [
+        "analysis"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "analysis": "customer-churn/v1.0.0/analysis/eda-exercises.sql"
+      }
+    },
+    {
+      "id": "eda-solutions",
+      "label": "SQLite worked solutions",
+      "file": "resources/eda-solutions.sql",
+      "format": "sql",
+      "checkpoints": [
+        "analysis"
+      ],
+      "solution": true,
+      "storageKeys": {
+        "analysis": "customer-churn/v1.0.0/analysis/eda-solutions.sql"
+      }
+    },
+    {
+      "id": "workbook",
+      "label": "Excel analysis workbook",
+      "file": "resources/churn-analysis.xlsx",
+      "format": "xlsx",
+      "checkpoints": [
+        "analysis"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "analysis": "customer-churn/v1.0.0/analysis/churn-analysis.xlsx"
+      }
+    },
+    {
+      "id": "answers",
+      "label": "Analytical answer manifest",
+      "file": "data/answers.json",
+      "format": "json",
+      "checkpoints": [
+        "analysis",
+        "dashboard"
+      ],
+      "solution": true,
+      "storageKeys": {
+        "analysis": "customer-churn/v1.0.0/analysis/answers.json",
+        "dashboard": "customer-churn/v1.0.0/dashboard/answers.json"
+      }
+    },
+    {
+      "id": "findings",
+      "label": "Business findings template",
+      "file": "resources/findings-template.md",
+      "format": "md",
+      "checkpoints": [
+        "analysis"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "analysis": "customer-churn/v1.0.0/analysis/findings-template.md"
+      }
+    },
+    {
+      "id": "dashboard-guide",
+      "label": "Power BI guide and dashboard exercises",
+      "file": "resources/dashboard-guide.md",
+      "format": "md",
+      "checkpoints": [
+        "dashboard"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "dashboard": "customer-churn/v1.0.0/dashboard/dashboard-guide.md"
+      }
+    },
+    {
+      "id": "dax",
+      "label": "DAX measure reference",
+      "file": "resources/measures.dax",
+      "format": "dax",
+      "checkpoints": [
+        "dashboard"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "dashboard": "customer-churn/v1.0.0/dashboard/measures.dax"
+      }
+    },
+    {
+      "id": "dashboard-image",
+      "label": "Dashboard reference design",
+      "file": "resources/dashboard-reference.png",
+      "format": "png",
+      "checkpoints": [
+        "dashboard"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "dashboard": "customer-churn/v1.0.0/dashboard/dashboard-reference.png"
+      }
+    },
+    {
+      "id": "brief",
+      "label": "Executive brief template",
+      "file": "resources/brief-template.md",
+      "format": "md",
+      "checkpoints": [
+        "dashboard"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "dashboard": "customer-churn/v1.0.0/dashboard/brief-template.md"
+      }
+    },
+    {
+      "id": "recommendations",
+      "label": "Worked business recommendations",
+      "file": "resources/worked-recommendations.md",
+      "format": "md",
+      "checkpoints": [
+        "dashboard"
+      ],
+      "solution": true,
+      "storageKeys": {
+        "dashboard": "customer-churn/v1.0.0/dashboard/worked-recommendations.md"
+      }
+    },
+    {
+      "id": "rubric",
+      "label": "Portfolio assessment rubric",
+      "file": "resources/rubric.md",
+      "format": "md",
+      "checkpoints": [
+        "dashboard"
+      ],
+      "solution": false,
+      "storageKeys": {
+        "dashboard": "customer-churn/v1.0.0/dashboard/rubric.md"
+      }
+    }
+  ]
+}

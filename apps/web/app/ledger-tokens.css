@@ -1,0 +1,123 @@
+:root {
+  /* brand */
+  --ll-ink: #14181f;
+  --ll-paper: #f6f2e9;
+  --ll-action: #c2410c;
+  --ll-action-hover: #9a3412;
+  --ll-action-active: #7c2d0c;
+  --ll-stone: #d9d2c3;
+  --ll-owned: #1f6f5c;
+  --ll-sand: #efeadd;
+  /* semantic text */
+  --ll-text: #14181f;
+  --ll-text-muted: #5b6068;
+  --ll-text-on-action: #fff;
+  --ll-text-on-ink: #f6f2e9;
+  --ll-text-disabled: #5b6068;
+  /* surfaces */
+  --ll-bg: #f6f2e9;
+  --ll-surface: #fff;
+  --ll-surface-sunken: #efeadd;
+  --ll-surface-inverse: #14181f;
+  --ll-surface-disabled: #d9d2c3;
+  /* borders */
+  --ll-border: #d9d2c3;
+  --ll-border-subtle: #e4decf;
+  --ll-border-control: #8b8679;
+  --ll-focus: #1f6f5c;
+  --ll-focus-width: 3px;
+  --ll-focus-offset: 2px;
+  /* status (always pair with icon + text) */
+  --ll-success-bg: #e3efea;
+  --ll-success-bd: #1f6f5c;
+  --ll-success-fg: #14503f;
+  --ll-warning-bg: #fff1d6;
+  --ll-warning-bd: #e0b25a;
+  --ll-warning-fg: #6b4300;
+  --ll-error-bg: #fdecea;
+  --ll-error-bd: #e5a29c;
+  --ll-error-fg: #9b1c14;
+  --ll-info-bg: #e8eef7;
+  --ll-info-bd: #a9bedd;
+  --ll-info-fg: #1e3a66;
+  /* radius */
+  --ll-r-sm: 6px;
+  --ll-r-md: 10px;
+  --ll-r-lg: 12px;
+  --ll-r-pill: 999px;
+  /* spacing (4px base) */
+  --ll-s1: 4px;
+  --ll-s2: 8px;
+  --ll-s3: 12px;
+  --ll-s4: 16px;
+  --ll-s5: 20px;
+  --ll-s6: 24px;
+  --ll-s8: 32px;
+  --ll-s10: 40px;
+  --ll-s12: 48px;
+  --ll-s16: 64px;
+  --ll-s20: 80px;
+  --ll-page-pad: 20px;
+  --ll-section-gap: 48px;
+  --ll-max: 1160px;
+  /* elevation */
+  --ll-e0: none;
+  --ll-e1: 0 1px 2px rgba(20, 24, 31, 0.06);
+  --ll-e2: 0 6px 20px rgba(20, 24, 31, 0.08);
+  --ll-e3: 0 16px 48px rgba(20, 24, 31, 0.16);
+  /* sizing */
+  --ll-control-sm: 36px;
+  --ll-control-md: 44px;
+  --ll-control-lg: 52px;
+  --ll-icon: 20px;
+  --ll-nav-h: 68px;
+  /* type families + weights */
+  --ll-font-brand: "Fraunces", Georgia, serif;
+  --ll-font-ui: "Inter", system-ui, sans-serif;
+  --ll-font-figure: "IBM Plex Mono", ui-monospace, monospace;
+  --ll-w-regular: 400;
+  --ll-w-medium: 500;
+  --ll-w-semibold: 600;
+  /* type scale: size/line-height */
+  --ll-display: 56px/1.07;
+  --ll-h1: 40px/1.15;
+  --ll-h2: 30px/1.2;
+  --ll-h3: 22px/1.27;
+  --ll-h4: 18px/1.45;
+  --ll-body-lg: 18px/1.55;
+  --ll-body: 16px/1.5;
+  --ll-small: 14px/1.43;
+  --ll-caption: 12px/1.33;
+  --ll-figure-lg: 36px/1.1;
+  --ll-figure: 16px/1.4;
+  /* motion */
+  --ll-dur-fast: 120ms;
+  --ll-dur-base: 200ms;
+  --ll-dur-slow: 320ms;
+  --ll-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (min-width: 640px) {
+  :root {
+    --ll-page-pad: 40px;
+    --ll-section-gap: 64px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --ll-section-gap: 80px;
+  }
+}
+:focus-visible {
+  outline: var(--ll-focus-width) solid var(--ll-focus);
+  outline-offset: var(--ll-focus-offset);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,10 @@
+# Customer Churn Analysis · v1.0.1 release candidate
+
+The local candidate is under `content/customer-churn/v1.0.1/`. The application, publish script and hosted Storage still point to v1.0.0. The candidate is for founder review and has not been published or activated.
+
+- **Retained:** Dataset 1.0.0, stable course and checkpoint UUIDs, lesson IDs, 23 resource IDs, validated SQL/CSV/workbook/DAX/PNG bytes, and v1.0.0 release bytes. Candidate paths and seal use v1.0.1. No hosted prices, records or entitlements were edited.
+- **Revised:** Desktop prerequisites and setup allowance, learner-kept outputs, SQLite import with an explicit all-text schema, Power Query parameter instructions, prioritized segmentation, useful undefined-rate conventions, answer references, dashboard text and reading order, and final self-assessment. Five hours 45 minutes of planned lessons, plus an estimated 20–45 minutes for first-time software setup. These are author planning estimates.
+- **Validated:** Both releases’ seal checks, generator byte comparison, in-memory SQLite cleaning, nine grouping tables, expected totals and empty denominator. The independent checksum check compares every v1.0.0 sealed file and all candidate dataset files to the baseline. Node’s SQLite performed the import and query checks. The native CLI example was cross-checked against upstream syntax. Excel, Power Query, Power BI and DAX engines were not run.
+- **Before approval to publish:** Review the revised course learning path, run the Excel/Power Query and Power BI/DAX labs in desktop environments, review the reference report with keyboard/reading order, and confirm versioned Storage metadata. Later publication should create only the approved new prefix, retain rollback to the existing release, and verify authorized downloads, cross-account denial and unchanged financial fingerprints.
+
+[SQLite import reference](https://www.sqlite.org/cli.html#importing_files_as_csv_or_other_formats) · [Microsoft Power Query parameters](https://support.microsoft.com/en-us/excel/create-a-parameter-query-power-query).

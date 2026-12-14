@@ -1,0 +1,103 @@
+.learner-dashboard {
+  gap: 26px;
+}
+.learner-heading {
+  gap: 8px;
+}
+.learner-links {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--ll-border);
+}
+.learner-library {
+  gap: 20px;
+}
+.learner-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 4vw, 46px);
+  padding: clamp(20px, 4vw, 40px);
+  background: var(--ll-sand);
+  border: 1px solid var(--ll-border);
+  border-radius: var(--ll-r-lg);
+}
+.learner-feature h3 {
+  font: 600 clamp(1.6rem, 3vw, 2.25rem)/1.12 var(--ll-font-brand);
+}
+.learner-feature img,
+.learner-course img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #e4eee9;
+}
+.learner-empty {
+  grid-template-columns: minmax(0, 1fr);
+}
+.learner-course {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: clamp(14px, 3vw, 30px);
+  align-items: start;
+}
+.learner-course:not(:has(.course-artwork, img)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.learner-course .stack {
+  gap: 10px;
+}
+.learner-progress progress {
+  width: min(100%, 22rem);
+  accent-color: var(--ll-owned);
+}
+.learner-checkpoints {
+  display: grid;
+  gap: 6px;
+}
+.learner-pending {
+  border-inline-start: 4px solid var(--ll-action);
+}
+@media (max-width: 640px) {
+  .learner-feature,
+  .learner-course {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .learner-feature img,
+  .learner-course img {
+    max-width: 22rem;
+  }
+}
+.learner-continuation {
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(15px, 3vw, 26px);
+  border-inline-start: 4px solid var(--ll-owned);
+}
+.learner-continuation .stack {
+  gap: 8px;
+}
+.learner-continuation h3 {
+  font-size: clamp(1.3rem, 2.4vw, 1.85rem);
+}
+.learner-dashboard > .section {
+  margin-block: 12px;
+}
+.learner-links {
+  padding-block: 4px;
+  gap: 3px 15px;
+}
+.learner-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.learner-course {
+  grid-template-columns: minmax(92px, 160px) minmax(0, 1fr);
+}
+@media (max-width: 500px) {
+  .learner-course {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .learner-course .course-artwork {
+    width: min(100%, 148px);
+  }
+}
