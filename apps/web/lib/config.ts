@@ -19,6 +19,13 @@ export function sameOrigin(request: Request) {
   return false;
 }
 
+export function budgetWritesEnabled() {
+  return (
+    process.env.LESSONLATCH_HOSTED_READ_ONLY !== "1" &&
+    Boolean(process.env.LESSONLATCH_DATABASE_URL)
+  );
+}
+
 export function supabaseConfig() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;

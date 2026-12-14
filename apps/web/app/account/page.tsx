@@ -8,6 +8,7 @@ import { PurchaseHistory } from "./purchase-history";
 import { SpendingBudget } from "./spending-budget";
 import { receiptSchema } from "../../lib/library";
 import { serverSupabase } from "../../lib/supabase";
+import { budgetWritesEnabled } from "../../lib/config";
 import { authorizeBudget, completeOwnedCheckpoint, signOut } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -101,7 +102,7 @@ export default async function Account({
       <div className="split two section">
         <SpendingBudget
           account={account}
-          authorize={authorizeBudget}
+          authorize={budgetWritesEnabled() ? authorizeBudget : undefined}
           next={query.next}
           result={query.budget}
           courseHref={featured && "/courses/" + featured.slug}

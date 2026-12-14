@@ -49,6 +49,8 @@ function runtimePool() {
 }
 
 const statements = {
+  authorizeBudget:
+    "select lessonlatch.authorize_budget_for_learner($1,$2) as result",
   pudgeQuote: "select lessonlatch.pudge_quote($1,$2,$3) as result",
   pudgeConfirm: "select lessonlatch.pudge_confirm($1,$2,$3) as result",
   pudgeHeartbeat: "select lessonlatch.pudge_heartbeat($1) as result",

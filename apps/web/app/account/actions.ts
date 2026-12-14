@@ -3,6 +3,8 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { shannons } from "@lessonlatch/validation";
+import { simulationQuery } from "@lessonlatch/database/connection";
+import { budgetWritesEnabled } from "../../lib/config";
 import { serverSupabase } from "../../lib/supabase";
 import { readCatalog } from "../../lib/catalog";
 import {
@@ -21,24 +23,22 @@ export async function signOut(form?: FormData) {
 }
 
 export async function authorizeBudget(form: FormData) {
+  if (!budgetWritesEnabled()) redirect("/account?budget=closed#budget");
   const limit = shannons.safeParse(form.get("limit"));
   if (form.get("authorized") !== "yes" || !limit.success)
     redirect("/account?budget=invalid");
   const client = await serverSupabase();
-  if (!client || !(await client.auth.getUser()).data.user) redirect("/sign-in");
-  const { error } = await client.rpc("authorize_budget", {
-    limit_shannons: limit.data,
-  });
+  const user = client ? (await client.auth.getUser()).data.user : null;
+  if (!user) redirect("/sign-in");
+  try {
+    await simulationQuery("authorizeBudget", [user.id, limit.data]);
+  } catch {
+    redirect("/account?budget=rejected#budget");
+  }
   const next = form.get("next");
-  if (
-    !error &&
-    typeof next === "string" &&
-    /^\/courses\/[a-z0-9-]+$/.test(next)
-  )
+  if (typeof next === "string" && /^\/courses\/[a-z0-9-]+$/.test(next))
     redirect(next);
-  redirect(
-    error ? "/account?budget=rejected#budget" : "/account?budget=saved#budget",
-  );
+  redirect("/account?budget=saved#budget");
 }
 
 export async function completeOwnedCheckpoint(form: FormData) {

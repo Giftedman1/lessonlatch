@@ -15,7 +15,7 @@ export function SpendingBudget({
   result?: string;
   next?: string;
   courseHref?: string;
-  authorize: (form: FormData) => Promise<void>;
+  authorize?: (form: FormData) => Promise<void>;
 }) {
   const { budget, available, checkoutMode } = account;
   const total = budget?.limit ? BigInt(budget.limit) : 0n;
@@ -29,11 +29,13 @@ export function SpendingBudget({
     >
       <h2 id="budget-heading">Spending limit</h2>
       <p className="muted">
-        Set a spending cap for{" "}
-        {checkoutMode === "pudge"
-          ? "Fiber Testnet purchases"
-          : "simulated purchases"}
-        . The limit covers purchases and routing fees. Reserved amounts reduce
+        {authorize
+          ? "Set a spending cap for " +
+            (checkoutMode === "pudge"
+              ? "Fiber Testnet purchases."
+              : "simulated purchases.")
+          : "Spending limit changes are closed."}{" "}
+        The limit covers purchases and routing fees. Reserved amounts reduce
         what you can spend until the payment is resolved.
       </p>
       {budget ? (
@@ -65,54 +67,63 @@ export function SpendingBudget({
               </progress>
             </>
           )}
-          <form className="stack" action={authorize}>
-            <input
-              type="hidden"
-              name="next"
-              value={typeof next === "string" ? next : ""}
-            />
-            <label htmlFor="limit">Spending limit (shannons)</label>
-            <input
-              id="limit"
-              name="limit"
-              type="text"
-              inputMode="numeric"
-              pattern="[0-9]+"
-              required
-              defaultValue={budget.limit ?? budget.suggested}
-              aria-describedby="budget-help budget-result"
-            />
-            <p id="budget-help" className="micro muted">
-              Maximum {ckb(budget.maximum)}. One CKB is 100,000,000 shannons.
-              Saving a limit does not make a purchase. You confirm each purchase
-              separately.
-            </p>
-            <label className="check-label">
-              <input type="checkbox" name="authorized" value="yes" required />I
-              authorize this{" "}
-              {checkoutMode === "pudge" ? "Fiber Testnet" : "simulated"}{" "}
-              spending limit.
-            </label>
-            <div>
-              <button className="btn" type="submit">
-                Save spending limit
-              </button>
-            </div>
-          </form>
-          <div id="budget-result">
-            {result === "saved" ? (
-              <p role="status" className="notice success">
-                Spending limit saved.
-              </p>
-            ) : (
-              (result === "rejected" || result === "invalid") && (
-                <p role="alert" className="notice error">
-                  Enter an authorized limit within the maximum and at least as
-                  high as your settled and reserved amounts.
+          {authorize && (
+            <>
+              <form className="stack" action={authorize}>
+                <input
+                  type="hidden"
+                  name="next"
+                  value={typeof next === "string" ? next : ""}
+                />
+                <label htmlFor="limit">Spending limit (shannons)</label>
+                <input
+                  id="limit"
+                  name="limit"
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]+"
+                  required
+                  defaultValue={budget.limit ?? budget.suggested}
+                  aria-describedby="budget-help budget-result"
+                />
+                <p id="budget-help" className="micro muted">
+                  Maximum {ckb(budget.maximum)}. One CKB is 100,000,000
+                  shannons. Saving a limit does not make a purchase. You confirm
+                  each purchase separately.
                 </p>
-              )
-            )}
-          </div>
+                <label className="check-label">
+                  <input
+                    type="checkbox"
+                    name="authorized"
+                    value="yes"
+                    required
+                  />
+                  I authorize this{" "}
+                  {checkoutMode === "pudge" ? "Fiber Testnet" : "simulated"}{" "}
+                  spending limit.
+                </label>
+                <div>
+                  <button className="btn" type="submit">
+                    Save spending limit
+                  </button>
+                </div>
+              </form>
+              <div id="budget-result">
+                {result === "saved" ? (
+                  <p role="status" className="notice success">
+                    Spending limit saved.
+                  </p>
+                ) : (
+                  (result === "rejected" || result === "invalid") && (
+                    <p role="alert" className="notice error">
+                      Enter an authorized limit within the maximum and at least
+                      as high as your settled and reserved amounts.
+                    </p>
+                  )
+                )}
+              </div>
+            </>
+          )}
           {courseHref && (
             <Link className="inline-link" href={courseHref}>
               Return to course

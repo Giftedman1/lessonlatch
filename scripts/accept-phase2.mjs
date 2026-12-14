@@ -97,8 +97,25 @@ async function rpc(user, name, args) {
   return data;
 }
 
-async function budget(user, amount) {
-  return rpc(user, "authorize_budget", { limit_shannons: String(amount) });
+async function budget(user, amount, expected = "saved") {
+  const html = await (await checked(user, "/account", 200)).text();
+  const panel = html.match(/<section id="budget"[^>]*>[\s\S]*?<\/section>/);
+  const serverAction = panel?.[0].match(/name="(\$ACTION_ID_[^"]+)"/)?.[1];
+  assert.ok(serverAction, "The local budget form is unavailable");
+  const form = new FormData();
+  form.set(serverAction, "");
+  form.set("authorized", "yes");
+  form.set("limit", String(amount));
+  const response = await fetch(base + "/account", {
+    method: "POST",
+    redirect: "manual",
+    headers: { Cookie: user.cookie(), Origin: base },
+    body: form,
+    signal: AbortSignal.timeout(30000),
+  });
+  assert.equal(response.status, 303);
+  const destination = new URL(response.headers.get("location"), base);
+  assert.equal(destination.searchParams.get("budget"), expected);
 }
 
 async function quote(user, body, kind, cents, amount, credit) {
@@ -131,10 +148,7 @@ async function buy(
     origin: "http://example.invalid",
   });
   if (exerciseBudget) {
-    assert.ok(
-      (await user.auth.rpc("authorize_budget", { limit_shannons: "50000001" }))
-        .error,
-    );
+    await budget(user, 50000001, "rejected");
     await budget(user, amount + 999);
     await checked(user, purchasePath, 422, confirm);
     const rejected = await rpc(user, "my_budget");
@@ -316,15 +330,10 @@ try {
     assert.equal(view.limit, "15000000");
     assert.equal(view.held, "0");
     assert.equal(view.settled, "12000000");
-    assert.ok(
-      (
-        await learner.auth.rpc("authorize_budget", {
-          limit_shannons: "11999999",
-        })
-      ).error,
-    );
-    if (!readOnly)
+    if (!readOnly) {
+      await budget(learner, 11999999, "rejected");
       await checked(learner, quotePath, 409, { body: courseOffer });
+    }
     const account = await (await checked(learner, "/account", 200)).text();
     assert.ok(
       account.includes("Full course access") &&
