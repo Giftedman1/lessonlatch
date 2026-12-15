@@ -8,6 +8,8 @@ import { OwnershipDemo } from "./ownership-demo";
 
 const description =
   "Explore courses, try a free lesson, and use eligible checkpoint purchases as credit toward the full course.";
+import { publicAuthEnabled } from "../lib/public-auth";
+
 export const metadata: Metadata = {
   title: { absolute: "LessonLatch — Unlock knowledge. Pay as you progress." },
   description,
@@ -101,6 +103,11 @@ export default async function Landing() {
             <a className="btn alt" href="#learn-to-own">
               How it works
             </a>
+            {publicAuthEnabled() && (
+              <Link className="btn alt" href="/register">
+                Create a learner account
+              </Link>
+            )}
           </div>
         </div>
         <picture className="landing-brand-panel">
@@ -295,10 +302,18 @@ export default async function Landing() {
           <Link className="inline-link" href="/educator">
             Open educator workspace
           </Link>
-          <p className="micro muted">
-            The workspace is available to existing educators. Public educator
-            registration and course publishing are unavailable.
-          </p>
+          {publicAuthEnabled() ? (
+            <p>
+              <Link className="inline-link" href="/register?as=educator">
+                Register as an educator
+              </Link>
+            </p>
+          ) : (
+            <p className="micro muted">
+              The workspace is available to existing educators. Public educator
+              registration and course publishing are unavailable.
+            </p>
+          )}
         </div>
         <div className="landing-educator-share">
           <dl>

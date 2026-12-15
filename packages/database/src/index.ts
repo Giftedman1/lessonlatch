@@ -16,6 +16,10 @@ export interface Database {
       my_pudge_educator_earnings: { Args: Record<never, never>; Returns: Json };
       my_budget: { Args: Record<never, never>; Returns: Json };
       authorize_budget: { Args: { limit_shannons: string }; Returns: Json };
+      create_my_educator_profile: {
+        Args: { display_name: string };
+        Returns: string;
+      };
       my_educator_earnings: { Args: Record<never, never>; Returns: Json };
       my_purchase_activity: { Args: Record<never, never>; Returns: Json };
       my_learning_library: { Args: Record<never, never>; Returns: Json };

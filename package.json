@@ -20,7 +20,7 @@
     "lint": "eslint apps packages tests --max-warnings=0",
     "format": "prettier --write apps packages tests *.json *.mjs",
     "format:check": "prettier --check apps packages tests *.json *.mjs",
-    "test": "tsx --test tests/domain.test.ts tests/worker.test.ts tests/worker-process.test.ts tests/pudge-invoice.test.ts tests/pudge-issue-evidence.test.ts tests/pudge-write-ahead.test.ts tests/phase4e-launcher.test.mjs tests/course-package.test.ts tests/checkout-sandbox.test.ts tests/learning-budget.test.ts",
+    "test": "tsx --test tests/domain.test.ts tests/worker.test.ts tests/worker-process.test.ts tests/pudge-invoice.test.ts tests/pudge-issue-evidence.test.ts tests/pudge-write-ahead.test.ts tests/phase4e-launcher.test.mjs tests/course-package.test.ts tests/checkout-sandbox.test.ts tests/learning-budget.test.ts tests/phase7-auth.test.ts tests/phase7-cloud.test.ts tests/phase7-gateway.test.mjs",
     "test:db": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/database/run.ps1"
   },
   "devDependencies": {

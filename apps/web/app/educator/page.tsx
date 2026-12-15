@@ -2,6 +2,7 @@ import Link from "next/link";
 import { checkoutSandbox } from "@lessonlatch/database/checkout-sandbox";
 import { redirect } from "next/navigation";
 import { readDiscovery } from "../../lib/discovery";
+import { publicAuthEnabled } from "../../lib/public-auth";
 import { educatorWorkspace } from "../../lib/educator";
 import { EducatorDashboard } from "./dashboard";
 import "./educator.css";
@@ -32,6 +33,11 @@ export default async function EducatorPage() {
           <Link className="btn alt" href="/account">
             My learning
           </Link>
+          {workspace.status === "denied" && publicAuthEnabled() && (
+            <Link className="btn" href="/educator/onboarding">
+              Create an educator profile
+            </Link>
+          )}
           <Link className="inline-link" href="/#educators">
             For educators
           </Link>

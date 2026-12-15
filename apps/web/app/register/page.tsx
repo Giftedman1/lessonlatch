@@ -4,7 +4,14 @@ export const dynamic = "force-dynamic";
 export default async function Register({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ as?: string; status?: string }>;
 }) {
-  return <AuthScreen register next={(await searchParams).next} />;
+  const query = await searchParams;
+  return (
+    <AuthScreen
+      register
+      educator={query.as === "educator"}
+      status={query.status}
+    />
+  );
 }

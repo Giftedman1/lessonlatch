@@ -9,6 +9,7 @@ import { SpendingBudget } from "./spending-budget";
 import { receiptSchema } from "../../lib/library";
 import { serverSupabase } from "../../lib/supabase";
 import { accountWritesEnabled } from "../../lib/config";
+import { publicAuthEnabled } from "../../lib/public-auth";
 import { authorizeBudget, completeOwnedCheckpoint, signOut } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -75,6 +76,11 @@ export default async function Account({
           )}
         </p>
         <nav className="row learner-links" aria-label="Account sections">
+          {publicAuthEnabled() && (
+            <Link className="inline-link" href="/educator">
+              Educator workspace
+            </Link>
+          )}
           <Link className="inline-link" href="#library">
             Courses
           </Link>

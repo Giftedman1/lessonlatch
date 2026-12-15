@@ -50,7 +50,7 @@ const prefix = [
   "-T",
 ];
 
-type PudgeRoute = {
+export type PudgeRoute = {
   genesis: string;
   payerIdentity: string;
   merchantIdentity: string;
