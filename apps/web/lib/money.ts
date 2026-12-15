@@ -1,13 +1,15 @@
-export function ckb(shannons: string) {
+export function ckbDecimal(shannons: string) {
   const amount = BigInt(shannons);
   const decimal = (amount % 100_000_000n)
     .toString()
     .padStart(8, "0")
     .replace(/0+$/, "");
-  return (
-    (amount / 100_000_000n).toString() + (decimal ? "." + decimal : "") + " CKB"
-  );
+  return (amount / 100_000_000n).toString() + (decimal ? "." + decimal : "");
 }
+export function ckb(shannons: string) {
+  return ckbDecimal(shannons) + " CKB";
+}
+
 export function dollars(cents: string) {
   const amount = BigInt(cents);
   return (

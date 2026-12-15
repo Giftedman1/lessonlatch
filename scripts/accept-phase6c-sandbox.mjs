@@ -144,7 +144,11 @@ async function budget(user, limit, expected) {
   const form = new FormData();
   form.set(action, "");
   form.set("authorized", "yes");
-  form.set("limit", String(limit));
+  const [whole, fraction] = [
+    Math.trunc(limit / 100_000_000),
+    limit % 100_000_000,
+  ];
+  form.set("limitCkb", whole + "." + String(fraction).padStart(8, "0"));
   const response = await http(user, "/account", 303, { body: form });
   assert.equal(
     new URL(response.headers.get("location"), base).searchParams.get("budget"),

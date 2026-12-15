@@ -82,7 +82,7 @@ export default async function Account({
             Purchase history
           </Link>
           <Link className="inline-link" href="#budget">
-            Spending limit
+            Learning budget
           </Link>
           {(earnings || pudgeEarnings) && (
             <Link className="inline-link" href="/educator">
@@ -186,7 +186,7 @@ export default async function Account({
             Purchase history
           </Link>
           <Link className="inline-link" href="#budget">
-            Spending limit
+            Learning budget
           </Link>
         </nav>
         <form action={signOut}>

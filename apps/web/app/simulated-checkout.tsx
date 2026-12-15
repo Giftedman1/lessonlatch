@@ -17,7 +17,7 @@ const errors: Record<string, string> = {
   already_owned: "You already have access to these lessons.",
   sign_in_required: "Sign in to continue.",
   budget_exceeded:
-    "Your available spending limit does not cover the purchase amount plus the maximum routing fee.",
+    "Your available learning budget does not cover the purchase amount plus the maximum routing fee.",
   quote_stale:
     "This quote is out of date. Get a fresh quote and review it before confirming.",
   coverage_busy:
@@ -214,7 +214,11 @@ export function SimulatedCheckout({
         if (dialog.current?.open) setError(rejection);
         else setMessage(rejection);
         if (result.code === "quote_stale") setExpired(true);
-        if (result.code === "coverage_busy") router.refresh();
+        if (
+          result.code === "coverage_busy" ||
+          result.code === "budget_exceeded"
+        )
+          router.refresh();
         return;
       }
       throw new Error("Indeterminate confirmation");

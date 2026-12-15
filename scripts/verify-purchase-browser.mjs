@@ -267,7 +267,7 @@ export async function verifyPurchaseBrowser({
     );
     await dialog("Buy full course");
     assert.ok(
-      await has("Authorize a spending limit before confirming", "dialog"),
+      await has("Authorize a learning budget before confirming", "dialog"),
     );
     assert.ok(await confirmDisabled());
     await click("Cancel", "dialog button");
@@ -366,7 +366,7 @@ export async function verifyPurchaseBrowser({
     );
 
     for (const widthTarget of [
-      { path: "/account#budget", text: "Spending limit" },
+      { path: "/account#budget", text: "Learning budget" },
       { path: "/account/payments/" + receiptId, text: "Payment status" },
       { path: "/account/receipts/" + receiptId, text: "Purchase receipt" },
     ]) {

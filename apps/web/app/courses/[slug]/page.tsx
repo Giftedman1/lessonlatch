@@ -35,7 +35,7 @@ export default async function CoursePage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ progress?: string }>;
+  searchParams: Promise<{ progress?: string; budget?: string }>;
 }) {
   const [{ slug }, query, catalogue, account] = await Promise.all([
     params,
@@ -71,6 +71,7 @@ export default async function CoursePage({
       curriculum={curriculum}
       published={published}
       progress={query.progress}
+      budgetSaved={query.budget === "saved"}
     />
   );
 }

@@ -179,11 +179,10 @@ async function login(slot, next = "/account") {
   await wait("My learning library");
 }
 async function saveBudget() {
-  await js(
-    "document.querySelector('#limit').value='15000000';document.querySelector('input[name=authorized]').click();true",
-  );
-  await click("Save budget");
-  await wait("Budget saved.");
+  await click("0.15 CKB");
+  await js("document.querySelector('input[name=authorized]').click();true");
+  await click("Save learning budget");
+  await wait("Learning budget saved.");
 }
 async function pay({ upgrade = false, loseResponse = false } = {}) {
   await click(upgrade ? "Review course upgrade" : "Buy checkpoint");
@@ -468,8 +467,8 @@ try {
     await login("PUDGE_A");
     await navigate("/preview", "Try the opening exercise");
     await screenshot("actual-preview");
-    await navigate("/account", "Spending limit");
-    await wait("I authorize this actual Fiber Testnet spending limit.");
+    await navigate("/account", "Learning budget");
+    await wait("I authorize this Fiber Testnet learning budget.");
     await saveBudget();
     stage = "Pudge learner A checkpoint";
     await payActual("Buy checkpoint", "0.03", "actual-checkpoint");

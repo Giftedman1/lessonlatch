@@ -2,6 +2,7 @@ import Link from "next/link";
 import { z } from "zod";
 import { shannons } from "@lessonlatch/validation";
 import { receiptKinds } from "../lib/library";
+import { budgetAccountHref, budgetReturnCourse } from "../lib/learning-budget";
 import { ckb, dollars, remaining } from "../lib/money";
 import { signOut } from "./account/actions";
 import "./account/purchase-experience.css";
@@ -49,7 +50,7 @@ export function CheckoutSummary({
 }) {
   const included = new Set(quote.uncoveredCheckpointIds);
   const short = BigInt(available) < BigInt(quote.maxDebitShannons);
-  const budgetUrl = "/account?next=" + encodeURIComponent(returnTo) + "#budget";
+  const budgetUrl = budgetAccountHref(budgetReturnCourse(returnTo));
   return (
     <>
       <div className="checkout-identity">
@@ -78,9 +79,9 @@ export function CheckoutSummary({
       <div className="checkout-columns">
         <section
           className="panel stack checkout-amounts"
-          aria-label="Price and spending limit"
+          aria-label="Price and learning budget"
         >
-          <h3>Price and spending limit</h3>
+          <h3>Price and learning budget</h3>
           <dl className="details-list micro">
             <dt>USD reference price</dt>
             <dd className="figure">{dollars(quote.referencePriceCents)} USD</dd>
@@ -100,7 +101,7 @@ export function CheckoutSummary({
             <dd className="figure">
               <strong>{ckb(quote.maxDebitShannons)}</strong>
             </dd>
-            <dt>Available spending limit</dt>
+            <dt>Available learning budget</dt>
             <dd className="figure">{ckb(available)}</dd>
             <dt>Credit toward the full course</dt>
             <dd className="figure">{dollars(quote.referenceCreditCents)}</dd>
@@ -184,11 +185,12 @@ export function CheckoutSummary({
       {(authorized === false || short) && (
         <p className="notice warning" role="status">
           {authorized === false
-            ? "Authorize a spending limit before confirming this purchase."
-            : "Your available spending limit is below the maximum charge, including the routing fee."}{" "}
+            ? "Authorize a learning budget before confirming this purchase."
+            : "Your available learning budget is below the maximum charge, including the routing fee."}{" "}
           <Link href={budgetUrl} className="inline-link">
-            Review spending limit
-          </Link>
+            Update learning budget
+          </Link>{" "}
+          Then return to this course for a fresh quote.
         </p>
       )}
     </>

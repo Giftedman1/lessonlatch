@@ -7,6 +7,11 @@ import { shannons } from "@lessonlatch/validation";
 import { simulationQuery } from "@lessonlatch/database/connection";
 import { accountWritesEnabled } from "../../lib/config";
 import { sandboxMember } from "../../lib/simulation";
+import {
+  budgetAccountHref,
+  budgetReturnCourse,
+  learningBudgetShannons,
+} from "../../lib/learning-budget";
 import { serverSupabase } from "../../lib/supabase";
 import { readCatalog } from "../../lib/catalog";
 import {
@@ -25,26 +30,30 @@ export async function signOut(form?: FormData) {
 }
 
 export async function authorizeBudget(form: FormData) {
+  const next = budgetReturnCourse(form.get("next"));
   const accountWritable = accountWritesEnabled();
   if (!accountWritable && checkoutSandbox().mode !== "sandbox")
-    redirect("/account?budget=closed#budget");
-  const limit = shannons.safeParse(form.get("limit"));
-  if (form.get("authorized") !== "yes" || !limit.success)
-    redirect("/account?budget=invalid");
+    redirect(budgetAccountHref(next, "closed"));
+  const legacyLimit = form.has("limitCkb")
+    ? undefined
+    : shannons.safeParse(form.get("limit"));
+  const limit = legacyLimit?.success
+    ? legacyLimit.data
+    : learningBudgetShannons(form.get("limitCkb"));
+  if (form.get("authorized") !== "yes" || limit === null)
+    redirect(budgetAccountHref(next, "invalid"));
   const client = await serverSupabase();
   const user = client ? (await client.auth.getUser()).data.user : null;
   if (!user) redirect("/sign-in");
   if (!accountWritable && !(await sandboxMember(user.id)))
-    redirect("/account?budget=closed#budget");
+    redirect(budgetAccountHref(next, "closed"));
   try {
-    await simulationQuery("authorizeBudget", [user.id, limit.data]);
+    await simulationQuery("authorizeBudget", [user.id, limit]);
   } catch {
-    redirect("/account?budget=rejected#budget");
+    redirect(budgetAccountHref(next, "rejected"));
   }
-  const next = form.get("next");
-  if (typeof next === "string" && /^\/courses\/[a-z0-9-]+$/.test(next))
-    redirect(next);
-  redirect("/account?budget=saved#budget");
+  if (next) redirect(next + "?budget=saved#curriculum");
+  redirect(budgetAccountHref(undefined, "saved"));
 }
 
 export async function completeOwnedCheckpoint(form: FormData) {

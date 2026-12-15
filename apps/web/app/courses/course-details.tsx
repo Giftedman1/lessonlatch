@@ -1,4 +1,5 @@
 import { accountWritesEnabled } from "../../lib/config";
+import { budgetAccountHref } from "../../lib/learning-budget";
 import { CourseArtwork } from "../course-artwork";
 import Link from "next/link";
 import type { accountData } from "../../lib/account-data";
@@ -26,6 +27,7 @@ export function CourseDetails({
   checkout,
   published,
   progress,
+  budgetSaved,
 }: {
   course: Course;
   account: Awaited<ReturnType<typeof accountData>>;
@@ -34,6 +36,7 @@ export function CourseDetails({
   checkout: CourseCheckout;
   published: boolean;
   progress?: string;
+  budgetSaved?: boolean;
 }) {
   const profile = curriculum?.profile;
   const title = curriculum?.course.title ?? course.title;
@@ -251,8 +254,8 @@ export function CourseDetails({
             />
           )}
           {account && !entry?.fullCoverage && !pending && (
-            <Link className="inline-link" href="/account#budget">
-              Manage spending limit
+            <Link className="inline-link" href={budgetAccountHref(returnTo)}>
+              Manage learning budget
             </Link>
           )}
           {account &&
@@ -308,6 +311,12 @@ export function CourseDetails({
             aria-labelledby="curriculum-heading"
           >
             <h2 id="curriculum-heading">Course curriculum</h2>
+            {budgetSaved && account && (
+              <p role="status" className="notice success">
+                Learning budget saved. Review a fresh quote before confirming
+                your purchase.
+              </p>
+            )}
             <p className="muted">
               Preview the opening lesson and explore the paid checkpoints.
               Purchases unlock lessons. Learning progress is tracked separately.

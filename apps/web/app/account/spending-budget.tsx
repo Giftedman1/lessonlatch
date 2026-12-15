@@ -1,6 +1,11 @@
 import Link from "next/link";
 import type { accountData } from "../../lib/account-data";
-import { ckb } from "../../lib/money";
+import {
+  budgetPresetAmounts,
+  budgetReturnCourse,
+} from "../../lib/learning-budget";
+import { LearningBudgetInput } from "./learning-budget-input";
+import { ckb, ckbDecimal } from "../../lib/money";
 import "./purchase-experience.css";
 
 type Account = NonNullable<Awaited<ReturnType<typeof accountData>>>;
@@ -18,6 +23,7 @@ export function SpendingBudget({
   authorize?: (form: FormData) => Promise<void>;
 }) {
   const { budget, available, checkoutMode } = account;
+  const returnTo = budgetReturnCourse(next);
   const total = budget?.limit ? BigInt(budget.limit) : 0n;
   const used = budget ? BigInt(budget.settled) + BigInt(budget.held) : 0n;
   const percent = total > 0n ? Math.min(100, Number((used * 100n) / total)) : 0;
@@ -27,35 +33,35 @@ export function SpendingBudget({
       className="panel stack"
       aria-labelledby="budget-heading"
     >
-      <h2 id="budget-heading">Spending limit</h2>
+      <h2 id="budget-heading">Learning budget</h2>
       <p className="muted">
         {authorize
           ? "Set a spending cap for " +
             (checkoutMode === "pudge"
               ? "Fiber Testnet purchases."
               : "simulated purchases.")
-          : "Spending limit changes are closed."}{" "}
-        The limit covers purchases and routing fees. Reserved amounts reduce
-        what you can spend until the payment is resolved.
+          : "Learning budget changes are closed."}{" "}
+        Your budget covers purchases and routing fees. Reserved amounts are on
+        hold. Settled spending is the amount already charged.
       </p>
       {budget ? (
         <>
           <dl className="details-list">
-            <dt>Authorized spending limit</dt>
+            <dt>Authorized learning budget</dt>
             <dd className="figure">
               {budget.authorized && budget.limit ? ckb(budget.limit) : "None"}
             </dd>
-            <dt>Available spending limit</dt>
+            <dt>Available learning budget</dt>
             <dd className="figure">{ckb(available)}</dd>
-            <dt>Reserved</dt>
+            <dt>Reserved amount</dt>
             <dd className="figure">{ckb(budget.held)}</dd>
-            <dt>Settled</dt>
+            <dt>Settled spending</dt>
             <dd className="figure">{ckb(budget.settled)}</dd>
           </dl>
           {total > 0n && (
             <>
               <label className="micro" htmlFor="budget-used">
-                Settled and reserved share of limit
+                Settled and reserved share of budget
               </label>
               <progress
                 className="editorial-progress"
@@ -70,26 +76,15 @@ export function SpendingBudget({
           {authorize && (
             <>
               <form className="stack" action={authorize}>
-                <input
-                  type="hidden"
-                  name="next"
-                  value={typeof next === "string" ? next : ""}
-                />
-                <label htmlFor="limit">Spending limit (shannons)</label>
-                <input
-                  id="limit"
-                  name="limit"
-                  type="text"
-                  inputMode="numeric"
-                  pattern="[0-9]+"
-                  required
-                  defaultValue={budget.limit ?? budget.suggested}
-                  aria-describedby="budget-help budget-result"
+                <input type="hidden" name="next" value={returnTo ?? ""} />
+                <LearningBudgetInput
+                  initial={ckbDecimal(budget.limit ?? budget.suggested)}
+                  presets={budgetPresetAmounts(used, BigInt(budget.maximum))}
                 />
                 <p id="budget-help" className="micro muted">
-                  Maximum {ckb(budget.maximum)}. One CKB is 100,000,000
-                  shannons. Saving a limit does not make a purchase. You confirm
-                  each purchase separately.
+                  Maximum {ckb(budget.maximum)}. Enter up to eight decimal
+                  places. Authorizing a learning budget does not charge you. You
+                  confirm each purchase separately.
                 </p>
                 <label className="check-label">
                   <input
@@ -100,39 +95,47 @@ export function SpendingBudget({
                   />
                   I authorize this{" "}
                   {checkoutMode === "pudge" ? "Fiber Testnet" : "simulated"}{" "}
-                  spending limit.
+                  learning budget.
                 </label>
                 <div>
                   <button className="btn" type="submit">
-                    Save spending limit
+                    Save learning budget
                   </button>
                 </div>
               </form>
               <div id="budget-result">
                 {result === "saved" ? (
                   <p role="status" className="notice success">
-                    Spending limit saved.
+                    Learning budget saved.
                   </p>
                 ) : (
                   (result === "rejected" || result === "invalid") && (
                     <p role="alert" className="notice error">
-                      Enter an authorized limit within the maximum and at least
-                      as high as your settled and reserved amounts.
+                      Enter an amount within the maximum and at least as high as
+                      your settled and reserved amounts, then confirm your
+                      consent.
                     </p>
                   )
                 )}
               </div>
             </>
           )}
-          {courseHref && (
-            <Link className="inline-link" href={courseHref}>
+          {(returnTo || courseHref) && (
+            <Link
+              className="inline-link"
+              href={
+                returnTo
+                  ? returnTo + "#curriculum"
+                  : (courseHref ?? "/catalogue")
+              }
+            >
               Return to course
             </Link>
           )}
         </>
       ) : (
         <p role="status" className="notice">
-          Spending limits are temporarily unavailable.
+          Learning budgets are temporarily unavailable.
         </p>
       )}
     </section>
