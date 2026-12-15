@@ -1,5 +1,7 @@
 # Phase 7B public authentication
 
+> Superseded for the initial MVP on 15 December 2026. Immediate signup is now the default public Auth mode. Email confirmation, email recovery, Gmail SMTP and the external mail rehearsal below are retained for a later phase. See [Phase 7C–7D](PHASE7CD_MARKETPLACE.md) for the active setup.
+
 The implementation is opt-in and bound to a distinct Auth project. Both accepted Supabase references are explicitly rejected, as are sandbox mode, hosted read-only mode and an attached commerce database connection in this rehearsal. Neither accepted hosted project can be enabled by setting the public-auth flag.
 
 ## Founder actions for external mail verification

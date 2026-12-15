@@ -20,7 +20,15 @@ export function CourseArtwork({
   compact?: boolean;
 }) {
   if (variant !== "telecom-case")
-    return <Image src={source} width={480} height={270} alt="" />;
+    return (
+      <Image
+        src={source}
+        width={480}
+        height={270}
+        alt=""
+        unoptimized={source.startsWith("/api/v1/marketplace/files/")}
+      />
+    );
 
   // The cover is supplementary to the complete course title in the adjacent HTML.
   return (

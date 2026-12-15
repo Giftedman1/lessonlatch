@@ -17,7 +17,7 @@ export default async function Onboarding({
   if (!publicAuthEnabled()) notFound();
   const client = await serverSupabase();
   const user = await client?.auth.getUser();
-  if (!user?.data.user?.email_confirmed_at)
+  if (!user?.data.user || user.data.user.is_anonymous)
     redirect("/sign-in?next=%2Feducator");
   const { status } = await searchParams;
   return (

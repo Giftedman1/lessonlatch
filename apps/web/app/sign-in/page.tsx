@@ -4,8 +4,8 @@ export const dynamic = "force-dynamic";
 export default async function SignIn({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string; registration?: string }>;
 }) {
-  const { next } = await searchParams;
-  return <AuthScreen next={next} />;
+  const { next, registration } = await searchParams;
+  return <AuthScreen next={next} status={registration} />;
 }

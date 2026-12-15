@@ -11,6 +11,48 @@ export interface Database {
     Tables: Record<never, never>;
     Views: Record<never, never>;
     Functions: {
+      market_educator_earnings: { Args: Record<never, never>; Returns: Json };
+      market_workspace: {
+        Args: { kind: string; target?: string };
+        Returns: Json;
+      };
+      market_author: {
+        Args: {
+          operation: string;
+          draft?: string;
+          expected?: number;
+          input?: Json;
+        };
+        Returns: Json;
+      };
+      market_attach: {
+        Args: {
+          draft: string;
+          expected: number;
+          file: string;
+          slot: string;
+          filename: string;
+          mime: string;
+          size: number;
+          checksum: string;
+        };
+        Returns: undefined;
+      };
+      market_moderate: {
+        Args: {
+          operation: string;
+          target?: string;
+          expected?: number;
+          reason: string;
+        };
+        Returns: Json;
+      };
+      market_content: { Args: { slug: string; part?: string }; Returns: Json };
+      market_file: {
+        Args: { file: string; draft_preview?: boolean };
+        Returns: Json;
+      };
+      market_owned_routes: { Args: Record<never, never>; Returns: Json };
       demo_catalog: { Args: Record<never, never>; Returns: Json };
       my_checkout_mode: { Args: Record<never, never>; Returns: Json };
       my_pudge_educator_earnings: { Args: Record<never, never>; Returns: Json };

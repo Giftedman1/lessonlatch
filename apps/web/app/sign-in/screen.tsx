@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { supabaseConfig } from "../../lib/config";
-import { publicAuthEnabled } from "../../lib/public-auth";
+import { authEmailWorkflows, publicAuthEnabled } from "../../lib/public-auth";
 import { registerPublic } from "../auth/actions";
 import { SignInForm } from "./form";
 
@@ -48,12 +48,12 @@ export function AuthScreen({
         </h1>
         <p className="muted">
           {register
-            ? "One verified account lets you learn and teach. Confirm your email to get started."
+            ? "Use one account to learn and teach. Register, then sign in with your email and password."
             : "Sign in with the account you use for your courses, purchases and receipts."}
         </p>
         {register ? (
           <>
-            {status === "check-email" && (
+            {status === "check-email" && authEmailWorkflows() && (
               <p role="status">
                 Check your email for a confirmation link. If you already have an
                 account, sign in or reset your password.
@@ -65,6 +65,7 @@ export function AuthScreen({
               </p>
             )}
             <form action={registerPublic} className="stack">
+              {educator && <input type="hidden" name="as" value="educator" />}
               <label htmlFor="register-email">Email</label>
               <input
                 id="register-email"
@@ -94,6 +95,11 @@ export function AuthScreen({
           </>
         ) : config ? (
           <>
+            {status === "submitted" && (
+              <p role="status">
+                If registration succeeded, you can sign in now.
+              </p>
+            )}
             <SignInForm
               url={config.url}
               publishableKey={config.key}
@@ -111,9 +117,15 @@ export function AuthScreen({
                 >
                   Create an account
                 </Link>
-                <Link className="inline-link" href="/auth/recovery">
-                  Forgot your password?
-                </Link>
+                {authEmailWorkflows() ? (
+                  <Link className="inline-link" href="/auth/recovery">
+                    Forgot your password?
+                  </Link>
+                ) : (
+                  <p className="muted">
+                    Email-based account recovery is unavailable.
+                  </p>
+                )}
               </div>
             )}
           </>

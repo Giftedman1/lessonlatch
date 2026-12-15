@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { readMarketCourse } from "./marketplace";
 import { readCatalog } from "./catalog";
 import { readCourseRelease, readCurriculum } from "./course-release";
 import type { CourseProfile } from "./course-package";
@@ -33,8 +34,16 @@ export const readDiscovery = cache(async () => {
                   ? await readCurriculum(release)
                   : null;
               const profile = curriculum?.profile;
+              const market = !release
+                ? await readMarketCourse(course.slug)
+                : undefined;
               return {
                 ...course,
+                ...(market && {
+                  category: market.category,
+                  cover: "/api/v1/marketplace/files/" + market.cover,
+                  previewHref: "/courses/" + course.slug + "/preview",
+                }),
                 displayTitle: curriculum?.course.title ?? course.title,
                 ...(profile && curriculum
                   ? {
@@ -63,6 +72,7 @@ export const readDiscovery = cache(async () => {
                   course.title,
                   course.summary,
                   course.educator,
+                  ...(market ? [market.category, market.difficulty] : []),
                   ...course.checkpoints.map((part) => part.title),
                   ...(profile && curriculum
                     ? [

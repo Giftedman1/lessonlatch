@@ -522,3 +522,8 @@ input[type="checkbox"] {
 .editorial-progress::-moz-progress-bar {
   background: var(--ll-owned);
 }
+
+.market-prose {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { publicAuthEnabled } from "../../../lib/public-auth";
+import { authEmailWorkflows } from "../../../lib/public-auth";
 import { requestRecovery } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ export default async function Recovery({
 }: {
   searchParams: Promise<{ status?: string }>;
 }) {
-  if (!publicAuthEnabled()) notFound();
+  if (!authEmailWorkflows()) notFound();
   const { status } = await searchParams;
   return (
     <section className="panel stack auth-layout">

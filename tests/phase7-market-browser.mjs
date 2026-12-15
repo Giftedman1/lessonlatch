@@ -1,0 +1,610 @@
+import assert from "node:assert/strict";
+import { createHmac, randomBytes, randomUUID } from "node:crypto";
+import { spawn, spawnSync } from "node:child_process";
+import { createServer } from "node:http";
+import { existsSync } from "node:fs";
+import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, relative, resolve } from "node:path";
+import { setTimeout as pause } from "node:timers/promises";
+
+const namespace = "ll-market-browser-" + randomUUID().slice(0, 12);
+const names = Object.fromEntries(
+  ["db", "auth", "store", "rest"].map((role) => [role, namespace + "-" + role]),
+);
+const secret = randomBytes(40).toString("hex"),
+  pass = randomBytes(20).toString("hex");
+const api = "http://127.0.0.1:54321",
+  app = "http://127.0.0.1:33923";
+const targets = new Map();
+const edge = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
+const appState = {};
+const educator = "phase7-writer@example.com",
+  admin = "phase7-admin@example.com";
+const password = "Browser-fixture-2026-password";
+let browser,
+  web,
+  dir,
+  socket,
+  stage = "fixture setup";
+function docker(args, { input, extra = {}, tolerate = false } = {}) {
+  const r = spawnSync(
+    process.env.LESSONLATCH_DOCKER_EXE ?? "docker.exe",
+    args,
+    {
+      input,
+      encoding: "utf8",
+      env: { ...process.env, ...extra },
+      timeout: 35000,
+    },
+  );
+  if (!tolerate && r.status !== 0)
+    throw Error(
+      "Docker fixture operation failed: " +
+        args.slice(0, 2).join(" ") +
+        (args.includes("psql")
+          ? " " +
+            (r.stderr ?? "").split("\n").find((x) => x.startsWith("ERROR:"))
+          : ""),
+    );
+  return r.status === 0 ? r.stdout.trim() : null;
+}
+function jwt(role) {
+  const encode = (object) =>
+    Buffer.from(JSON.stringify(object)).toString("base64url");
+  const body =
+    encode({ alg: "HS256", typ: "JWT" }) +
+    "." +
+    encode({ role, exp: Math.floor(Date.now() / 1000) + 1800 });
+  return (
+    body + "." + createHmac("sha256", secret).update(body).digest("base64url")
+  );
+}
+function sql(input) {
+  return docker(
+    [
+      "exec",
+      "-i",
+      names.db,
+      "psql",
+      "-X",
+      "-q",
+      "-1",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-U",
+      "supabase_admin",
+      "-d",
+      "postgres",
+    ],
+    { input },
+  );
+}
+const service = jwt("service_role"),
+  anon = jwt("anon");
+async function until(fn, label, max = 45) {
+  for (let i = 0; i < max; i++) {
+    try {
+      const value = await fn();
+      if (value) return value;
+    } catch {}
+    await pause(500);
+  }
+  throw Error(label);
+}
+function container(role, image, port, extra) {
+  docker(
+    [
+      "run",
+      "--rm",
+      "-d",
+      "--pull",
+      "never",
+      "--network",
+      namespace,
+      "--name",
+      names[role],
+      ...(port ? ["-p", "127.0.0.1::" + port] : []),
+      ...Object.keys(extra).flatMap((key) => ["-e", key]),
+      image,
+    ],
+    { extra },
+  );
+  if (port) {
+    const binding = docker(["port", names[role], port + "/tcp"]);
+    assert.match(binding, /^127\.0\.0\.1:\d+$/);
+    targets.set(role, "http://" + binding);
+  }
+}
+const gateway = createServer(async (req, res) => {
+  if (req.headers.origin === app) {
+    res.setHeader("Access-Control-Allow-Origin", app);
+    res.setHeader("Vary", "Origin");
+    if (req.method === "OPTIONS") {
+      res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT");
+      res.setHeader(
+        "Access-Control-Allow-Headers",
+        req.headers["access-control-request-headers"] ?? "",
+      );
+      res.writeHead(204).end();
+      return;
+    }
+  }
+  const match = /^\/(auth|rest|storage)\/v1(\/.*)$/.exec(req.url ?? "");
+  const target =
+    match && targets.get(match[1] === "storage" ? "store" : match[1]);
+  if (!target) {
+    res.writeHead(404).end();
+    return;
+  }
+  try {
+    const headers = new Headers();
+    for (const [name, value] of Object.entries(req.headers))
+      if (typeof value === "string" && !["host", "connection"].includes(name))
+        headers.set(name, value);
+    const body = [];
+    if (!["GET", "HEAD"].includes(req.method))
+      for await (const chunk of req) body.push(chunk);
+    const upstream = await fetch(target + match[2], {
+      method: req.method,
+      headers,
+      redirect: "manual",
+      body: body.length ? Buffer.concat(body) : undefined,
+      signal: AbortSignal.timeout(8000),
+    });
+    const out = Object.fromEntries(upstream.headers.entries());
+    delete out["content-encoding"];
+    delete out["content-length"];
+    delete out["transfer-encoding"];
+    if (req.headers.origin === app) out["access-control-allow-origin"] = app;
+    res.writeHead(upstream.status, out);
+    res.end(Buffer.from(await upstream.arrayBuffer()));
+  } catch {
+    res.writeHead(502).end();
+  }
+});
+try {
+  await new Promise((yes, no) => {
+    gateway.once("error", no);
+    gateway.listen(54321, "127.0.0.1", yes);
+  });
+  docker(["network", "create", namespace]);
+  container("db", "public.ecr.aws/supabase/postgres:17.11.0.011", null, {
+    POSTGRES_HOST_AUTH_METHOD: "trust",
+  });
+  await until(
+    () =>
+      docker(["inspect", "--format", "{{.State.Health.Status}}", names.db], {
+        tolerate: true,
+      }) === "healthy",
+    "PostgreSQL readiness",
+  );
+  for (const role of [
+    "supabase_auth_admin",
+    "supabase_storage_admin",
+    "authenticator",
+  ])
+    sql("alter role " + role + " password '" + pass + "';");
+  const uri = (role) =>
+    "postgres://" +
+    role +
+    ":" +
+    pass +
+    "@" +
+    names.db +
+    ":5432/postgres?sslmode=disable";
+  container("auth", "public.ecr.aws/supabase/gotrue:v2.197.0", 9999, {
+    GOTRUE_API_HOST: "0.0.0.0",
+    GOTRUE_API_PORT: "9999",
+    API_EXTERNAL_URL: api + "/auth/v1",
+    GOTRUE_DB_DRIVER: "postgres",
+    GOTRUE_DB_DATABASE_URL: uri("supabase_auth_admin"),
+    GOTRUE_SITE_URL: app,
+    GOTRUE_JWT_SECRET: secret,
+    GOTRUE_JWT_AUD: "authenticated",
+    GOTRUE_JWT_DEFAULT_GROUP_NAME: "authenticated",
+    GOTRUE_MAILER_AUTOCONFIRM: "true",
+    GOTRUE_EXTERNAL_EMAIL_ENABLED: "true",
+  });
+  container("store", "public.ecr.aws/supabase/storage-api:v1.88.0", 5000, {
+    ANON_KEY: anon,
+    SERVICE_KEY: service,
+    AUTH_JWT_SECRET: secret,
+    PGRST_JWT_SECRET: secret,
+    DATABASE_URL: uri("supabase_storage_admin"),
+    STORAGE_BACKEND: "file",
+    FILE_STORAGE_BACKEND_PATH: "/var/lib/storage",
+    GLOBAL_S3_BUCKET: "market-fixture",
+    TENANT_ID: "local",
+    REGION: "local",
+    STORAGE_PUBLIC_URL: api,
+    FILE_SIZE_LIMIT: "512000",
+    ENABLE_IMAGE_TRANSFORMATION: "false",
+  });
+  for (const [role, path] of [
+    ["auth", "/health"],
+    ["store", "/status"],
+  ])
+    await until(
+      async () =>
+        (
+          await fetch(targets.get(role) + path, {
+            signal: AbortSignal.timeout(1500),
+          })
+        ).ok,
+      role + " readiness",
+    );
+  for (const file of (await readdir("supabase/migrations"))
+    .filter((f) => f.endsWith(".sql"))
+    .sort())
+    sql(await readFile("supabase/migrations/" + file, "utf8"));
+  for (const file of (await readdir("supabase/proposed"))
+    .filter((f) => /^20261212001[678]_/.test(f))
+    .sort())
+    sql(await readFile("supabase/proposed/" + file, "utf8"));
+  container("rest", "public.ecr.aws/supabase/postgrest:v16.5", 3000, {
+    PGRST_DB_URI: uri("authenticator"),
+    PGRST_DB_SCHEMAS: "public",
+    PGRST_DB_ANON_ROLE: "anon",
+    PGRST_JWT_SECRET: secret,
+  });
+  await until(
+    async () =>
+      (
+        await fetch(api + "/rest/v1/rpc/demo_catalog", {
+          method: "POST",
+          headers: {
+            Authorization: "Bearer " + anon,
+            "Content-Type": "application/json",
+          },
+          body: "{}",
+        })
+      ).ok,
+    "PostgREST readiness",
+  );
+  web = spawn(
+    process.execPath,
+    [
+      "../../node_modules/next/dist/bin/next",
+      "start",
+      "--hostname",
+      "127.0.0.1",
+      "--port",
+      "33923",
+    ],
+    {
+      cwd: "apps/web",
+      stdio: "ignore",
+      windowsHide: true,
+      env: {
+        ...process.env,
+        NEXT_PUBLIC_SUPABASE_URL: api,
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: anon,
+        LESSONLATCH_PUBLIC_AUTH: "1",
+        LESSONLATCH_PUBLIC_AUTH_PROJECT: "local",
+        LESSONLATCH_MARKETPLACE: "1",
+        LESSONLATCH_MARKETPLACE_STORAGE_KEY: service,
+        LESSONLATCH_AUTH_EMAIL_WORKFLOWS: "0",
+        LESSONLATCH_DATABASE_URL: "",
+        LESSONLATCH_HOSTED_READ_ONLY: "0",
+        LESSONLATCH_SIMULATION_ENABLED: "0",
+        LESSONLATCH_PUDGE_EXECUTE: "0",
+        LESSONLATCH_PUDGE_ADMISSION: "0",
+      },
+    },
+  );
+  await until(
+    async () => (await fetch(app + "/register")).ok,
+    "local Next.js readiness",
+  );
+  const httpRegistration = await (
+    await fetch(app + "/register?as=educator")
+  ).text();
+  assert.ok(
+    httpRegistration.includes("Register as an educator"),
+    "Local HTTP registration opt-in failed",
+  );
+  const httpSignIn = await (await fetch(app + "/sign-in")).text();
+  assert.ok(
+    httpSignIn.includes(api) && httpSignIn.includes(anon),
+    "Sign-in is not bound to the disposable API",
+  );
+  assert.equal(
+    /(?:jrnwogugiyeofmuzmwtx|ngkowcpbshepxeyvoajs)[.]supabase[.]co/.test(
+      httpSignIn,
+    ),
+    false,
+  );
+  assert.ok(existsSync(edge));
+  dir = await mkdtemp(join(tmpdir(), "ll-market-edge-"));
+  browser = spawn(
+    edge,
+    [
+      "--headless=new",
+      "--disable-gpu",
+      "--no-proxy-server",
+      "--disable-background-networking",
+      "--no-first-run",
+      "--remote-debugging-port=0",
+      "--user-data-dir=" + dir,
+      "about:blank",
+    ],
+    { stdio: "ignore", windowsHide: true },
+  );
+  const port = await until(
+    async () =>
+      Number(
+        (await readFile(join(dir, "DevToolsActivePort"), "utf8")).split(
+          "\n",
+        )[0],
+      ),
+    "Edge readiness",
+  );
+  const tabs = await (
+    await fetch("http://127.0.0.1:" + port + "/json/list")
+  ).json();
+  const tab =
+    tabs.find((t) => t.type === "page" && t.url === "about:blank") ??
+    tabs.find((t) => t.type === "page");
+  assert.ok(tab?.webSocketDebuggerUrl);
+  socket = new WebSocket(tab.webSocketDebuggerUrl);
+  await new Promise((yes, no) => {
+    socket.addEventListener("open", yes, { once: true });
+    socket.addEventListener("error", no, { once: true });
+  });
+  let id = 0;
+  const pending = new Map();
+  socket.addEventListener("message", (event) => {
+    const message = JSON.parse(event.data),
+      waiter = pending.get(message.id);
+    if (waiter) {
+      pending.delete(message.id);
+      if (message.error) waiter.no(Error(message.error.message));
+      else waiter.yes(message.result);
+    }
+  });
+  const send = (method, params = {}) =>
+    new Promise((yes, no) => {
+      pending.set(++id, { yes, no });
+      socket.send(JSON.stringify({ id, method, params }));
+    });
+  const js = async (fn, ...args) => {
+    const result = await send("Runtime.evaluate", {
+      expression: "(" + fn + ")(..." + JSON.stringify(args) + ")",
+      awaitPromise: true,
+      returnByValue: true,
+    });
+    if (result.exceptionDetails) throw Error("Browser operation failed");
+    return result.result.value;
+  };
+  const text = async (value) =>
+    until(
+      () => js((x) => document.body.innerText.includes(x), value),
+      "Page text missing: " + value,
+    );
+  const nav = async (path, heading) => {
+    const result = await send("Page.navigate", { url: app + path });
+    if (result.errorText)
+      throw Error("Local navigation failed: " + result.errorText);
+    try {
+      await text(heading);
+    } catch (error) {
+      const actual = await js(() => ({
+        path: location.pathname,
+        heading: document.querySelector("h1")?.textContent,
+        invitation: document.body.innerText.includes("issued by invitation"),
+      })).catch(() => null);
+      throw Error(error.message + " " + JSON.stringify(actual));
+    }
+  };
+  const button = async (value) =>
+    js((x) => {
+      const b = [...document.querySelectorAll("button")].find(
+        (el) => el.textContent.trim() === x,
+      );
+      if (!b) throw Error("Missing button");
+      b.click();
+    }, value);
+  const field = async (name, value, index = 0) =>
+    js(
+      (name, value, index) => {
+        const byLabel = [...document.querySelectorAll("label")]
+          .filter((l) => l.textContent.trim().startsWith(name))
+          .map((l) => l.control || l.querySelector("input,textarea,select"));
+        const el = byLabel[index] || document.getElementsByName(name)[index];
+        if (!el) throw Error("Missing field");
+        const proto =
+          el.tagName === "TEXTAREA"
+            ? HTMLTextAreaElement.prototype
+            : el.tagName === "SELECT"
+              ? HTMLSelectElement.prototype
+              : HTMLInputElement.prototype;
+        Object.getOwnPropertyDescriptor(proto, "value").set.call(el, value);
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      },
+      name,
+      value,
+      index,
+    );
+  const noBrowserSession = () => send("Network.clearBrowserCookies");
+  async function signup(email, asEducator) {
+    await nav(
+      "/register" + (asEducator ? "?as=educator" : ""),
+      asEducator ? "Register as an educator" : "Create your learner account",
+    );
+    await field("Email", email);
+    await field("Password", password);
+    await button("Create account");
+    await text("If registration succeeded, you can sign in now.");
+  }
+  async function signIn(email, path) {
+    await nav(path, "Welcome back");
+    await field("Email", email);
+    await field("Password", password);
+    await button("Sign in");
+    await until(async () => {
+      const state = await js(() => ({
+        page: location.pathname,
+        error: document.querySelector("#auth-error")?.textContent?.trim(),
+      }));
+      return state.page !== "/sign-in" || state.error ? state : null;
+    }, "Sign-in response missing").then((state) => {
+      if (state.error) throw Error(state.error);
+    });
+  }
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 800,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
+  stage = "public educator signup";
+  await signup(educator, true);
+  await signIn(educator, "/sign-in?next=%2Feducator");
+  await text("Educator access required");
+  await nav("/educator/onboarding", "Create your educator profile");
+  await field("Display name", "Browser Writer");
+  await button("Create educator profile");
+  await text("Manage courses");
+  stage = "authoring";
+  await nav("/educator/courses", "Manage courses");
+  await field("Biography", "Independent writing teacher.");
+  await field("Areas of expertise", "Writing");
+  await button("Save profile");
+  await text("Changes saved.");
+  await button("Create course draft");
+  await text("Untitled draft");
+  const draft = await js(() => location.pathname);
+  assert.match(draft, /\/educator\/courses\/[a-f0-9-]+$/);
+  await field("Title", "Browser workshop");
+  await field("Course URL slug", "browser-writing");
+  await field("Description", "Learn to draft a convincing short scene.");
+  await field("Category", "Creative writing");
+  await field("Learning objectives", "Build and revise a short scene.");
+  await button("Add checkpoint");
+  await text("Checkpoint 1");
+  await button("Add checkpoint");
+  await text("Checkpoint 2");
+  for (let i = 0; i < 2; i++) {
+    await field("Checkpoint title", i ? "First draft" : "Free opening", i);
+    await field("Checkpoint summary", "A useful exercise", i);
+    await field("Lesson title", i ? "Scene exercise" : "Welcome", i);
+    await field(
+      "Lesson content",
+      i ? "PRIVATE BROWSER LESSON" : "Public browser lesson",
+      i,
+    );
+  }
+  await field("Reference price", "200");
+  await field("Sponsored Testnet price", "2000000");
+  await button("Save draft");
+  await until(
+    () => js(() => document.body.innerText.includes("Revision 2")),
+    "Draft save",
+  );
+  stage = "private upload";
+  const png =
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/YioAAAAASUVORK5CYII=";
+  async function upload(name, mime, b64) {
+    await js(
+      (name, mime, b64) => {
+        const file = document.querySelector("input[type=file]");
+        const transfer = new DataTransfer();
+        transfer.items.add(
+          new File([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], name, {
+            type: mime,
+          }),
+        );
+        file.files = transfer.files;
+      },
+      name,
+      mime,
+      b64,
+    );
+    await button("Upload resource");
+    await text(name);
+  }
+  await upload("cover.png", "image/png", png);
+  await js(() => {
+    const s = document.querySelector("select[name=slot]");
+    s.selectedIndex = 2;
+  });
+  await upload(
+    "exercise.txt",
+    "text/plain",
+    Buffer.from("Private fixture resource").toString("base64"),
+  );
+  const resource = await js(
+    () =>
+      [...document.querySelectorAll("a")].find(
+        (a) => a.textContent === "exercise.txt",
+      ).pathname,
+  );
+  appState.resource = resource;
+  await button("Submit saved revision for review");
+  await text("submitted");
+  stage = "administrator publication";
+  await noBrowserSession();
+  await signup(admin, false);
+  sql(
+    "insert into lessonlatch.market_admins select id from auth.users where email='phase7-admin@example.com';",
+  );
+  await signIn(admin, "/sign-in");
+  await text("My learning");
+  await nav("/admin", "Marketplace administration");
+  await text("Browser workshop");
+  await nav(draft + "?preview=1", "PRIVATE BROWSER LESSON");
+  await nav("/admin", "Marketplace administration");
+  await field("Reason or feedback", "Checked curriculum, cover and price.");
+  await button("Approve and publish");
+  await text("Action recorded.");
+  stage = "anonymous published access";
+  await noBrowserSession();
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 1440,
+    height: 1000,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
+  await nav("/catalogue", "Browser workshop");
+  await nav(
+    "/courses/browser-writing",
+    "Sponsored Testnet checkout is currently unavailable.",
+  );
+  await nav("/courses/browser-writing/preview", "Public browser lesson");
+  assert.equal(
+    await js(() => document.body.innerText.includes("PRIVATE BROWSER LESSON")),
+    false,
+  );
+  assert.equal((await fetch(app + appState.resource)).status, 404);
+  assert.equal((await fetch(app + "/auth/recovery")).status, 404);
+  console.log(
+    "Edge browser marketplace passed at 390px and 1440px using disposable Auth, Database and Storage.",
+  );
+} catch (e) {
+  console.error("Browser acceptance failed during " + stage + ": " + e.message);
+  process.exitCode = 1;
+} finally {
+  socket?.close();
+  browser?.kill();
+  web?.kill();
+  gateway.close();
+  gateway.closeAllConnections();
+  for (const name of Object.values(names).reverse())
+    docker(["stop", name], { tolerate: true });
+  docker(["network", "rm", namespace], { tolerate: true });
+  if (
+    dir &&
+    /^ll-market-edge-[a-zA-Z0-9]+$/.test(
+      relative(resolve(tmpdir()), resolve(dir)),
+    )
+  )
+    await rm(resolve(dir), {
+      recursive: true,
+      force: true,
+      maxRetries: 5,
+      retryDelay: 500,
+    }).catch(() => undefined);
+}
+process.exit(process.exitCode ?? 0);

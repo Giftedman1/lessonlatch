@@ -1,6 +1,7 @@
 -- Phase 7B. Apply only to a separately approved marketplace environment.
 create table lessonlatch.learner_profiles (
   auth_user_id uuid primary key references auth.users(id) on delete cascade,
+  suspended_at timestamptz,
   created_at timestamptz not null default now()
 );
 alter table lessonlatch.learner_profiles enable row level security;
@@ -9,21 +10,21 @@ grant select on lessonlatch.learner_profiles to authenticated;
 create policy learner_profiles_own on lessonlatch.learner_profiles
   for select to authenticated using ((select auth.uid()) = auth_user_id);
 
-create function lessonlatch.provision_verified_learner() returns trigger
+create function lessonlatch.provision_learner() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
 begin
-  if new.email_confirmed_at is not null and new.is_anonymous is false then
+  if new.is_anonymous is false then
     insert into lessonlatch.learner_profiles (auth_user_id) values (new.id)
     on conflict (auth_user_id) do nothing;
   end if;
   return new;
 end;
 $$;
-revoke all on function lessonlatch.provision_verified_learner() from public, anon, authenticated;
-create trigger lessonlatch_verified_learner
-  after insert or update of email_confirmed_at on auth.users
-  for each row execute function lessonlatch.provision_verified_learner();
+revoke all on function lessonlatch.provision_learner() from public, anon, authenticated;
+create trigger lessonlatch_registered_learner
+  after insert or update of is_anonymous on auth.users
+  for each row execute function lessonlatch.provision_learner();
 
 create function public.create_my_educator_profile(display_name text) returns uuid
 language plpgsql security definer set search_path = ''
@@ -35,11 +36,11 @@ declare
 begin
   if caller is null or not exists (
     select 1 from auth.users u where u.id = caller
-      and u.email_confirmed_at is not null and u.is_anonymous is false
+      and u.is_anonymous is false
       and (u.banned_until is null or u.banned_until <= now())
-      and u.deleted_at is null
+      and u.deleted_at is null and not exists (select 1 from lessonlatch.learner_profiles lp where lp.auth_user_id=u.id and lp.suspended_at is not null)
   ) then
-    raise exception 'Verified account required' using errcode = '42501';
+    raise exception 'Active account required' using errcode = '42501';
   end if;
   if normalized_name is null or char_length(normalized_name) not between 2 and 100
      or normalized_name ~ '[[:cntrl:]]' then

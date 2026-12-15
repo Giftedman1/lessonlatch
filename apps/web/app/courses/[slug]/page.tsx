@@ -5,6 +5,7 @@ import { accountData } from "../../../lib/account-data";
 import { courseCheckout } from "../../../lib/course-checkout";
 import { pudgeEnabled, simulationEnabled } from "../../../lib/simulation";
 import { readCourseRelease, readCurriculum } from "../../../lib/course-release";
+import { MarketCourseOverview } from "../market-content";
 import { CourseDetails } from "../course-details";
 import "../../course-discovery.css";
 
@@ -51,6 +52,14 @@ export default async function CoursePage({
     );
   const course = catalogue.courses.find((item) => item.slug === slug);
   if (!course) notFound();
+  const authored = await MarketCourseOverview({
+    slug,
+    account:
+      account?.library
+        ?.find((item) => item.courseId === course.id)
+        ?.checkpoints.map((p) => p.id) ?? [],
+  });
+  if (authored) return authored;
   const resolved = await readCourseRelease(slug);
   const release = resolved?.course.id === course.id ? resolved : null;
   const curriculum = release ? await readCurriculum(release) : null;

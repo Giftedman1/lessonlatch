@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { publicAuthEnabled } from "../../../lib/public-auth";
+import { authEmailWorkflows } from "../../../lib/public-auth";
 import { EmailTokenForm } from "../email-token-form";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ export default async function Confirm({
 }: {
   searchParams: Promise<{ status?: string }>;
 }) {
-  if (!publicAuthEnabled()) notFound();
+  if (!authEmailWorkflows()) notFound();
   return (
     <section className="panel stack auth-layout">
       <h1>Confirm your email</h1>

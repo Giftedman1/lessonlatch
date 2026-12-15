@@ -31,7 +31,13 @@ export function accountWritesEnabled() {
 
 export function supabaseConfig() {
   if (checkoutSandbox().mode === "invalid") return null;
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  // Resolve these values together at runtime on the server, never from a build-time project.
+  const environment = process.env;
+  const url = Reflect.get(environment, "NEXT_PUBLIC_SUPABASE_URL") as
+    string | undefined;
+  const key = Reflect.get(
+    environment,
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+  ) as string | undefined;
   return url && key ? { url, key } : null;
 }

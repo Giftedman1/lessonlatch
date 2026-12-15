@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { MarketLesson } from "../../../market-content";
+import { z } from "zod";
 import { LessonReader } from "../../../../lesson-reader";
 import { readCourseRelease } from "../../../../../lib/course-release";
 
@@ -23,6 +25,8 @@ export default async function Page({
   const lesson = release?.checkpoints.find(
     (item) => item.key === checkpoint && item.key !== release.previewKey,
   );
+  if (!release && z.uuid().safeParse(checkpoint).success)
+    return <MarketLesson slug={slug} checkpoint={checkpoint} />;
   if (!release || slug !== release.course.slug || !lesson) notFound();
   return (
     <LessonReader

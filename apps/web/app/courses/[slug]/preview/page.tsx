@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { MarketLesson } from "../../market-content";
 import { LessonReader } from "../../../lesson-reader";
 import { readCourseRelease } from "../../../../lib/course-release";
 
@@ -29,7 +29,7 @@ export default async function CoursePreview({
   const checkpoint = release?.checkpoints.find(
     ({ key }) => key === release.previewKey,
   );
-  if (!release || !checkpoint) notFound();
+  if (!release || !checkpoint) return <MarketLesson slug={slug} />;
   return (
     <LessonReader
       release={release}

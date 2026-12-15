@@ -2,7 +2,7 @@ import Link from "next/link";
 import { checkoutSandbox } from "@lessonlatch/database/checkout-sandbox";
 import { redirect } from "next/navigation";
 import { readDiscovery } from "../../lib/discovery";
-import { publicAuthEnabled } from "../../lib/public-auth";
+import { marketplaceEnabled, publicAuthEnabled } from "../../lib/public-auth";
 import { educatorWorkspace } from "../../lib/educator";
 import { EducatorDashboard } from "./dashboard";
 import "./educator.css";
@@ -47,17 +47,28 @@ export default async function EducatorPage() {
 
   const catalogue = await readDiscovery();
   return (
-    <EducatorDashboard
-      email={workspace.email}
-      catalogue={
-        catalogue.source === "database" ? catalogue.courses : undefined
-      }
-      modes={[
-        ...(checkoutSandbox().mode === "sandbox"
-          ? []
-          : [{ kind: "testnet" as const, totals: workspace.testnet }]),
-        { kind: "simulated", totals: workspace.simulated },
-      ]}
-    />
+    <div className="stack">
+      {marketplaceEnabled() && (
+        <div>
+          <Link className="btn" href="/educator/courses">
+            Manage courses
+          </Link>
+        </div>
+      )}
+      <EducatorDashboard
+        email={workspace.email}
+        catalogue={
+          catalogue.source === "database" ? catalogue.courses : undefined
+        }
+        modes={[
+          ...(checkoutSandbox().mode === "sandbox"
+            ? []
+            : [{ kind: "testnet" as const, totals: workspace.testnet }]),
+          ...(!marketplaceEnabled()
+            ? [{ kind: "simulated" as const, totals: workspace.simulated }]
+            : []),
+        ]}
+      />
+    </div>
   );
 }

@@ -19,10 +19,12 @@ export function LearningLibrary({
   account,
   courses,
   curricula,
+  authored,
 }: {
   account: Pick<Account, "library" | "progress" | "activity">;
   courses: Courses;
   curricula: Curriculum[];
+  authored: { courseId: string; slug: string; checkpointId: string }[];
 }) {
   const { library, progress, activity } = account;
   const completed = new Set(
@@ -38,7 +40,14 @@ export function LearningLibrary({
       ? continuationCheckpoint(curriculum, entry.checkpoints, completed)
       : undefined;
     const lesson = first?.lessons[0];
-    const courseHref = course ? "/courses/" + course.slug : undefined;
+    const ownedRelease = authored.find(
+      (route) => route.courseId === entry.courseId,
+    );
+    const courseHref = ownedRelease
+      ? "/courses/" + ownedRelease.slug + "/learn/" + ownedRelease.checkpointId
+      : course
+        ? "/courses/" + course.slug
+        : undefined;
     const href =
       first && curriculum ? lessonHref(curriculum, first.key) : courseHref;
     const done = entry.checkpoints.filter((item) =>
@@ -172,6 +181,23 @@ export function LearningLibrary({
                 )}
                 <div className="stack">
                   <h3>{title}</h3>
+                  {authored
+                    .filter((route) => route.courseId === entry.courseId)
+                    .map((route) => (
+                      <Link
+                        key={route.checkpointId}
+                        href={
+                          "/courses/" +
+                          route.slug +
+                          "/learn/" +
+                          route.checkpointId
+                        }
+                      >
+                        {entry.checkpoints.find(
+                          (cp) => cp.id === route.checkpointId,
+                        )?.title ?? "Open purchased checkpoint"}
+                      </Link>
+                    ))}
                   <div className="row">
                     <span className="tag owned">
                       {entry.fullCoverage

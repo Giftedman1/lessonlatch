@@ -9,6 +9,7 @@ import { SpendingBudget } from "./spending-budget";
 import { receiptSchema } from "../../lib/library";
 import { serverSupabase } from "../../lib/supabase";
 import { accountWritesEnabled } from "../../lib/config";
+import { marketClient, marketRole, ownedRoutes } from "../../lib/marketplace";
 import { publicAuthEnabled } from "../../lib/public-auth";
 import { authorizeBudget, completeOwnedCheckpoint, signOut } from "./actions";
 
@@ -26,6 +27,23 @@ export default async function Account({
   ]);
   if (!account) redirect("/sign-in");
   const { library, activity, earnings, pudgeEarnings } = account;
+  const marketplace = await marketClient();
+  const role = marketRole.safeParse(
+    (await marketplace?.rpc("market_workspace", { kind: "role" }))?.data,
+  ).data;
+  if (marketplace && !role)
+    return (
+      <section className="panel">
+        <h1>Account access unavailable</h1>
+        <p>This account is suspended or could not be verified.</p>
+        <form action={signOut}>
+          <button className="btn">Sign out</button>
+        </form>
+      </section>
+    );
+  const authored =
+    ownedRoutes.safeParse((await marketplace?.rpc("market_owned_routes"))?.data)
+      .data ?? [];
   const canUpdateAccount = accountWritesEnabled();
   const previews = courses.flatMap((course) =>
     course.checkpoints
@@ -77,6 +95,10 @@ export default async function Account({
         </p>
         <nav className="row learner-links" aria-label="Account sections">
           {publicAuthEnabled() && (
+            <Link href="/account/security">Change password</Link>
+          )}
+          {role?.admin && <Link href="/admin">Administration</Link>}
+          {publicAuthEnabled() && (
             <Link className="inline-link" href="/educator">
               Educator workspace
             </Link>
@@ -104,6 +126,7 @@ export default async function Account({
         account={account}
         courses={courses}
         curricula={curricula}
+        authored={authored}
       />
       <PurchaseHistory orders={activity} kinds={kinds} />
       <div className="split two section">

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { publicAuthEnabled } from "../../../lib/public-auth";
+import { authEmailWorkflows } from "../../../lib/public-auth";
 import { EmailTokenForm } from "../email-token-form";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +11,7 @@ export const metadata = {
 };
 
 export default function Reset() {
-  if (!publicAuthEnabled()) notFound();
+  if (!authEmailWorkflows()) notFound();
   return (
     <section className="panel stack auth-layout">
       <h1>Choose a new password</h1>

@@ -27,3 +27,11 @@ export function publicAuthEnabled(env = process.env) {
     )
   );
 }
+
+export function authEmailWorkflows(env = process.env) {
+  return publicAuthEnabled(env) && env.LESSONLATCH_AUTH_EMAIL_WORKFLOWS === "1";
+}
+
+export function marketplaceEnabled(env = process.env) {
+  return publicAuthEnabled(env) && env.LESSONLATCH_MARKETPLACE === "1";
+}

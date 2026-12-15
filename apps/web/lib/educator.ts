@@ -2,6 +2,7 @@ import "server-only";
 import { checkoutSandbox } from "@lessonlatch/database/checkout-sandbox";
 import { shannons } from "@lessonlatch/validation";
 import { z } from "zod";
+import { marketplaceEnabled } from "./public-auth";
 import { serverSupabase } from "./supabase";
 
 const earnings = z.object({
@@ -23,6 +24,19 @@ export type EducatorEarnings = z.infer<typeof earnings>;
 type Client = NonNullable<Awaited<ReturnType<typeof serverSupabase>>>;
 
 export async function educatorReports(client: Client) {
+  if (marketplaceEnabled()) {
+    const response = await client.rpc("market_educator_earnings");
+    const testnet = earnings.safeParse(response.data).data;
+    return {
+      status: testnet
+        ? ("allowed" as const)
+        : response.error?.code === "42501"
+          ? ("denied" as const)
+          : ("unavailable" as const),
+      simulated: undefined,
+      testnet,
+    };
+  }
   const [simulation, pudge] = await Promise.all([
     client.rpc("my_educator_earnings"),
     checkoutSandbox().mode === "sandbox"

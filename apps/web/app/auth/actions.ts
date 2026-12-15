@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import { supabaseConfig } from "../../lib/config";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { publicAuthEnabled } from "../../lib/public-auth";
+import { authEmailWorkflows, publicAuthEnabled } from "../../lib/public-auth";
 import { authToken } from "../../lib/email-token";
 import { serverSupabase } from "../../lib/supabase";
 
@@ -42,14 +42,19 @@ export async function registerPublic(form: FormData) {
     const result = await client.auth
       .signUp({ email: email.data, password: password.data })
       .catch(() => null);
-    // Public mode requires email confirmation. Clear an unexpected auto-confirmed session.
+    // Account creation and sign-in are separate. Discard any signup session.
     if (result?.data.session) await client.auth.signOut({ scope: "local" });
   }
-  redirect("/register?status=check-email");
+  if (authEmailWorkflows()) redirect("/register?status=check-email");
+  redirect(
+    form.get("as") === "educator"
+      ? "/sign-in?registration=submitted&next=%2Feducator"
+      : "/sign-in?registration=submitted",
+  );
 }
 
 export async function requestRecovery(form: FormData) {
-  if (!publicAuthEnabled()) redirect("/sign-in");
+  if (!authEmailWorkflows()) redirect("/sign-in");
   const email = emailSchema.safeParse(form.get("email"));
   if (email.success) {
     const client = ephemeralAuth();
@@ -59,7 +64,7 @@ export async function requestRecovery(form: FormData) {
 }
 
 export async function confirmEmail(form: FormData) {
-  if (!publicAuthEnabled()) redirect("/sign-in");
+  if (!authEmailWorkflows()) redirect("/sign-in");
   const token = form.get("token");
   if (!authToken(token)) redirect("/auth/confirm?status=invalid");
   const client = await serverSupabase();
@@ -72,7 +77,7 @@ export async function confirmEmail(form: FormData) {
 }
 
 export async function replacePassword(form: FormData) {
-  if (!publicAuthEnabled()) redirect("/sign-in");
+  if (!authEmailWorkflows()) redirect("/sign-in");
   const token = form.get("token");
   const password = passwordSchema.safeParse(form.get("password"));
   if (
@@ -103,11 +108,37 @@ export async function createEducator(form: FormData) {
   if (!name.success) redirect("/educator/onboarding?status=invalid");
   const client = await serverSupabase();
   const user = await client?.auth.getUser();
-  if (!user?.data.user?.email_confirmed_at)
+  if (!user?.data.user || user.data.user.is_anonymous)
     redirect("/sign-in?next=%2Feducator");
   const result = await client?.rpc("create_my_educator_profile", {
     display_name: name.data,
   });
   if (!result || result.error) redirect("/educator/onboarding?status=invalid");
   redirect("/educator");
+}
+
+export async function changePassword(form: FormData) {
+  if (!publicAuthEnabled()) redirect("/sign-in");
+  const current = z.string().min(1).max(72).safeParse(form.get("current"));
+  const password = passwordSchema.safeParse(form.get("password"));
+  if (
+    !current.success ||
+    !password.success ||
+    password.data !== form.get("repeat")
+  )
+    redirect("/account/security?status=invalid");
+  const session = await serverSupabase();
+  const user = (await session?.auth.getUser())?.data.user;
+  if (!user?.email || user.is_anonymous) redirect("/sign-in");
+  const auth = ephemeralAuth();
+  const verified = await auth?.auth.signInWithPassword({
+    email: user.email,
+    password: current.data,
+  });
+  if (!verified?.data.user || verified.data.user.id !== user.id)
+    redirect("/account/security?status=invalid");
+  const result = await auth?.auth.updateUser({ password: password.data });
+  if (!result || result.error) redirect("/account/security?status=invalid");
+  await session?.auth.signOut({ scope: "global" });
+  redirect("/sign-in");
 }
