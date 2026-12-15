@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./connection": "./src/connection.ts"
+    "./connection": "./src/connection.ts",
+    "./checkout-sandbox": "./src/checkout-sandbox.ts"
   },
   "dependencies": {
     "pg": "8.23.1"

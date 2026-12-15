@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { authenticatedWorker } from "./worker-auth";
 import { z } from "zod";
+import { checkoutSandbox } from "@lessonlatch/database/checkout-sandbox";
 import { simulationQuery } from "@lessonlatch/database/connection";
 import {
   fiberDiagnostic,
@@ -14,9 +15,11 @@ import { sameOrigin } from "./config";
 import { serverSupabase } from "./supabase";
 
 export const simulationEnabled = () =>
+  checkoutSandbox().mode !== "invalid" &&
   process.env.LESSONLATCH_SIMULATION_ENABLED === "1" &&
   Boolean(process.env.LESSONLATCH_DATABASE_URL);
 export const pudgeEnabled = () => {
+  if (checkoutSandbox().mode !== "standard") return false;
   if (process.env.LESSONLATCH_PUDGE_ADMISSION !== "1") return false;
   const gate = process.env.LESSONLATCH_PUDGE_ADMISSION_GATE;
   if (!gate) return false;
@@ -80,6 +83,16 @@ function databaseError(error: unknown) {
   return fail("simulation_unavailable", 503);
 }
 
+export async function sandboxMember(userId: string) {
+  if (checkoutSandbox().mode !== "sandbox" || !simulationEnabled())
+    return false;
+  try {
+    return (await simulationQuery("demoMember", [userId])) === true;
+  } catch {
+    return false;
+  }
+}
+
 async function learner() {
   const supabase = await serverSupabase();
   if (!supabase) return null;
@@ -108,6 +121,11 @@ export async function browserSimulation(
     if (!account) return fail("sign_in_required", 401);
     const user = account.id;
     const real = account.mode === "pudge";
+    if (
+      checkoutSandbox().mode === "sandbox" &&
+      (real || (action !== "purchase" && !(await sandboxMember(user))))
+    )
+      return fail("simulation_not_available_for_account", 403);
     if (action !== "purchase" && !(real ? pudgeEnabled() : simulationEnabled()))
       return fail("checkout_paused", 503);
     if (action === "purchase") {
@@ -203,6 +221,12 @@ export async function workerSimulation(request: Request, parts: string[]) {
   );
   if (!worker) return fail("worker_unauthorized", 401);
   const real = worker.real;
+  const sandbox = checkoutSandbox().mode;
+  if (
+    sandbox === "invalid" ||
+    (sandbox === "sandbox" && (real || !simulationEnabled()))
+  )
+    return fail("checkout_paused", 503);
   try {
     const input = await body(request);
     if (parts.length === 1 && parts[0] === "heartbeat") {

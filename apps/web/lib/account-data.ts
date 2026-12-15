@@ -1,3 +1,5 @@
+import { checkoutSandbox } from "@lessonlatch/database/checkout-sandbox";
+import { sandboxMember } from "./simulation";
 import { z } from "zod";
 import { shannons } from "@lessonlatch/validation";
 import { librarySchema } from "./library";
@@ -48,11 +50,17 @@ export async function accountData(includeEarnings = false) {
     client.rpc("my_checkout_mode"),
   ]);
   const budget = budgetSchema.safeParse(budgetResponse.data).data;
+  const sandbox = checkoutSandbox().mode === "sandbox";
+  const canUseSandbox = sandbox && (await sandboxMember(user.id));
   return {
     userId: user.id,
     email: user.email,
-    checkoutMode: z.enum(["simulation", "pudge"]).safeParse(modeResponse.data)
-      .data,
+    checkoutMode: sandbox
+      ? canUseSandbox
+        ? ("simulation" as const)
+        : undefined
+      : z.enum(["simulation", "pudge"]).safeParse(modeResponse.data).data,
+    canUseSandbox,
     pudgeEarnings: educator?.testnet,
     budget,
     available:

@@ -1,30 +1,40 @@
 import pg from "pg";
+import { checkoutSandbox } from "./checkout-sandbox";
 import { supabaseRootCa } from "./supabase-ca";
 
 let pool: pg.Pool | undefined;
-function runtimePool() {
+let poolTarget: string | undefined;
+function runtimePool(sandbox: ReturnType<typeof checkoutSandbox>) {
   const value = process.env.LESSONLATCH_DATABASE_URL;
   if (!value) throw new Error("Simulation database is unavailable");
-  if (pool) return pool;
-  const url = new URL(value);
+  const url = sandbox.mode === "sandbox" ? sandbox.database : new URL(value);
   const local =
     url.hostname === "127.0.0.1" &&
     process.env.LESSONLATCH_LOCAL_DB_TEST === "1";
   const username = decodeURIComponent(url.username);
   if (
-    !["postgresql:", "postgres:"].includes(url.protocol) ||
-    !url.password ||
-    (local
-      ? username !== "lessonlatch_app"
-      : !(
-          (/^aws-\d+-eu-central-1\.pooler\.supabase\.com$/.test(url.hostname) &&
-            username === "lessonlatch_app.jrnwogugiyeofmuzmwtx") ||
-          (url.hostname === "db.jrnwogugiyeofmuzmwtx.supabase.co" &&
-            username === "lessonlatch_app")
-        ))
+    sandbox.mode !== "sandbox" &&
+    (!["postgresql:", "postgres:"].includes(url.protocol) ||
+      !url.password ||
+      (local
+        ? username !== "lessonlatch_app"
+        : !(
+            (/^aws-\d+-eu-central-1\.pooler\.supabase\.com$/.test(
+              url.hostname,
+            ) &&
+              username === "lessonlatch_app.jrnwogugiyeofmuzmwtx") ||
+            (url.hostname === "db.jrnwogugiyeofmuzmwtx.supabase.co" &&
+              username === "lessonlatch_app")
+          )))
   ) {
     throw new Error("Unexpected simulation database target");
   }
+  if (pool) {
+    if (poolTarget !== value)
+      throw new Error("Simulation database target changed");
+    return pool;
+  }
+  poolTarget = value;
   pool = new pg.Pool({
     host: url.hostname,
     port: Number(url.port || 5432),
@@ -49,6 +59,7 @@ function runtimePool() {
 }
 
 const statements = {
+  demoMember: "select lessonlatch.demo_member($1) as result",
   authorizeBudget:
     "select lessonlatch.authorize_budget_for_learner($1,$2) as result",
   setCheckpointProgress:
@@ -76,8 +87,20 @@ export async function simulationQuery(
   operation: keyof typeof statements,
   values: readonly (string | null)[],
 ): Promise<unknown> {
-  const result = await runtimePool().query<{ result: unknown }>(
-    statements[operation],
+  const sandbox = checkoutSandbox();
+  if (
+    sandbox.mode === "invalid" ||
+    (sandbox.mode === "sandbox" &&
+      (operation.startsWith("pudge") || operation === "setCheckpointProgress"))
+  )
+    throw new Error("Sandbox operation unavailable");
+  let statement: string = statements[operation];
+  if (sandbox.mode === "sandbox" && operation === "authorizeBudget")
+    statement = "select lessonlatch.demo_authorize_budget($1,$2) as result";
+  if (sandbox.mode === "sandbox" && operation === "purchase")
+    statement = "select lessonlatch.sim_purchase($1,$2) as result";
+  const result = await runtimePool(sandbox).query<{ result: unknown }>(
+    statement,
     [...values],
   );
   return result.rows[0]?.result ?? null;

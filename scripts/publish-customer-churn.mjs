@@ -22,7 +22,7 @@ const mime = {
   png: "image/png",
   txt: "text/plain",
 };
-const copy = {
+export const churnCatalogueCopy = {
   summary:
     "Follow a fictional telecommunications retention case from raw data to business decisions. The five-hour course uses a synthetic cohort, Excel, SQLite and Power BI.",
   preview:
@@ -40,7 +40,7 @@ const parse = (path) => JSON.parse(read(path));
 const first = async (db, query, args = []) =>
   (await db.query(query, args)).rows[0];
 
-function releaseFiles() {
+export function churnReleaseFiles() {
   const manifest = parse("manifest.json");
   const integrity = parse("integrity.json");
   assert.equal(integrity.release, "1.0.0");
@@ -174,7 +174,7 @@ async function verifyObject(bucket, key, hash, length) {
 
 export async function publishCustomerChurn({ db, browser, privileged, web }) {
   requireClosed(web);
-  const release = releaseFiles();
+  const release = churnReleaseFiles();
   const { manifest, assets } = release;
   const bucket = privileged.storage.from(bucketName);
   const evidenceHash = sha(readFileSync("docs/PHASE4_PAYMENT_EVIDENCE.json"));
@@ -253,12 +253,12 @@ export async function publishCustomerChurn({ db, browser, privileged, web }) {
     );
     await db.query("update lessonlatch.courses set summary=$2 where id=$1", [
       manifest.course.id,
-      copy.summary,
+      churnCatalogueCopy.summary,
     ]);
     for (const checkpoint of manifest.checkpoints) {
       await db.query(
         "update lessonlatch.checkpoints set summary=$3 where id=$1 and course_id=$2",
-        [checkpoint.id, manifest.course.id, copy[checkpoint.key]],
+        [checkpoint.id, manifest.course.id, churnCatalogueCopy[checkpoint.key]],
       );
     }
     published = (
@@ -274,7 +274,7 @@ export async function publishCustomerChurn({ db, browser, privileged, web }) {
     assert.deepEqual(after.scope.history, before.scope.history);
     assert.deepEqual(after.scope.identity, before.scope.identity);
     assert.equal(after.scope.oldAssets, before.scope.oldAssets);
-    assert.equal(after.scope.summary, copy.summary);
+    assert.equal(after.scope.summary, churnCatalogueCopy.summary);
     assert.deepEqual(
       after.scope.checkpoints.map((c) => c.summary),
       manifest.checkpoints.map((c) => copy[c.key]),
@@ -298,7 +298,7 @@ export async function publishCustomerChurn({ db, browser, privileged, web }) {
   const publicCourse = catalogue.data.find(
     (course) => course.id === manifest.course.id,
   );
-  assert.equal(publicCourse?.summary, copy.summary);
+  assert.equal(publicCourse?.summary, churnCatalogueCopy.summary);
   assert.ok(!JSON.stringify(publicCourse).includes(prefix));
   const report = {
     release: manifest.version,

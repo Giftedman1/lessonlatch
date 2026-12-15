@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { checkoutSandbox } from "@lessonlatch/database/checkout-sandbox";
 import { supabaseConfig } from "../../lib/config";
 import { SignInForm } from "./form";
 export function AuthScreen({
@@ -9,6 +10,14 @@ export function AuthScreen({
   next?: string;
 }) {
   const config = supabaseConfig();
+  const sandbox = checkoutSandbox().mode !== "standard";
+  if (register && sandbox)
+    return (
+      <p>
+        Demo accounts are issued by invitation.{" "}
+        <Link href="/sign-in">Sign in</Link>
+      </p>
+    );
   const destination =
     typeof next === "string" &&
     (/^\/courses\/[a-z0-9-]+(?:\/learn\/[a-z0-9-]+)?$/.test(next) ||
@@ -54,7 +63,7 @@ export function AuthScreen({
             Authentication requires a configured development project.
           </p>
         )}
-        {destination !== "/educator" && (
+        {!sandbox && destination !== "/educator" && (
           <Link
             className="inline-link"
             href={(register ? "/sign-in" : "/register") + carry}

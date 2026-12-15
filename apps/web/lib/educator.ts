@@ -1,4 +1,5 @@
 import "server-only";
+import { checkoutSandbox } from "@lessonlatch/database/checkout-sandbox";
 import { shannons } from "@lessonlatch/validation";
 import { z } from "zod";
 import { serverSupabase } from "./supabase";
@@ -24,9 +25,11 @@ type Client = NonNullable<Awaited<ReturnType<typeof serverSupabase>>>;
 export async function educatorReports(client: Client) {
   const [simulation, pudge] = await Promise.all([
     client.rpc("my_educator_earnings"),
-    client.rpc("my_pudge_educator_earnings"),
+    checkoutSandbox().mode === "sandbox"
+      ? { error: { code: "42501" }, data: null }
+      : client.rpc("my_pudge_educator_earnings"),
   ]);
-  const check = (report: typeof simulation) =>
+  const check = (report: { error: unknown; data: unknown }) =>
     report.error ? undefined : earnings.safeParse(report.data).data;
   const simulated = check(simulation);
   const testnet = check(pudge);

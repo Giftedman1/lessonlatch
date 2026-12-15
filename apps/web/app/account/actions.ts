@@ -1,10 +1,12 @@
 "use server";
 
+import { checkoutSandbox } from "@lessonlatch/database/checkout-sandbox";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { shannons } from "@lessonlatch/validation";
 import { simulationQuery } from "@lessonlatch/database/connection";
 import { accountWritesEnabled } from "../../lib/config";
+import { sandboxMember } from "../../lib/simulation";
 import { serverSupabase } from "../../lib/supabase";
 import { readCatalog } from "../../lib/catalog";
 import {
@@ -23,13 +25,17 @@ export async function signOut(form?: FormData) {
 }
 
 export async function authorizeBudget(form: FormData) {
-  if (!accountWritesEnabled()) redirect("/account?budget=closed#budget");
+  const accountWritable = accountWritesEnabled();
+  if (!accountWritable && checkoutSandbox().mode !== "sandbox")
+    redirect("/account?budget=closed#budget");
   const limit = shannons.safeParse(form.get("limit"));
   if (form.get("authorized") !== "yes" || !limit.success)
     redirect("/account?budget=invalid");
   const client = await serverSupabase();
   const user = client ? (await client.auth.getUser()).data.user : null;
   if (!user) redirect("/sign-in");
+  if (!accountWritable && !(await sandboxMember(user.id)))
+    redirect("/account?budget=closed#budget");
   try {
     await simulationQuery("authorizeBudget", [user.id, limit.data]);
   } catch {

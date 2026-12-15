@@ -1,3 +1,4 @@
+import { checkoutSandbox } from "@lessonlatch/database/checkout-sandbox";
 import { CourseArtwork } from "../course-artwork";
 import Link from "next/link";
 import { courseDuration } from "../../lib/course-profile";
@@ -10,7 +11,10 @@ import "./educator.css";
 type Report = { kind: "testnet" | "simulated"; totals?: EducatorEarnings };
 const reportName = {
   testnet: "Fiber Testnet settlements",
-  simulated: "Historical simulated sales",
+  simulated:
+    checkoutSandbox().mode === "sandbox"
+      ? "Simulated demo sales"
+      : "Historical simulated sales",
 } as const;
 const purchaseTypes = [
   ["Checkpoint purchases", "checkpointPurchases"],
@@ -31,7 +35,7 @@ function RevenueSummary({ report }: { report: Report }) {
         <p className="muted">
           {kind === "testnet"
             ? "Verified settlements on the demonstration network."
-            : "Historical simulated settlements."}
+            : "Simulated settlements. No funds moved."}
         </p>
       </header>
       {!totals ? (

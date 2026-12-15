@@ -1,3 +1,5 @@
+import { checkoutSandbox } from "@lessonlatch/database/checkout-sandbox";
+
 export function sameOrigin(request: Request) {
   const url = new URL(request.url);
   const host = request.headers.get("host");
@@ -21,12 +23,14 @@ export function sameOrigin(request: Request) {
 
 export function accountWritesEnabled() {
   return (
+    checkoutSandbox().mode === "standard" &&
     process.env.LESSONLATCH_HOSTED_READ_ONLY !== "1" &&
     Boolean(process.env.LESSONLATCH_DATABASE_URL)
   );
 }
 
 export function supabaseConfig() {
+  if (checkoutSandbox().mode === "invalid") return null;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   return url && key ? { url, key } : null;

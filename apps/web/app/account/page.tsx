@@ -103,7 +103,11 @@ export default async function Account({
       <div className="split two section">
         <SpendingBudget
           account={account}
-          authorize={canUpdateAccount ? authorizeBudget : undefined}
+          authorize={
+            canUpdateAccount || account.canUseSandbox
+              ? authorizeBudget
+              : undefined
+          }
           next={query.next}
           result={query.budget}
           courseHref={featured && "/courses/" + featured.slug}
@@ -156,8 +160,9 @@ export default async function Account({
         <section id="earnings" className="section panel stack">
           <h2>Educator workspace</h2>
           <p id="testnet-earnings" className="muted">
-            Review published courses and separate reports for Fiber Testnet and
-            historical simulated sales.
+            {pudgeEarnings
+              ? "Review published courses and separate reports for Fiber Testnet and simulated sales."
+              : "Review published courses and simulated sales."}
           </p>
           <div>
             <Link className="btn alt" href="/educator">
