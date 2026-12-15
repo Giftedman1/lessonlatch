@@ -162,3 +162,14 @@ begin
     or not exists(select from lessonlatch.reservations where intent_id=i and principal_held=0 and fee_held=0)
     then raise exception 'Settlement, entitlement or fee result differs'; end if;
 end $$;
+
+set local role authenticated;
+select set_config('request.jwt.claim.sub','70000000-0000-4000-8000-000000000001',true);
+do $$
+declare earnings jsonb:=public.market_educator_earnings();
+begin
+  if earnings->>'grossCents' is distinct from '400' or earnings->>'illustrativeCommissionCents' is distinct from '48'
+    or earnings->>'hypotheticalNetCents' is distinct from '352' or earnings->>'settlements' is distinct from '2'
+    then raise exception 'Marketplace fixture earnings or attribution differs: %',earnings; end if;
+end $$;
+reset role;

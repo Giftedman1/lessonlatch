@@ -337,3 +337,28 @@ revoke execute on function lessonlatch.market_take_invocation(uuid,uuid,uuid,big
   from public,anon,authenticated,lessonlatch_app,lessonlatch_market_worker;
 grant execute on function lessonlatch.market_take_invocation(uuid,uuid,uuid,bigint,text,text,bigint,bigint)
   to lessonlatch_market_gateway;
+-- Attribute settled marketplace activity for every eligible course, including bundled releases.
+create or replace function public.market_educator_earnings() returns jsonb
+language plpgsql stable security definer set search_path='' as $$
+declare educator uuid;
+begin
+  select id into educator from lessonlatch.educators where auth_user_id=auth.uid();
+  if educator is null or not lessonlatch.market_active(auth.uid()) then
+    raise exception 'Educator access required' using errcode='42501';
+  end if;
+  return (select jsonb_build_object(
+    'settlements',count(*),'uniqueLearners',count(distinct r.learner_id),
+    'checkpointPurchases',count(*) filter (where q.target_checkpoint is not null),
+    'fullCoursePurchases',count(*) filter (where q.target_checkpoint is null and r.reference_cents=v.full_cents and r.principal=v.full_shannons),
+    'upgrades',count(*) filter (where q.target_checkpoint is null and (r.reference_cents<>v.full_cents or r.principal<>v.full_shannons)),
+    'courses',(select coalesce(jsonb_agg(jsonb_build_object('title',c.title,'slug',c.slug) order by c.title),'[]'::jsonb)
+        from lessonlatch.courses c where c.educator_id=educator and (exists(select from lessonlatch.market_releases m where m.course_id=c.id) or exists(select from lessonlatch.bundled_lesson_identity b where b.course_id=c.id))),
+    'grossCents',coalesce(sum(r.reference_cents),0)::text,'grossShannons',coalesce(sum(r.principal),0)::text,
+    'illustrativeCommissionCents',coalesce(sum(r.commission_cents),0)::text,
+    'illustrativeCommissionShannons',coalesce(sum(r.commission_shannons),0)::text,
+    'hypotheticalNetCents',coalesce(sum(r.reference_cents-r.commission_cents),0)::text,
+    'hypotheticalNetShannons',coalesce(sum(r.principal-r.commission_shannons),0)::text)
+    from lessonlatch.receipts r join lessonlatch.intents i on i.id=r.intent_id
+    join lessonlatch.quotes q on q.id=i.quote_id join lessonlatch.price_versions v on v.id=r.price_version_id
+    where r.educator_id=educator and i.status='fulfilled' and i.program_id=(lessonlatch.market_program()).id);
+end $$;
