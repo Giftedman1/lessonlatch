@@ -6,6 +6,39 @@ import {
 } from "@lessonlatch/validation";
 import type { WorkerApi } from "./worker";
 
+const safeErrorCodes = new Set([
+  "worker_unauthorized",
+  "worker_not_registered",
+  "checkout_paused",
+  "simulation_unavailable",
+  "stale_lease",
+  "coverage_busy",
+  "already_authorized",
+  "observation_conflict",
+  "identity_conflict",
+  "job_not_found",
+  "invalid_heartbeat",
+  "invalid_claim",
+  "invalid_action",
+  "invalid_observation",
+]);
+
+export class WorkerHttpError extends Error {}
+
+async function failure(operation: string, response: Response) {
+  const body: unknown = await response.json().catch(() => null);
+  const code = (body as { error?: { code?: unknown } } | null)?.error?.code;
+  return new WorkerHttpError(
+    operation +
+      " (HTTP " +
+      response.status +
+      (typeof code === "string" && safeErrorCodes.has(code)
+        ? ", " + code
+        : "") +
+      ")",
+  );
+}
+
 export function createWorkerHttp(
   config: {
     apiOrigin: string;
@@ -34,17 +67,26 @@ export function createWorkerHttp(
   }
 
   async function post(path: string, body: object): Promise<Response> {
-    const response = await fetcher(new URL("/internal/v1/" + path, origin), {
-      method: "POST",
-      redirect: "error",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + config.token,
-      },
-      body: JSON.stringify({ ...body, instanceId: config.instanceId }),
-      signal: AbortSignal.timeout(8_000),
-    });
-    return response;
+    try {
+      return await fetcher(new URL("/internal/v1/" + path, origin), {
+        method: "POST",
+        redirect: "error",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + config.token,
+        },
+        body: JSON.stringify({ ...body, instanceId: config.instanceId }),
+        signal: AbortSignal.timeout(8_000),
+      });
+    } catch (error) {
+      const code =
+        error instanceof Error && error.name === "TimeoutError"
+          ? "transport_timeout"
+          : "transport_error";
+      throw new WorkerHttpError(
+        "Worker API request unavailable (" + code + ")",
+      );
+    }
   }
 
   const api: WorkerApi = {
@@ -56,7 +98,7 @@ export function createWorkerHttp(
       });
       if (response.status === 409) return null;
       if (response.status !== 201)
-        throw new Error("Mutation permit unavailable");
+        throw await failure("Mutation permit unavailable", response);
       return mutationPermit.parse(await response.json());
     },
     async observe(job, observation) {
@@ -68,7 +110,8 @@ export function createWorkerHttp(
           observation,
         },
       );
-      if (!response.ok) throw new Error("Observation could not be recorded");
+      if (!response.ok)
+        throw await failure("Observation could not be recorded", response);
     },
   };
 
@@ -86,7 +129,8 @@ export function createWorkerHttp(
         },
       );
       if (response.status === 409) return false;
-      if (!response.ok) throw new Error("Issue identity could not be recorded");
+      if (!response.ok)
+        throw await failure("Issue identity could not be recorded", response);
       const acknowledgement = await response.json();
       return (
         acknowledgement !== null &&
@@ -97,12 +141,14 @@ export function createWorkerHttp(
     },
     async heartbeat() {
       const response = await post("payment-jobs/heartbeat", {});
-      if (!response.ok) throw new Error("Worker heartbeat unavailable");
+      if (!response.ok)
+        throw await failure("Worker heartbeat unavailable", response);
     },
     async claim() {
       const response = await post("payment-jobs/claim", {});
       if (response.status === 204) return null;
-      if (response.status !== 200) throw new Error("Worker job unavailable");
+      if (response.status !== 200)
+        throw await failure("Worker job unavailable", response);
       return workerJob.parse(await response.json());
     },
   };

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { authenticatedWorker } from "../apps/web/lib/worker-auth";
 import assert from "node:assert/strict";
 import { createWorkerHttp } from "../apps/worker/src/http";
@@ -282,4 +283,113 @@ test("independent admission worker token cannot alias the legacy or simulated sc
     }),
     null,
   );
+});
+
+test("fresh simulator journals generate distinct 256-bit invoice identifiers", async () => {
+  const first = await new SimulatedFiber(clock).issue(2_000_000n, 600);
+  const second = await new SimulatedFiber(clock).issue(2_000_000n, 600);
+  assert.match(first.hash, /^0x[0-9a-f]{64}$/);
+  assert.match(second.hash, /^0x[0-9a-f]{64}$/);
+  assert.notEqual(first.hash, second.hash);
+});
+
+test("legacy journal identity survives restore and duplicate entries fail closed", async () => {
+  const hash =
+    "0x" + createHash("sha256").update("lessonlatch-sim/1").digest("hex");
+  const legacy = {
+    hash,
+    amount: "2000000",
+    expiresAt: clock() + 600_000,
+    encodedInvoice: "simulation:" + hash,
+    status: "Paid",
+    currency: "Fibt",
+    nativeCkb: true,
+    merchantIdentity: "simulation-merchant",
+    genesis: "simulation-network",
+  };
+  const payer = { hash, status: "Success", fee: "0" };
+  const frame = { sequence: 1, invoices: [legacy], payments: [payer] };
+  const restored = new SimulatedFiber(clock, 0n, JSON.stringify(frame));
+  assert.equal((await restored.invoice(hash))?.status, "Paid");
+  assert.equal((await restored.payment(hash))?.status, "Success");
+  const fresh = await restored.issue(2_000_000n, 600);
+  assert.notEqual(fresh.hash, hash);
+  const again = new SimulatedFiber(clock, 0n, restored.serialize());
+  assert.deepEqual(await again.invoice(fresh.hash), fresh);
+  assert.equal(
+    (await again.invoice(hash))?.encodedInvoice,
+    legacy.encodedInvoice,
+  );
+  assert.throws(
+    () =>
+      new SimulatedFiber(
+        clock,
+        0n,
+        JSON.stringify({
+          ...frame,
+          invoices: [legacy, legacy],
+        }),
+      ),
+    /Duplicate simulated invoice hash/,
+  );
+  assert.throws(
+    () =>
+      new SimulatedFiber(
+        clock,
+        0n,
+        JSON.stringify({
+          ...frame,
+          payments: [payer, payer],
+        }),
+      ),
+    /Duplicate simulated payer hash/,
+  );
+});
+
+test("worker HTTP diagnostics allow only a fixed operation, status, and known code", async () => {
+  const config = {
+    apiOrigin: "http://127.0.0.1:3262",
+    allowLoopbackSimulation: true,
+    token: "fixture-sensitive-authorization",
+    instanceId: lease.jobId,
+  };
+  const rejected = createWorkerHttp(config, async () =>
+    Response.json(
+      { error: { code: "coverage_busy", detail: config.token } },
+      { status: 409 },
+    ),
+  );
+  await assert.rejects(
+    rejected.observe(
+      {
+        ...lease,
+        action: "issue",
+        amountShannons: "2000000",
+        invoiceSeconds: 600,
+      },
+      {
+        kind: "ambiguous",
+        action: "issue",
+      },
+    ),
+    {
+      name: "Error",
+      message: "Observation could not be recorded (HTTP 409, coverage_busy)",
+    },
+  );
+  const untrusted = createWorkerHttp(config, async () =>
+    Response.json(
+      { error: { code: "fixture_sensitive_authorization" } },
+      { status: 401 },
+    ),
+  );
+  await assert.rejects(untrusted.heartbeat(), {
+    message: "Worker heartbeat unavailable (HTTP 401)",
+  });
+  const offline = createWorkerHttp(config, async () => {
+    throw new Error(config.token);
+  });
+  await assert.rejects(offline.claim(), {
+    message: "Worker API request unavailable (transport_error)",
+  });
 });

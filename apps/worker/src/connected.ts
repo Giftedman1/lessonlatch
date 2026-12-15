@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { open, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 import { SimulatedFiber, type FiberTransport } from "@lessonlatch/fiber";
-import { createWorkerHttp } from "./http";
+import { createWorkerHttp, WorkerHttpError } from "./http";
 import { runLeasedJob } from "./worker";
 
 const journal = ".env.simulator-state.local";
@@ -65,9 +65,15 @@ try {
       await api.heartbeat();
       const job = await api.claim();
       if (job) await runLeasedJob(job, api, fiber);
-    } catch {
+    } catch (error) {
+      const diagnostic =
+        error instanceof WorkerHttpError
+          ? error.message
+          : "unclassified_failure";
       console.error(
-        "Simulation worker request failed; waiting for a new lease.",
+        "Simulation worker request failed (" +
+          diagnostic +
+          "). Waiting for a new lease.",
       );
       if (once) {
         process.exitCode = 1;

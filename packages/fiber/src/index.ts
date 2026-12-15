@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { randomBytes } from "node:crypto";
 import { FiberFault, pudgeInvoiceAddressAmount } from "./invoice-address";
 export { FiberFault, pudgeInvoiceAddressAmount } from "./invoice-address";
 import type { MerchantObservation } from "@lessonlatch/domain";
@@ -289,16 +289,21 @@ export class SimulatedFiber implements FiberTransport {
     )
       throw new Error("Invalid simulator journal");
     this.#sequence = data.sequence;
-    for (const invoice of data.invoices)
-      this.#invoices.set(hash(invoice.hash), {
+    for (const invoice of data.invoices) {
+      const invoiceHash = hash(invoice.hash);
+      if (this.#invoices.has(invoiceHash))
+        throw new Error("Duplicate simulated invoice hash in journal");
+      this.#invoices.set(invoiceHash, {
         ...invoice,
         amount: BigInt(invoice.amount),
       });
-    for (const payment of data.payments)
-      this.#payments.set(hash(payment.hash), {
-        ...payment,
-        fee: BigInt(payment.fee),
-      });
+    }
+    for (const payment of data.payments) {
+      const paymentHash = hash(payment.hash);
+      if (this.#payments.has(paymentHash))
+        throw new Error("Duplicate simulated payer hash in journal");
+      this.#payments.set(paymentHash, { ...payment, fee: BigInt(payment.fee) });
+    }
   }
 
   serialize(): string {
@@ -323,11 +328,11 @@ export class SimulatedFiber implements FiberTransport {
     ) {
       throw new Error("Invalid simulation invoice");
     }
-    const hash =
-      "0x" +
-      createHash("sha256")
-        .update("lessonlatch-sim/" + ++this.#sequence)
-        .digest("hex");
+    const hash = "0x" + randomBytes(32).toString("hex");
+    if (this.#invoices.has(hash) || this.#payments.has(hash))
+      throw new Error("Duplicate generated simulated invoice hash");
+    // Keep the existing journal field for older readers. It is not used for identity.
+    this.#sequence++;
     const row: Invoice = {
       hash,
       amount,
