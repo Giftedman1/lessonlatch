@@ -118,6 +118,10 @@ begin
     then raise exception 'Budget increase failed'; end if;
   if public.market_authorize_budget(3000000,true)->>'error' is distinct from 'budget_rejected'
     then raise exception 'Budget decrease accepted'; end if;
+  if public.market_confirm(q,k,true)->>'error' is distinct from 'quote_stale'
+    then raise exception 'Pre-authorization quote was not invalidated'; end if;
+  q:=(public.market_quote((select authored from phase7e_fixture),(select paid from phase7e_fixture))->>'quoteId')::uuid;
+  update phase7e_quote set id=q;
   first_result:=public.market_confirm(q,k,true);
   if first_result->>'status' is distinct from 'pending' or
     public.market_confirm(q,k,true) is distinct from first_result or

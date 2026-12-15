@@ -1,4 +1,6 @@
 -- Separate sponsored Pudge admission. No program, worker, credentials or opt-in is seeded.
+alter table lessonlatch.quotes add column market_budget_authorized_at timestamptz;
+
 create table lessonlatch.market_worker_readiness (
   worker_id uuid primary key references lessonlatch.workers,
   observed_at timestamptz not null,
@@ -86,7 +88,8 @@ begin
   if not lessonlatch.market_throttle(learner,'budget',8) then return jsonb_build_object('error','rate_limited'); end if;
   insert into lessonlatch.budgets as b(learner_id,program_id,limit_shannons,authorized_at)
     values(learner,p.id,limit_shannons,clock_timestamp())
-  on conflict(learner_id,program_id) do update set limit_shannons=excluded.limit_shannons,authorized_at=excluded.authorized_at
+  on conflict(learner_id,program_id) do update set limit_shannons=excluded.limit_shannons,
+    authorized_at=case when excluded.limit_shannons>b.limit_shannons then excluded.authorized_at else b.authorized_at end
     where excluded.limit_shannons>=b.held+b.settled and excluded.limit_shannons>=b.limit_shannons;
   if not found then return jsonb_build_object('error','budget_rejected'); end if;
   return public.market_learning_budget();
@@ -106,7 +109,9 @@ begin
     then return jsonb_build_object('error','checkout_paused'); end if;
   begin
     id_quote:=lessonlatch.create_quote(learner,p.id,course,checkpoint);
-    select * into strict q from lessonlatch.quotes where id=id_quote;
+    update lessonlatch.quotes set market_budget_authorized_at=(
+      select b.authorized_at from lessonlatch.budgets b where b.program_id=p.id and b.learner_id=learner)
+    where id=id_quote returning * into strict q;
   exception when raise_exception then
     get stacked diagnostics code=message_text;
     if code='No unowned paid coverage' then return jsonb_build_object('error','already_owned'); end if;
@@ -174,6 +179,8 @@ begin
   select * into b from lessonlatch.budgets x where x.learner_id=learner and x.program_id=p.id for update;
   if b.learner_id is null or least(b.limit_shannons,50000000)-b.held-b.settled<required then
     return jsonb_build_object('error','budget_exceeded'); end if;
+  if q.market_budget_authorized_at is distinct from b.authorized_at
+    then return jsonb_build_object('error','quote_stale'); end if;
   if required>p.global_cap-p.global_held-p.global_settled or not lessonlatch.pudge_room(required)
     then return jsonb_build_object('error','global_limit'); end if;
   insert into lessonlatch.intents(quote_id,learner_id,program_id,course_id,idempotency_key)
