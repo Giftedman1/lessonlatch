@@ -49,3 +49,27 @@ test("confirmation and recovery reject malformed or repeated token inputs", () =
   ])
     assert.equal(authToken(value), false);
 });
+
+test("the production opt-in requires the approved project and excludes simulation", () => {
+  const project = "ngkowcpbshepxeyvoajs";
+  const production = {
+    LESSONLATCH_MARKETPLACE_PRODUCTION: "1",
+    LESSONLATCH_MARKETPLACE: "1",
+    LESSONLATCH_PUBLIC_AUTH: "1",
+    LESSONLATCH_PUBLIC_AUTH_PROJECT: project,
+    NEXT_PUBLIC_SUPABASE_URL: "https://" + project + ".supabase.co",
+    LESSONLATCH_SIMULATION_ENABLED: "0",
+  };
+  assert.equal(publicAuthEnabled(production), true);
+  for (const change of [
+    { LESSONLATCH_MARKETPLACE_PRODUCTION: undefined },
+    { LESSONLATCH_SIMULATION_ENABLED: "1" },
+    { LESSONLATCH_SANDBOX_PROJECT_REF: project },
+    { LESSONLATCH_MARKETPLACE: "0" },
+    { LESSONLATCH_HOSTED_READ_ONLY: "1" },
+    { LESSONLATCH_AUTH_EMAIL_WORKFLOWS: "1" },
+    { LESSONLATCH_PUBLIC_AUTH_PROJECT: "jrnwogugiyeofmuzmwtx" },
+    { NEXT_PUBLIC_SUPABASE_URL: "https://jrnwogugiyeofmuzmwtx.supabase.co" },
+  ])
+    assert.equal(publicAuthEnabled({ ...production, ...change }), false);
+});

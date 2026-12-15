@@ -1,3 +1,4 @@
+const productionProject = "ngkowcpbshepxeyvoajs";
 const acceptedProjects = new Set([
   "jrnwogugiyeofmuzmwtx",
   "ngkowcpbshepxeyvoajs",
@@ -16,15 +17,24 @@ export function validPublicAuthProject(
 }
 
 export function publicAuthEnabled(env = process.env) {
+  const production = env.LESSONLATCH_MARKETPLACE_PRODUCTION === "1";
+  const bound = production
+    ? env.LESSONLATCH_PUBLIC_AUTH_PROJECT === productionProject &&
+      env.NEXT_PUBLIC_SUPABASE_URL ===
+        "https://" + productionProject + ".supabase.co" &&
+      env.LESSONLATCH_MARKETPLACE === "1" &&
+      env.LESSONLATCH_SIMULATION_ENABLED === "0" &&
+      env.LESSONLATCH_AUTH_EMAIL_WORKFLOWS !== "1"
+    : validPublicAuthProject(
+        env.LESSONLATCH_PUBLIC_AUTH_PROJECT,
+        env.NEXT_PUBLIC_SUPABASE_URL,
+      );
   return (
+    bound &&
     env.LESSONLATCH_PUBLIC_AUTH === "1" &&
     env.LESSONLATCH_HOSTED_READ_ONLY !== "1" &&
     env.LESSONLATCH_SANDBOX_PROJECT_REF === undefined &&
-    !env.LESSONLATCH_DATABASE_URL &&
-    validPublicAuthProject(
-      env.LESSONLATCH_PUBLIC_AUTH_PROJECT,
-      env.NEXT_PUBLIC_SUPABASE_URL,
-    )
+    !env.LESSONLATCH_DATABASE_URL
   );
 }
 

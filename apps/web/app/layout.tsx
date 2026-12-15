@@ -93,6 +93,9 @@ export default async function Layout({
               <Link href="/how-it-works">How it works</Link>
               <Link href="/#educators">For educators</Link>
               <Link href="/#faq">FAQ</Link>
+              <Link href="/support">Support</Link>
+              <Link href="/support#terms">Terms</Link>
+              <Link href="/support#privacy">Privacy</Link>
             </nav>
             <span className="muted micro">
               Reference USD prices · CKB Testnet

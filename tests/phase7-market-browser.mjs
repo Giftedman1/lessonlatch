@@ -239,7 +239,7 @@ try {
     .sort())
     sql(await readFile("supabase/migrations/" + file, "utf8"));
   for (const file of (await readdir("supabase/proposed"))
-    .filter((f) => /^2026121200(?:1[6-9]|20)_/.test(f))
+    .filter((f) => /^2026121200(?:1[6-9]|2[0-2])_/.test(f))
     .sort())
     sql(await readFile("supabase/proposed/" + file, "utf8"));
   container("rest", "public.ecr.aws/supabase/postgrest:v16.5", 3000, {
@@ -579,6 +579,8 @@ try {
   );
   assert.equal((await fetch(app + appState.resource)).status, 404);
   assert.equal((await fetch(app + "/auth/recovery")).status, 404);
+  await nav("/support", "LessonLatch support");
+  await text("Automated email recovery is currently unavailable.");
   stage = "authored progress and inline budget";
   const learner = "phase7-progress@example.com";
   await signup(learner, false);

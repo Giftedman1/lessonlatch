@@ -25,6 +25,7 @@ if (
     "--routine-snapshot",
     "--restore-data",
     "--restore-application",
+    "--restore-transition",
   ].includes(mode)
 )
   throw Error("Specify an approved export or restore operation");
@@ -56,6 +57,12 @@ function run(command, args, options = {}) {
       ),
     );
     const lastStep = steps.at(-1)?.[1];
+    const dependency = diagnostic.match(
+      /(?:relation|function|type|column) (?:"?lessonlatch\.)?[a-z_][a-z_0-9.]*"?\s+(?:does not exist|is not available)/i,
+    )?.[0];
+    const fixtureFailure = diagnostic.match(
+      /ERROR:\s+(Restored sandbox data does not match preservation baseline|Simulator or payment role crossed its expected boundary|Migration armed or seeded privileged access|Anonymous private Storage access|Public catalogue unavailable|Fresh learner can see archived protected data|Public registration produced administrator access|Unarmed program accepted purchase quote|Verified administrator unavailable)/,
+    )?.[1];
     const sqlState = diagnostic.match(/ERROR:\s+([0-9A-Z]{5})\b/)?.[1];
     const restoreReason = [
       [
@@ -109,7 +116,9 @@ function run(command, args, options = {}) {
         (result.error?.code ?? result.status) +
         ")" +
         (lastStep ? " at " + lastStep : "") +
-        (sqlState ? " SQLSTATE " + sqlState : ""),
+        (sqlState ? " SQLSTATE " + sqlState : "") +
+        (dependency ? " " + dependency : "") +
+        (fixtureFailure ? " " + fixtureFailure : ""),
     );
     error.line = Number(
       diagnostic.match(/psql:[^:\r\n]+:(\d+): ERROR:/)?.[1] ?? 0,
@@ -389,7 +398,8 @@ async function restore() {
       throw Error("Invalid encrypted payload name");
     return dpapi("Unprotect", await readFile(join(target, name + ".dpapi")));
   };
-  const applicationOnly = mode === "--restore-application";
+  const combined = mode === "--restore-transition";
+  const applicationOnly = combined || mode === "--restore-application";
   let authPayloads;
   let manifest;
   if (applicationOnly) {
@@ -810,6 +820,201 @@ async function restore() {
   const restored = JSON.parse(psql(policySql));
   if (JSON.stringify(restored) !== JSON.stringify(manifest.baseline))
     throw Error("restored ledger or Auth totals differ");
+
+  if (combined) {
+    stage = "combined Storage policies, grants and cutover";
+    async function openSnapshot(name) {
+      if (!/^ll-market-backup-[a-f0-9]{8}-[a-f0-9]{3}$/.test(name ?? ""))
+        throw Error("Explicit encrypted snapshot directory required");
+      const dir = join(root, name);
+      const index = JSON.parse(
+        dpapi("Unprotect", await readFile(join(dir, "manifest.dpapi"))),
+      );
+      if (index.ref !== ref || !index.relationalSnapshot)
+        throw Error("Invalid component manifest");
+      return Promise.all(
+        index.records.map(async (record) => {
+          if (!/^table-\d{4}$/.test(record.name))
+            throw Error("Invalid snapshot record");
+          const sealed = await readFile(join(dir, record.name + ".dpapi"));
+          const data = dpapi("Unprotect", sealed);
+          if (
+            digest(sealed) !== record.encryptedSha256 ||
+            digest(data) !== record.sha256 ||
+            data.length !== record.bytes
+          )
+            throw Error("Restored metadata checksum differs");
+          return { record, data };
+        }),
+      );
+    }
+    for (const { record, data } of await openSnapshot(process.argv[5])) {
+      if (
+        record.schema !== "storage" ||
+        !["buckets", "objects"].includes(record.table)
+      )
+        throw Error("Unexpected Storage restore relation");
+      stage = "restoring Storage " + record.table;
+      const table = "storage." + record.table;
+      const columns = psql(
+        "select string_agg(quote_ident(attname),',' order by attnum) from pg_attribute" +
+          " where attrelid='" +
+          table +
+          "'::regclass and attnum>0 and not attisdropped and attgenerated='';",
+      )
+        .toString()
+        .trim();
+      psql(
+        "insert into " +
+          table +
+          "(" +
+          columns +
+          ") select " +
+          columns +
+          " from jsonb_populate_recordset(null::" +
+          table +
+          ",convert_from(decode('" +
+          data.toString("base64") +
+          "','base64'),'UTF8')::jsonb);",
+      );
+    }
+    const [savedRoutines] = await openSnapshot(process.argv[6]);
+    const routines = JSON.parse(savedRoutines.data);
+    for (const r of routines.filter((r) => r.schema === "public")) {
+      if (
+        !/^CREATE OR REPLACE FUNCTION public\.[a-z0-9_]+\(/i.test(
+          r.definition,
+        ) ||
+        !/^[a-z0-9_, ()\[\].]+$/i.test(r.args || " ")
+      )
+        throw Error("Unexpected public routine");
+      if (!/^[a-z0-9_]+$/.test(r.name))
+        throw Error("Unexpected routine identifier");
+      stage = "replaying public routine " + r.name;
+      const signature = "public." + r.name + "(" + r.args + ")";
+      psql(
+        "set check_function_bodies=false;\n" +
+          r.definition +
+          ";\nrevoke execute on function " +
+          signature +
+          " from public,anon,authenticated,service_role;",
+      );
+      for (const grant of r.acl ?? []) {
+        const match = /^(anon|authenticated|service_role)=X\/(?=[a-z_]+$)/.exec(
+          grant,
+        );
+        if (match)
+          psql(
+            "grant execute on function " + signature + " to " + match[1] + ";",
+          );
+      }
+    }
+    stage = "restoring Storage access rules";
+    const storageMigration = await readFile(
+      "supabase/migrations/202612110003_account_and_storage.sql",
+      "utf8",
+    );
+    const storagePolicy =
+      /(create policy lessonlatch_paid_asset_reads[^;]+;)/.exec(
+        storageMigration,
+      )?.[1];
+    if (!storagePolicy)
+      throw Error("Missing approved Storage policy definition");
+    if (
+      psql(
+        "select to_regprocedure('public.can_read_lesson_asset(text,text)') is not null;",
+      )
+        .toString()
+        .trim() !== "t"
+    ) {
+      const helper =
+        /create function public\.can_read_lesson_asset\([\s\S]+?\$\$;/.exec(
+          storageMigration,
+        )?.[0];
+      if (!helper) throw Error("Missing approved Storage access helper");
+      psql(
+        helper +
+          "; revoke execute on function public.can_read_lesson_asset(text,text) from public,anon;" +
+          "grant execute on function public.can_read_lesson_asset(text,text) to authenticated;",
+      );
+    }
+    psql(
+      "alter table storage.objects enable row level security; grant usage on schema storage to authenticated,anon; " +
+        "grant select on storage.objects to authenticated,anon; drop policy if exists lessonlatch_paid_asset_reads on storage.objects;" +
+        storagePolicy,
+    );
+    psql(
+      "do $$ begin" +
+        " if not exists(select from pg_roles where rolname='lessonlatch_app') then" +
+        " create role lessonlatch_app nologin nosuperuser nocreatedb nocreaterole noreplication nobypassrls;" +
+        " end if; end $$;",
+    );
+    psql(
+      "revoke execute on all functions in schema lessonlatch from public, anon, authenticated;",
+    );
+    const base = {
+      "202612120009_pudge_review_evidence_binding.sql": "",
+      "202612120010_pudge_write_ahead_identity.sql":
+        "lessonlatch.pudge_issue_identities",
+      "202612120011_independent_pudge_acceptance.sql":
+        "lessonlatch.pudge_exposure",
+    };
+    for (const [file, marker] of Object.entries(base)) {
+      stage = "replaying required sandbox predecessor " + file;
+      if (
+        file.startsWith("202612120009") ||
+        psql("select to_regclass('" + marker + "') is not null;")
+          .toString()
+          .trim() !== "t"
+      )
+        psql(
+          "begin;\n" +
+            (await readFile("supabase/migrations/" + file, "utf8")) +
+            "\ncommit;",
+        );
+    }
+    for (const file of [
+      "202612120016_public_identity.sql",
+      "202612120017_marketplace_catalogue.sql",
+      "202612120018_marketplace_publication.sql",
+      "202612120019_lesson_progress.sql",
+      "202612120020_sponsored_checkout.sql",
+      "202612120021_market_worker.sql",
+      "202612120022_market_gateway_roles.sql",
+    ]) {
+      stage = "replaying " + file;
+      psql(
+        "begin;\n" +
+          (await readFile("supabase/proposed/" + file, "utf8")) +
+          "\ncommit;",
+      );
+    }
+    stage = "combined transition authorization tests";
+    const evidence = psql(
+      await readFile(
+        "tests/database/phase7-transition-restore.test.sql",
+        "utf8",
+      ),
+    )
+      .toString()
+      .trim();
+    if (!evidence.includes("combined_transition_verified"))
+      throw Error("Transition authorization verification missing");
+    if (
+      JSON.stringify(JSON.parse(psql(policySql))) !==
+      JSON.stringify(manifest.baseline)
+    )
+      throw Error(
+        "Fixture rollback changed original identity or financial counts",
+      );
+    console.log(
+      JSON.stringify({
+        combinedTransitionVerified: true,
+        externalNetwork: false,
+        retainedHistory: true,
+      }),
+    );
+  }
 
   stage = "private asset restoration and checksum comparison";
   let restoredObjects = 0;
