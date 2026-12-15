@@ -61,6 +61,7 @@ test("budget save errors retain a safe return course", () => {
     "/courses/churn?next=//example.com",
     "https://example.com",
     "/courses/../account",
+    "/courses/fiber-micropayments\r\n",
   ]) {
     assert.equal(budgetReturnCourse(unsafe), undefined);
   }

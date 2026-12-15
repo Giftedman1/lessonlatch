@@ -26,7 +26,9 @@ export function budgetPresetAmounts(minimum: bigint, maximum: bigint) {
 }
 
 export function budgetReturnCourse(value: unknown) {
-  return typeof value === "string" && /^\/courses\/[a-z0-9-]+$/.test(value)
+  return typeof value === "string" &&
+    value === value.trim() &&
+    /^\/courses\/[a-z0-9-]+$/.test(value)
     ? value
     : undefined;
 }
