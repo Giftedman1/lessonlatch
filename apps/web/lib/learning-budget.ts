@@ -2,7 +2,7 @@ import { shannons } from "@lessonlatch/validation";
 
 const shannonsPerCkb = 100_000_000n;
 
-export function learningBudgetShannons(value: FormDataEntryValue | null) {
+export function learningBudgetShannons(value: unknown) {
   if (typeof value !== "string") return null;
   const decimal = value.trim();
   if (!/^(?:[0-9]{1,11}(?:\.[0-9]{1,8})?|\.[0-9]{1,8})$/.test(decimal))
@@ -25,9 +25,7 @@ export function budgetPresetAmounts(minimum: bigint, maximum: bigint) {
     .map(({ label }) => label);
 }
 
-export function budgetReturnCourse(
-  value: FormDataEntryValue | null | undefined,
-) {
+export function budgetReturnCourse(value: unknown) {
   return typeof value === "string" && /^\/courses\/[a-z0-9-]+$/.test(value)
     ? value
     : undefined;

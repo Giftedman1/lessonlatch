@@ -17,7 +17,7 @@ test("decimal CKB uses exact shannons including fee increments and the bigint bo
     [" 12.34567891 ", "1234567891"],
     ["0", "0"],
     ["92233720368.54775807", "9223372036854775807"],
-  ]) {
+  ] as const) {
     assert.equal(learningBudgetShannons(input), expected);
     assert.equal(learningBudgetShannons(ckbDecimal(expected)), expected);
   }
