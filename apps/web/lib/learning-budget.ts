@@ -16,6 +16,15 @@ export function learningBudgetShannons(value: unknown) {
   return parsed.success ? parsed.data : null;
 }
 
+export function submittedLearningBudget(form: FormData) {
+  if (form.has("limitCkb")) return learningBudgetShannons(form.get("limitCkb"));
+  const legacy = form.get("limit");
+  if (typeof legacy !== "string" || !/^(0|[1-9][0-9]{0,18})$/.test(legacy))
+    return null;
+  const parsed = shannons.safeParse(legacy);
+  return parsed.success ? parsed.data : null;
+}
+
 export function budgetPresetAmounts(minimum: bigint, maximum: bigint) {
   return [
     { label: "0.15", shannons: 15_000_000n },

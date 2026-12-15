@@ -5,6 +5,7 @@ import {
   budgetPresetAmounts,
   budgetReturnCourse,
   learningBudgetShannons,
+  submittedLearningBudget,
 } from "../apps/web/lib/learning-budget";
 import { ckbDecimal } from "../apps/web/lib/money";
 
@@ -66,4 +67,16 @@ test("budget save errors retain a safe return course", () => {
     assert.equal(budgetReturnCourse(unsafe), undefined);
   }
   assert.equal(budgetAccountHref(undefined), "/account#budget");
+});
+
+test("legacy budget callers retain shannons with validation and no fallback from invalid decimal input", () => {
+  const form = new FormData();
+  form.set("limit", "invalid");
+  assert.equal(submittedLearningBudget(form), null);
+  form.set("limit", "15000000");
+  assert.equal(submittedLearningBudget(form), "15000000");
+  form.set("limitCkb", "0.000000001");
+  assert.equal(submittedLearningBudget(form), null);
+  form.set("limitCkb", "0.30");
+  assert.equal(submittedLearningBudget(form), "30000000");
 });

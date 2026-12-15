@@ -3,14 +3,13 @@
 import { checkoutSandbox } from "@lessonlatch/database/checkout-sandbox";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { shannons } from "@lessonlatch/validation";
 import { simulationQuery } from "@lessonlatch/database/connection";
 import { accountWritesEnabled } from "../../lib/config";
 import { sandboxMember } from "../../lib/simulation";
 import {
   budgetAccountHref,
   budgetReturnCourse,
-  learningBudgetShannons,
+  submittedLearningBudget,
 } from "../../lib/learning-budget";
 import { serverSupabase } from "../../lib/supabase";
 import { readCatalog } from "../../lib/catalog";
@@ -34,12 +33,7 @@ export async function authorizeBudget(form: FormData) {
   const accountWritable = accountWritesEnabled();
   if (!accountWritable && checkoutSandbox().mode !== "sandbox")
     redirect(budgetAccountHref(next, "closed"));
-  const legacyLimit = form.has("limitCkb")
-    ? undefined
-    : shannons.safeParse(form.get("limit"));
-  const limit = legacyLimit?.success
-    ? legacyLimit.data
-    : learningBudgetShannons(form.get("limitCkb"));
+  const limit = submittedLearningBudget(form);
   if (form.get("authorized") !== "yes" || limit === null)
     redirect(budgetAccountHref(next, "invalid"));
   const client = await serverSupabase();
