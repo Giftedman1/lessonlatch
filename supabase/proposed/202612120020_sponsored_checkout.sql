@@ -204,7 +204,10 @@ create function public.market_checkout_available(course uuid) returns boolean
 language sql stable security definer set search_path='' as $$
   select lessonlatch.market_offer(auth.uid(),course) and exists(
     select from lessonlatch.market_control m join lessonlatch.programs p on p.id=m.program_id
-    where m.payment_open and p.checkout_enabled and p.id=(lessonlatch.market_program()).id)
+    where m.payment_open and p.checkout_enabled and p.id=(lessonlatch.market_program()).id
+      and exists(select from lessonlatch.market_worker_readiness r join lessonlatch.workers w on w.id=r.worker_id
+        where w.program_id=p.id and w.enabled and r.observed_at between now()-interval '15 seconds' and now()
+          and r.local_shannons>p.global_held+p.liquidity_floor))
 $$;
 
 revoke execute on function lessonlatch.market_throttle(uuid,text,int),lessonlatch.market_program(),

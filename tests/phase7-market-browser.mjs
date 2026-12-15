@@ -614,6 +614,15 @@ try {
         'fixture-payer','fixture-merchant','fixture-channel');
     update lessonlatch.market_control set payment_open=true,program_id=(select id from lessonlatch.programs where name='Marketplace sponsored Pudge');
   `);
+  await nav(
+    "/courses/browser-writing",
+    "Sponsored Testnet checkout is currently unavailable.",
+  );
+  sql(`
+    insert into lessonlatch.workers(id,program_id,enabled)
+      select 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',program_id,true from lessonlatch.market_control;
+    insert into lessonlatch.market_worker_readiness values('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',clock_timestamp(),10000000000);
+  `);
   await nav("/courses/browser-writing", "Buy checkpoint");
   await button("Buy checkpoint");
   await text("Authorize a learning budget");
