@@ -153,6 +153,8 @@ test("connected worker and two authenticated private gateways recover a lost inv
         role,
         worker,
         channel,
+        outpoint,
+        peer: role === "payer" ? merchant : payer,
         identity,
         merchant,
         call,
@@ -307,6 +309,66 @@ test("connected worker and two authenticated private gateways recover a lost inv
             s.closeAllConnections();
           }),
       ),
+    );
+  }
+});
+
+test("market gateway rejects a wrong outpoint or peer before checking a permit", async () => {
+  const identity = "02" + "a".repeat(64);
+  const peer = "03" + "b".repeat(64);
+  const channel = "0x" + "1".repeat(64);
+  const outpoint = "0x" + "2".repeat(72);
+  for (const changed of [
+    { channel_outpoint: "0x" + "3".repeat(72) },
+    { pubkey: "02" + "c".repeat(64) },
+  ]) {
+    const route = marketGatewayRoute({
+      role: "payer",
+      identity,
+      peer,
+      merchant: peer,
+      channel,
+      outpoint,
+      async consume() {
+        assert.fail("Permit was reached");
+      },
+      async call({ method }) {
+        if (method === "node_info")
+          return {
+            jsonrpc: "2.0",
+            id: 1,
+            result: {
+              pubkey: identity,
+              chain_hash: genesis,
+              version: "0.10.1",
+            },
+          };
+        if (method === "list_channels")
+          return {
+            jsonrpc: "2.0",
+            id: 1,
+            result: {
+              channels: [
+                {
+                  channel_id: channel,
+                  channel_outpoint: outpoint,
+                  pubkey: peer,
+                  state: { state_name: "ChannelReady" },
+                  is_public: false,
+                  enabled: true,
+                  funding_udt_type_script: null,
+                  pending_tlcs: [],
+                  ...changed,
+                },
+              ],
+            },
+          };
+        assert.fail("Gateway forwarded an operation on the wrong route");
+      },
+    });
+    await assert.rejects(
+      route("/market/execute", {}),
+      /Fiber channel binding unavailable/,
     );
   }
 });

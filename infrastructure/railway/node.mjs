@@ -54,12 +54,17 @@ function start() {
     const worker = process.env.LESSONLATCH_MARKET_WORKER_ID ?? "";
     const channel = process.env.LESSONLATCH_CLOUD_CHANNEL ?? "";
     const merchant = process.env.LESSONLATCH_CLOUD_MERCHANT_IDENTITY ?? "";
+    const payer = process.env.LESSONLATCH_CLOUD_PAYER_IDENTITY ?? "";
+    const outpoint = process.env.LESSONLATCH_CLOUD_OUTPOINT ?? "";
     if (
       process.env.LESSONLATCH_MARKET_EXECUTE !== "1" ||
       !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(worker) ||
       !/^0x[0-9a-f]{64}$/.test(channel) ||
       !/^0[23][0-9a-f]{64}$/.test(merchant) ||
-      (role === "merchant") !== (merchant === identity)
+      !/^0[23][0-9a-f]{64}$/.test(payer) ||
+      !/^0x[0-9a-f]{72}$/.test(outpoint) ||
+      payer === merchant ||
+      identity !== (role === "merchant" ? merchant : payer)
     )
       throw Error("market node binding");
     database = marketCloudDatabase(process.env, role);
@@ -67,6 +72,8 @@ function start() {
       role,
       worker,
       channel,
+      outpoint,
+      peer: role === "payer" ? merchant : payer,
       identity,
       merchant,
       call,

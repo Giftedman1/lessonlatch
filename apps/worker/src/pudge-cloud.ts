@@ -191,6 +191,12 @@ export function cloudObservation(env: NodeJS.ProcessEnv, request = fetch) {
             signal: AbortSignal.timeout(4000),
           }).catch(() => null);
           if (!response?.ok) throw new FiberFault("cloud_rpc_unavailable");
+          const pending = (await rpc(role, "list_channels", {
+            only_pending: true,
+          })) as Record<string, unknown>;
+          if (!Array.isArray(pending.channels) || pending.channels.length !== 0)
+            throw new FiberFault("channel_shape");
+          if (binding.channel) return;
           const node = (await rpc(role, "node_info", {})) as Record<
             string,
             unknown
@@ -202,22 +208,18 @@ export function cloudObservation(env: NodeJS.ProcessEnv, request = fetch) {
               (role === "payer" ? payerIdentity : merchantIdentity)
           )
             throw new FiberFault("channel_identity");
-          const pending = (await rpc(role, "list_channels", {
-            only_pending: true,
-          })) as Record<string, unknown>;
           const channels = (await rpc(role, "list_channels", {})) as Record<
             string,
             unknown
           >;
           if (
             !Array.isArray(channels.channels) ||
-            channels.channels.length !== 0 ||
-            !Array.isArray(pending.channels) ||
-            pending.channels.length !== 0
+            channels.channels.length !== 0
           )
             throw new FiberFault("channel_shape");
         }),
       );
+      if (binding.channel) await inspectPudge(rpc, true, binding);
     },
   };
 }

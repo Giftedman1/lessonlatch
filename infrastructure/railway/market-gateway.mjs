@@ -6,6 +6,8 @@ export function marketGatewayRoute({
   role,
   worker,
   channel,
+  outpoint,
+  peer,
   identity,
   merchant,
   call,
@@ -35,6 +37,8 @@ export function marketGatewayRoute({
       !Array.isArray(channels) ||
       channels.length !== 1 ||
       channels[0]?.channel_id !== channel ||
+      channels[0].channel_outpoint !== outpoint ||
+      channels[0].pubkey !== peer ||
       channels[0].state?.state_name !== "ChannelReady" ||
       channels[0].is_public !== false ||
       channels[0].enabled !== true ||

@@ -76,6 +76,76 @@ test("cloud readiness checks both identities and fails on channel state or unava
   );
 });
 
+test("bound observer verifies a drained private route without payment authority", async () => {
+  const channel = "0x" + "1".repeat(64);
+  const outpoint = "0x" + "2".repeat(72);
+  let pendingProposal = false;
+  let payerChannelOverride: Record<string, unknown> = {};
+  const mock: typeof fetch = async (url, init) => {
+    const target = new URL(String(url));
+    if (target.pathname === "/health") return Response.json({ ready: true });
+    assert.equal(target.pathname, "/rpc");
+    const isPayer = target.hostname === "lessonlatch-payer.railway.internal";
+    const { method, params } = JSON.parse(String(init?.body));
+    const respond = (result: object) =>
+      Response.json({ jsonrpc: "2.0", id: 1, result });
+    if (method === "node_info")
+      return respond({
+        version: "0.10.1",
+        chain_hash: pudge.genesis,
+        pubkey: isPayer ? payer : merchant,
+      });
+    assert.equal(method, "list_channels");
+    return respond({
+      channels: params[0]?.only_pending
+        ? pendingProposal
+          ? [{}]
+          : []
+        : [
+            {
+              channel_id: channel,
+              channel_outpoint: outpoint,
+              pubkey: isPayer ? merchant : payer,
+              enabled: true,
+              is_public: false,
+              funding_udt_type_script: null,
+              state: { state_name: "ChannelReady" },
+              pending_tlcs: [],
+              offered_tlc_balance: "0x0",
+              received_tlc_balance: "0x0",
+              local_balance: isPayer ? "0x3b9aca00" : "0x0",
+              remote_balance: isPayer ? "0x0" : "0x3b9aca00",
+              ...(isPayer ? payerChannelOverride : {}),
+            },
+          ],
+    });
+  };
+  assert.throws(() =>
+    cloudObservation({ ...env, LESSONLATCH_CLOUD_CHANNEL: channel }, mock),
+  );
+  const observer = cloudObservation(
+    {
+      ...env,
+      LESSONLATCH_CLOUD_CHANNEL: channel,
+      LESSONLATCH_CLOUD_OUTPOINT: outpoint,
+    },
+    mock,
+  );
+  await observer.probe();
+  await assert.rejects(observer.rpc("payer", "send_payment", {}));
+  pendingProposal = true;
+  await assert.rejects(observer.probe());
+  pendingProposal = false;
+  for (const change of [
+    { pending_tlcs: [{}] },
+    { channel_outpoint: "0x" + "3".repeat(72) },
+    { remote_balance: "0x1" },
+  ]) {
+    payerChannelOverride = change;
+    await assert.rejects(observer.probe());
+  }
+});
+
 test("bound cloud reconciliation never issues permits or replays a mutation after uncertain issuance", async () => {
   const channel = "0x" + "1".repeat(64);
   const outpoint = "0x" + "2".repeat(72);
