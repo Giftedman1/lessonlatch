@@ -353,6 +353,7 @@ export function pudgeWriteAhead(
   prepare: WriteAheadIssue["prepare"],
   privateRpc?: (body: Buffer) => Promise<unknown>,
   binding = legacyPudgeRoute,
+  encodeIssue = merchantIssueBody,
 ): WriteAheadIssue {
   return {
     prepare,
@@ -372,7 +373,7 @@ export function pudgeWriteAhead(
         if (snapshot.payerLocal < 500_000_000n + BigInt(amount) + 1000n)
           throw new FiberFault("channel_liquidity");
         if (!allowIssue(expectedHash)) throw new FiberFault("permit_window");
-        const body = merchantIssueBody(amount, preimage);
+        const body = encodeIssue(amount, preimage);
         preimage.fill(0);
         try {
           const raw = await (

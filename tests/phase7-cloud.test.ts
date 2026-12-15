@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { cloudObservation } from "../apps/worker/src/pudge-cloud";
 import { pudge } from "../apps/worker/src/pudge";
+import { runMarketCloudJob } from "../apps/worker/src/market-cloud-job";
+import { hashPreimage } from "../apps/worker/src/pudge-private-rpc";
+import type { WorkerApi } from "../apps/worker/src/worker";
 
 const payer = "02" + "a".repeat(64);
 const merchant = "03" + "b".repeat(64);
@@ -152,4 +155,118 @@ test("bound cloud reconciliation never issues permits or replays a mutation afte
       ["node_info", "list_channels", "get_invoice"].includes(method),
     ),
   );
+});
+
+test("market cloud job persists identity before a fenced attempt and recovery cannot repeat it", async () => {
+  const channel = "0x" + "1".repeat(64);
+  const outpoint = "0x" + "2".repeat(72);
+  const binding = {
+    ...pudge,
+    payerIdentity: payer,
+    merchantIdentity: merchant,
+    channel,
+    outpoint,
+    amounts: [],
+    directory: "",
+    compose: [],
+  };
+  const calls: string[] = [];
+  let durable: string | undefined;
+  const reports: Parameters<WorkerApi["observe"]>[1][] = [];
+  const job = {
+    action: "issue" as const,
+    jobId: "a0000000-0000-4000-8000-000000000001",
+    attemptId: "a0000000-0000-4000-8000-000000000001",
+    generation: "1",
+    expiresAt: new Date(Date.now() + 25_000).toISOString(),
+    amountShannons: "2000000",
+    invoiceSeconds: 600,
+  };
+  const api: WorkerApi = {
+    async authorize(lease) {
+      calls.push("permit");
+      assert.ok(durable);
+      return {
+        jobId: lease.jobId,
+        attemptId: lease.attemptId,
+        generation: lease.generation,
+        action: lease.action,
+        executeBy: lease.expiresAt,
+      };
+    },
+    async observe(_lease, report) {
+      reports.push(report);
+    },
+  };
+  const deps: Parameters<typeof runMarketCloudJob>[1] = {
+    binding,
+    api,
+    async prepare(_lease, hash) {
+      calls.push("persist");
+      durable = hash;
+      return true;
+    },
+    async read(role, method) {
+      if (method === "node_info")
+        return {
+          version: "0.10.1",
+          pubkey: role === "payer" ? payer : merchant,
+          chain_hash: pudge.genesis,
+        };
+      if (method === "list_channels")
+        return {
+          channels: [
+            {
+              channel_id: channel,
+              channel_outpoint: outpoint,
+              pubkey: role === "payer" ? merchant : payer,
+              enabled: true,
+              is_public: false,
+              funding_udt_type_script: null,
+              state: { state_name: "ChannelReady" },
+              pending_tlcs: [],
+              offered_tlc_balance: "0x0",
+              received_tlc_balance: "0x0",
+              local_balance: role === "payer" ? "0x3b9aca00" : "0x0",
+              remote_balance: role === "payer" ? "0x0" : "0x3b9aca00",
+            },
+          ],
+        };
+      assert.equal(method, "get_invoice");
+      calls.push("lookup");
+      throw Error("Simulated ambiguous lookup");
+    },
+    gateway: {
+      async issue(payload, context) {
+        assert.equal(context.hash, durable);
+        const request = JSON.parse(payload.toString());
+        assert.equal(request.params[0].amount, "0x1e8480");
+        assert.equal(
+          hashPreimage(
+            Buffer.from(request.params[0].payment_preimage.slice(2), "hex"),
+          ),
+          durable,
+        );
+        calls.push("issue");
+        throw Error("Simulated timeout");
+      },
+      async dryRun() {
+        assert.fail("Unexpected dry run");
+      },
+      async send() {
+        assert.fail("Unexpected send");
+      },
+    },
+  };
+  await assert.rejects(runMarketCloudJob(job, { ...deps, gateway: undefined }));
+  await runMarketCloudJob(job, deps);
+  await runMarketCloudJob(
+    { ...job, action: "recover_issue", generation: "2", paymentHash: durable },
+    { ...deps, gateway: undefined },
+  );
+  assert.deepEqual(calls, ["persist", "permit", "issue", "lookup"]);
+  assert.deepEqual(reports, [
+    { kind: "ambiguous", action: "issue" },
+    { kind: "ambiguous", action: "recover_issue" },
+  ]);
 });

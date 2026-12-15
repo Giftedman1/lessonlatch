@@ -29,6 +29,11 @@ try {
     [IO.File]::ReadAllText($f.FullName) | & $d exec -i $pg psql -X -q -1 -v ON_ERROR_STOP=1 -U supabase_admin -d postgres
     if($LASTEXITCODE -ne 0){throw "$($f.Name) failed"}
   }
+  foreach($f in @(Get-Item supabase/proposed/202612120021_market_worker.sql,tests/database/phase7-market-worker.test.sql)) {
+    "Running $($f.Name)"
+    [IO.File]::ReadAllText($f.FullName) | & $d exec -i $pg psql -X -q -1 -v ON_ERROR_STOP=1 -U supabase_admin -d postgres
+    if($LASTEXITCODE -ne 0){throw "$($f.Name) failed"}
+  }
   node tests/phase7-global-cap.mjs $d $pg
   if($LASTEXITCODE -ne 0){throw "Concurrent global-cap fixture failed"}
   'Disposable DB permissions passed'

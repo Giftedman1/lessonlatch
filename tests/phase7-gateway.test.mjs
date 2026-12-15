@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { createMarketMutation } from "../infrastructure/railway/market-mutation.mjs";
 import assert from "node:assert/strict";
 import { once } from "node:events";
 import test from "node:test";
@@ -83,4 +85,143 @@ test("gateway rejects unauthenticated and administrative requests before reachin
     server.close();
     await once(server, "close");
   }
+});
+
+test("market private gateway consumes a fenced invocation before forwarding, even when the response is lost", async () => {
+  const instant = Date.parse("2026-12-15T13:00:00Z");
+  const stable = "00000000-0000-4000-8000-000000000001";
+  const worker = "00000000-0000-4000-8000-000000000002";
+  const instance = "00000000-0000-4000-8000-000000000003";
+  const preimage = Buffer.alloc(32, 0x4b);
+  const paymentHash =
+    "0x" + createHash("sha256").update(preimage).digest("hex");
+  const payload = (amount = "0x1e8480") =>
+    Buffer.from(
+      JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "new_invoice",
+        params: [
+          {
+            amount,
+            currency: "Fibt",
+            expiry: "0x258",
+            hash_algorithm: "sha256",
+            payment_preimage: "0x" + preimage.toString("hex"),
+          },
+        ],
+      }),
+    );
+  const job = {
+    jobId: stable,
+    attemptId: stable,
+    generation: "2",
+    action: "issue",
+    amountShannons: "2000000",
+    invoiceSeconds: 600,
+    expiresAt: new Date(instant + 25000).toISOString(),
+  };
+  const permit = { ...job, executeBy: new Date(instant + 5000).toISOString() };
+  let consumed = false;
+  const order = [];
+  const options = {
+    role: "merchant",
+    async consume(ref) {
+      order.push("consume");
+      assert.equal(ref.hash, paymentHash);
+      assert.equal(ref.principal, "2000000");
+      if (consumed) return false;
+      consumed = true;
+      return true;
+    },
+    async call(request) {
+      order.push("fiber");
+      assert.equal(request.method, "new_invoice");
+      throw Error("Fixture RPC timeout");
+    },
+    now: () => instant,
+  };
+  const input = { worker, instance, job, permit, paymentHash };
+  const first = createMarketMutation(options);
+  await assert.rejects(
+    first({ ...input, payload: payload("0x1e8481") }),
+    /Invalid issue request/,
+  );
+  await assert.rejects(
+    first({
+      ...input,
+      permit: { ...permit, generation: "1" },
+      payload: payload(),
+    }),
+    /authorization unavailable/,
+  );
+  const bytes = payload();
+  await assert.rejects(
+    first({ ...input, payload: bytes }),
+    /Fixture RPC timeout/,
+  );
+  assert.ok(bytes.every((byte) => byte === 0));
+  await assert.rejects(
+    createMarketMutation(options)({ ...input, payload: payload() }),
+    /authorization unavailable/,
+  );
+  assert.deepEqual(order, ["consume", "fiber", "consume"]);
+});
+
+test("payer gateway binds the encoded invoice and exact fee before consuming the send grant", async () => {
+  const instant = Date.parse("2026-12-15T13:00:00Z");
+  const id = "00000000-0000-4000-8000-000000000004";
+  const hash = "0x" + "a".repeat(64);
+  const invoice = "fibt-test-double-invoice";
+  const job = {
+    jobId: id,
+    attemptId: id,
+    generation: "4",
+    action: "send",
+    amountShannons: "2000000",
+    paymentHash: hash,
+    feeCapShannons: "1000",
+    expiresAt: new Date(instant + 25000).toISOString(),
+  };
+  const permit = { ...job, executeBy: new Date(instant + 5000).toISOString() };
+  const base = { worker: id, instance: id, job, permit, paymentHash: hash };
+  const called = [];
+  const gateway = createMarketMutation({
+    role: "payer",
+    now: () => instant,
+    async inspectInvoice(value) {
+      called.push("inspect");
+      return {
+        hash: value === invoice ? hash : "0x" + "b".repeat(64),
+        amount: 2000000n,
+        currency: "Fibt",
+        nativeCkb: true,
+        hashAlgorithm: "sha256",
+        expiresAt: instant + 10000,
+      };
+    },
+    async consume(value) {
+      called.push("consume");
+      assert.equal(value.feeCap, "1000");
+      return true;
+    },
+    async call(request) {
+      called.push("send");
+      return request.params[0].invoice === invoice;
+    },
+  });
+  const payload = { invoice, max_fee_amount: "0x3e8", dry_run: false };
+  await assert.rejects(
+    gateway({ ...base, payload: { ...payload, max_fee_amount: "0x3e9" } }),
+    /Invalid fee/,
+  );
+  await assert.rejects(
+    gateway({
+      ...base,
+      payload: { ...payload, invoice: "fibt-different-invoice" },
+    }),
+    /Invalid encoded invoice/,
+  );
+  assert.equal(await gateway({ ...base, payload }), true);
+  assert.deepEqual(called, ["inspect", "inspect", "consume", "send"]);
 });

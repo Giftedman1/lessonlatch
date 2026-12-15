@@ -624,8 +624,28 @@ try {
     insert into lessonlatch.market_worker_readiness values('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',clock_timestamp(),10000000000);
   `);
   await nav("/courses/browser-writing", "Buy checkpoint");
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: 390,
+    height: 800,
+    deviceScaleFactor: 1,
+    mobile: true,
+  });
   await button("Buy checkpoint");
   await text("Authorize a learning budget");
+  assert.equal(
+    await js(() => {
+      const dialog = document.querySelector("dialog[open]");
+      if (!dialog) return false;
+      const bounds = dialog.getBoundingClientRect();
+      return (
+        bounds.left >= 0 &&
+        bounds.right <= window.innerWidth &&
+        dialog.scrollWidth <= dialog.clientWidth
+      );
+    }),
+    true,
+    "Inline budget dialog fits at 390 px",
+  );
   const disabled = (label) =>
     js(
       (label) =>

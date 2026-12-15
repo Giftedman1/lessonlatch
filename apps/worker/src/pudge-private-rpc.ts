@@ -27,6 +27,20 @@ export function hashPreimage(preimage: Buffer) {
 export function merchantIssueBody(amount: string, preimage: Buffer) {
   if (!/^(3000000|9000000|12000000)$/.test(amount) || preimage.length !== 32)
     throw new FiberFault("issue_terms");
+  return encodeMerchantIssueBody(amount, preimage);
+}
+
+export function marketMerchantIssueBody(amount: string, preimage: Buffer) {
+  if (
+    !/^[1-9][0-9]{0,7}$/.test(amount) ||
+    BigInt(amount) > 50000000n ||
+    preimage.length !== 32
+  )
+    throw new FiberFault("issue_terms");
+  return encodeMerchantIssueBody(amount, preimage);
+}
+
+function encodeMerchantIssueBody(amount: string, preimage: Buffer) {
   const head = Buffer.from(
     '{"jsonrpc":"2.0","id":1,"method":"new_invoice","params":[{"currency":"Fibt","amount":"0x' +
       BigInt(amount).toString(16) +
