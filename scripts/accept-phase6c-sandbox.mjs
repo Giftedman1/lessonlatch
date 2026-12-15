@@ -10,6 +10,7 @@ import { createServerClient } from "@supabase/ssr";
 import { checkoutSandbox } from "../packages/database/src/checkout-sandbox.ts";
 
 const ref = process.argv[2];
+const verifyRetained = process.argv.includes("--verify-retained");
 assert.match(ref ?? "", /^[a-z0-9]{20}$/);
 const setup = parseEnv(readFileSync(".env.phase6c-sandbox.local", "utf8"));
 const people = parseEnv(
@@ -32,7 +33,7 @@ const env = {
   LESSONLATCH_HOSTED_COURSE_RELEASE: "1",
   LESSONLATCH_FIBER_RELEASE_SEAL:
     "9c2fcb333abfb1e52a6033b9e33196b6fa997bcfc39d21cc644bc3ec1c88521b",
-  LESSONLATCH_SIMULATION_ENABLED: "1",
+  LESSONLATCH_SIMULATION_ENABLED: verifyRetained ? "0" : "1",
   LESSONLATCH_PUDGE_ADMISSION: "0",
   LESSONLATCH_PUDGE_EXECUTE: "0",
   LESSONLATCH_PUDGE_WORKER_TOKEN: "",
@@ -91,6 +92,8 @@ async function login(label) {
 }
 
 async function http(user, path, status, { body, key } = {}) {
+  if (verifyRetained && body !== undefined)
+    throw Error("Retained verification allows only GET requests to the app");
   const r = await fetch(base + path, {
     method: body === undefined ? "GET" : "POST",
     redirect: "manual",
@@ -227,7 +230,7 @@ async function purchase(user, outsider, course, kind, cents, credit) {
     const status = await (
       await http(user, orderPath + "/" + a.purchaseId, 200)
     ).json();
-    if (status.status === "fulfilled") {
+    if (status.status === "fulfilled" && status.feeState === "final") {
       assert.equal(status.mode, "simulation");
       assert.equal(status.feeShannons, "0");
       const path = "/api/v1/receipts/" + status.receiptId;
@@ -279,86 +282,137 @@ try {
   const b = await login("LEARNER_B");
   const outsider = await login("INELIGIBLE");
   const educator = await login("EDUCATOR");
-  for (const user of [a, b])
-    assert.deepEqual(
-      await rpc(user, "my_purchase_activity"),
-      [],
-      "Acceptance requires fresh demo learners",
-    );
-  const body = { courseId: courses[0].id, offer: { kind: "course_access" } };
-  await http(null, quotePath, 401, { body });
-  await http(outsider, quotePath, 403, { body });
-  await http(outsider, resource(courses[1]), 404);
-  const consent = await budget(a, 3_000_999, "saved");
-  const blocked = await http(outsider, "/account", 303, { body: consent });
-  assert.equal(
-    new URL(blocked.headers.get("location"), base).searchParams.get("budget"),
-    "closed",
-  );
-  assert.ok(
-    (await outsider.client.rpc("authorize_budget", { requested: 30_000_000 }))
-      .error,
-  );
-  stage = "worker startup";
-  const worker = launch(
-    ["--import", "tsx", resolve("apps/worker/src/connected.ts")],
-    work,
-    {
-      ...env,
-      LESSONLATCH_WORKER_API_URL: base,
-      LESSONLATCH_WORKER_LOCAL_SIMULATION: "1",
-    },
-  );
-  const paid = await quote(a, courses[0], "checkpoint", 300, 0);
-  let capped = false;
-  for (let i = 0; i < 20 && worker.exitCode === null; i++) {
-    try {
-      await http(a, orderPath, 422, {
-        body: { quoteId: paid.quoteId, accepted: true },
-        key: randomUUID(),
-      });
-      capped = true;
-      break;
-    } catch (error) {
-      if (!String(error).includes("worker_unavailable")) throw error;
-      await pause(1000);
+  if (verifyRetained) {
+    stage = "read-only receipt and resource verification";
+    for (const [user, kinds, stranger] of [
+      [a, ["checkpoint", "upgrade"], b],
+      [b, ["full_course"], a],
+    ]) {
+      const history = await rpc(user, "my_purchase_activity");
+      for (const course of courses) {
+        const orders = history.filter((item) => item.slug === course.slug);
+        assert.equal(orders.length, kinds.length);
+        const seen = [];
+        for (const order of orders) {
+          assert.deepEqual(
+            [order.mode, order.status, order.feeShannons],
+            ["simulation", "fulfilled", "0"],
+          );
+          const path = "/api/v1/receipts/" + order.receiptId;
+          const receipt = await (await http(user, path, 200)).json();
+          assert.deepEqual(
+            [receipt.mode, receipt.feeState, receipt.feeShannons],
+            ["simulation", "final", "0"],
+          );
+          await http(stranger, path, 404);
+          seen.push(receipt.kind);
+        }
+        assert.deepEqual(seen.sort(), [...kinds].sort());
+        const owned = await (await http(user, access(course), 200)).json();
+        assert.deepEqual(
+          [
+            owned.fullCoverage,
+            owned.ownedCheckpointIds.length,
+            owned.referenceCreditCents,
+          ],
+          [true, course.parts, String(course.price)],
+        );
+        const download = await http(user, resource(course), 307);
+        const location = new URL(download.headers.get("location"));
+        assert.equal(location.origin, project);
+        const file = await fetch(location);
+        assert.ok(file.ok);
+        const hash = (bytes) =>
+          createHash("sha256").update(bytes).digest("hex");
+        assert.equal(
+          hash(Buffer.from(await file.arrayBuffer())),
+          hash(readFileSync(course.file)),
+        );
+        await http(outsider, resource(course), 404);
+      }
     }
-  }
-  assert.ok(capped, "Simulator heartbeat not available");
-  assert.equal((await rpc(a, "my_budget")).held, "0");
-  await budget(a, 30_000_000, "saved");
-  await budget(b, 30_000_000, "saved");
-  for (const [index, course] of courses.entries()) {
-    stage = course.slug;
-    await purchase(a, outsider, course, "checkpoint", course.first, 0);
-    if (index === 0) {
-      await http(a, access(courses[1]), 404);
-      await http(a, resource(courses[1]), 404);
-    }
-    const download = await http(a, resource(course), 307);
-    const signed = new URL(download.headers.get("location"));
-    assert.equal(signed.origin, project);
-    const file = await fetch(signed);
-    assert.ok(file.ok);
-    const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+  } else {
+    for (const user of [a, b])
+      assert.deepEqual(
+        await rpc(user, "my_purchase_activity"),
+        [],
+        "Acceptance requires fresh demo learners",
+      );
+    const body = { courseId: courses[0].id, offer: { kind: "course_access" } };
+    await http(null, quotePath, 401, { body });
+    await http(outsider, quotePath, 403, { body });
+    await http(outsider, resource(courses[1]), 404);
+    const consent = await budget(a, 3_000_999, "saved");
+    const blocked = await http(outsider, "/account", 303, { body: consent });
     assert.equal(
-      hash(Buffer.from(await file.arrayBuffer())),
-      hash(readFileSync(course.file)),
+      new URL(blocked.headers.get("location"), base).searchParams.get("budget"),
+      "closed",
     );
-    await purchase(
-      a,
-      outsider,
-      course,
-      "upgrade",
-      course.price - course.first,
-      course.first,
+    assert.ok(
+      (await outsider.client.rpc("authorize_budget", { requested: 30_000_000 }))
+        .error,
     );
-    await purchase(b, a, course, "full_course", course.price, 0);
-    for (const user of [a, b]) {
-      const owned = await (await http(user, access(course), 200)).json();
-      assert.equal(owned.fullCoverage, true);
-      assert.equal(owned.ownedCheckpointIds.length, course.parts);
-      assert.equal(owned.referenceCreditCents, String(course.price));
+    stage = "worker startup";
+    const worker = launch(
+      ["--import", "tsx", resolve("apps/worker/src/connected.ts")],
+      work,
+      {
+        ...env,
+        LESSONLATCH_WORKER_API_URL: base,
+        LESSONLATCH_WORKER_LOCAL_SIMULATION: "1",
+      },
+    );
+    const paid = await quote(a, courses[0], "checkpoint", 300, 0);
+    let capped = false;
+    for (let i = 0; i < 20 && worker.exitCode === null; i++) {
+      try {
+        await http(a, orderPath, 422, {
+          body: { quoteId: paid.quoteId, accepted: true },
+          key: randomUUID(),
+        });
+        capped = true;
+        break;
+      } catch (error) {
+        if (!String(error).includes("worker_unavailable")) throw error;
+        await pause(1000);
+      }
+    }
+    assert.ok(capped, "Simulator heartbeat not available");
+    assert.equal((await rpc(a, "my_budget")).held, "0");
+    await budget(a, 30_000_000, "saved");
+    await budget(b, 30_000_000, "saved");
+    for (const [index, course] of courses.entries()) {
+      stage = course.slug;
+      await purchase(a, outsider, course, "checkpoint", course.first, 0);
+      if (index === 0) {
+        await http(a, access(courses[1]), 404);
+        await http(a, resource(courses[1]), 404);
+      }
+      const download = await http(a, resource(course), 307);
+      const signed = new URL(download.headers.get("location"));
+      assert.equal(signed.origin, project);
+      const file = await fetch(signed);
+      assert.ok(file.ok);
+      const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+      assert.equal(
+        hash(Buffer.from(await file.arrayBuffer())),
+        hash(readFileSync(course.file)),
+      );
+      await purchase(
+        a,
+        outsider,
+        course,
+        "upgrade",
+        course.price - course.first,
+        course.first,
+      );
+      await purchase(b, a, course, "full_course", course.price, 0);
+      for (const user of [a, b]) {
+        const owned = await (await http(user, access(course), 200)).json();
+        assert.equal(owned.fullCoverage, true);
+        assert.equal(owned.ownedCheckpointIds.length, course.parts);
+        assert.equal(owned.referenceCreditCents, String(course.price));
+      }
     }
   }
   stage = "retained ownership and educator reporting";
@@ -392,6 +446,7 @@ try {
   console.error(
     "Sandbox acceptance stopped during " + stage + ":",
     error.message.split("\n")[0],
+    error.stack?.match(/accept-phase6c-sandbox\.mjs:\d+:\d+/)?.[0],
   );
   process.exitCode = 1;
 } finally {
