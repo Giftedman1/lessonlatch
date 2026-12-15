@@ -22,6 +22,23 @@
 !packages/validation/src/*.ts
 !infrastructure/
 !infrastructure/railway/
+!packages/database/
+!packages/database/src/
+!packages/database/src/supabase-ca.ts
 !infrastructure/railway/gateway.mjs
+!infrastructure/railway/market-gateway.mjs
+!infrastructure/railway/market-mutation.mjs
 !infrastructure/railway/node.mjs
 !infrastructure/railway/testnet.yml
+
+# Deny local runtime files even when an ancestor directory is re-included.
+**/.env*
+**/.env*/**
+**/*.dpapi
+**/*.key
+**/*.pfx
+**/*.journal
+**/*.dump
+**/*.sqlite*
+**/node_modules
+**/.next

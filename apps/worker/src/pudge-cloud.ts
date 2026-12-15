@@ -114,6 +114,38 @@ export function cloudObservation(env: NodeJS.ProcessEnv, request = fetch) {
   return {
     rpc,
     binding,
+    async marketRequest(
+      role: "payer" | "merchant",
+      path: "/market/dry-run" | "/market/execute",
+      input: object,
+    ) {
+      if (
+        env.LESSONLATCH_CLOUD_MODE !== "market" ||
+        !binding.channel ||
+        !binding.outpoint
+      )
+        throw new FiberFault("permit_window");
+      const endpoint = transport[role];
+      const response = await request(endpoint.origin + path, {
+        method: "POST",
+        redirect: "error",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + endpoint.token,
+        },
+        body: JSON.stringify(input),
+        signal: AbortSignal.timeout(4500),
+      }).catch(() => null);
+      if (!response?.ok) throw new FiberFault("cloud_rpc_unavailable");
+      const output = (await response.json()) as { result?: unknown } | null;
+      if (
+        !output?.result ||
+        typeof output.result !== "object" ||
+        Array.isArray(output.result)
+      )
+        throw new FiberFault("cloud_rpc_unavailable");
+      return output.result;
+    },
     async reconcile(input: unknown, observe: WorkerApi["observe"]) {
       const job = workerJob.parse(input);
       if (

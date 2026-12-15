@@ -1,6 +1,8 @@
 import { readFileSync, statfsSync, statSync, writeFileSync } from "node:fs";
 import { execFileSync, spawn } from "node:child_process";
 import { boundedJson, createGateway } from "./gateway.mjs";
+import { marketGatewayRoute } from "./market-gateway.mjs";
+import { marketCloudDatabase } from "../../apps/worker/src/market-cloud-db.ts";
 
 function start() {
   process.umask(0o077);
@@ -29,12 +31,72 @@ function start() {
   const config = "/tmp/lessonlatch-pudge.yml";
   writeFileSync(
     config,
-    readFileSync("/app/testnet.yml", "utf8").replace(
+    readFileSync("/app/infrastructure/railway/testnet.yml", "utf8").replace(
       "/ip4/0.0.0.0/tcp/8228",
       p2p,
     ),
     { mode: 0o600 },
   );
+  async function call(payload) {
+    const response = await fetch("http://127.0.0.1:8227", {
+      method: "POST",
+      redirect: "error",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!response.ok) throw new Error("upstream");
+    return boundedJson(response.body, 512 * 1024);
+  }
+  const enabled = process.env.LESSONLATCH_CLOUD_MODE === "market";
+  let database, market;
+  if (enabled) {
+    const worker = process.env.LESSONLATCH_MARKET_WORKER_ID ?? "";
+    const channel = process.env.LESSONLATCH_CLOUD_CHANNEL ?? "";
+    const merchant = process.env.LESSONLATCH_CLOUD_MERCHANT_IDENTITY ?? "";
+    if (
+      process.env.LESSONLATCH_MARKET_EXECUTE !== "1" ||
+      !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(worker) ||
+      !/^0x[0-9a-f]{64}$/.test(channel) ||
+      !/^0[23][0-9a-f]{64}$/.test(merchant) ||
+      (role === "merchant") !== (merchant === identity)
+    )
+      throw Error("market node binding");
+    database = marketCloudDatabase(process.env, role);
+    market = marketGatewayRoute({
+      role,
+      worker,
+      channel,
+      identity,
+      merchant,
+      call,
+      consume: async ({
+        worker,
+        instance,
+        intent,
+        fence,
+        action,
+        hash,
+        principal,
+        feeCap,
+      }) =>
+        (await database.query("take", [
+          worker,
+          instance,
+          intent,
+          fence,
+          action,
+          hash,
+          principal,
+          feeCap,
+        ])) === true,
+    });
+  } else if (
+    process.env.LESSONLATCH_CLOUD_MODE ||
+    process.env.LESSONLATCH_MARKET_DATABASE_URL
+  ) {
+    throw Error("ambiguous gateway mode");
+  }
   const fnn = spawn("/usr/local/bin/fnn", ["-d", state, "-c", config], {
     env: {
       PATH: "/usr/local/bin:/usr/bin:/bin",
@@ -58,23 +120,16 @@ function start() {
       });
       return Number(output.split(/\s/)[0]);
     },
-    async call(payload) {
-      const response = await fetch("http://127.0.0.1:8227", {
-        method: "POST",
-        redirect: "error",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(3000),
-      });
-      if (!response.ok) throw new Error("upstream");
-      return boundedJson(response.body, 512 * 1024);
-    },
+    call,
+    market,
   });
   let stopping = false;
   function stop() {
+    if (stopping) return;
     stopping = true;
     server.close();
     fnn.kill("SIGTERM");
+    database?.close().catch(() => undefined);
   }
   process.once("SIGTERM", stop);
   process.once("SIGINT", stop);

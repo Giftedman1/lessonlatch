@@ -51,7 +51,14 @@ export async function boundedJson(stream, limit) {
   return JSON.parse(Buffer.concat(chunks, size).toString("utf8"));
 }
 
-export function createGateway({ role, token, identity, volumeUsage, call }) {
+export function createGateway({
+  role,
+  token,
+  identity,
+  volumeUsage,
+  call,
+  market,
+}) {
   const expected = Buffer.from("Bearer " + token);
   const server = createServer(
     { requestTimeout: 5000, headersTimeout: 5000, maxHeaderSize: 4096 },
@@ -89,6 +96,17 @@ export function createGateway({ role, token, identity, volumeUsage, call }) {
             ready,
             usedBytes,
             storageWarning: usedBytes >= 250_000_000,
+          });
+        }
+        if (
+          req.method === "POST" &&
+          market &&
+          ["/market/dry-run", "/market/execute"].includes(req.url)
+        ) {
+          if (req.headers["content-type"] !== "application/json")
+            return reply(415, { error: "body" });
+          return reply(200, {
+            result: await market(req.url, await boundedJson(req, 8192)),
           });
         }
         if (req.method !== "POST" || req.url !== "/rpc")

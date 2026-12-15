@@ -12,6 +12,7 @@
   "dependencies": {
     "@lessonlatch/domain": "0.1.0",
     "@lessonlatch/fiber": "0.1.0",
-    "@lessonlatch/validation": "0.1.0"
+    "@lessonlatch/validation": "0.1.0",
+    "pg": "8.23.1"
   }
 }

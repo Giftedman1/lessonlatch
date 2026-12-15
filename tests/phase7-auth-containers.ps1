@@ -29,7 +29,7 @@ try {
     [IO.File]::ReadAllText($f.FullName) | & $d exec -i $pg psql -X -q -1 -v ON_ERROR_STOP=1 -U supabase_admin -d postgres
     if($LASTEXITCODE -ne 0){throw "$($f.Name) failed"}
   }
-  foreach($f in @(Get-Item supabase/proposed/202612120021_market_worker.sql,tests/database/phase7-market-worker.test.sql)) {
+  foreach($f in @(Get-Item supabase/proposed/202612120021_market_worker.sql,supabase/proposed/202612120022_market_gateway_roles.sql,tests/database/phase7-market-worker.test.sql)) {
     "Running $($f.Name)"
     [IO.File]::ReadAllText($f.FullName) | & $d exec -i $pg psql -X -q -1 -v ON_ERROR_STOP=1 -U supabase_admin -d postgres
     if($LASTEXITCODE -ne 0){throw "$($f.Name) failed"}
