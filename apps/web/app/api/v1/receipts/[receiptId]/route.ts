@@ -1,3 +1,4 @@
+import { marketplaceEnabled } from "../../../../../lib/public-auth";
 import { z } from "zod";
 import { receiptSchema } from "../../../../../lib/library";
 import { serverSupabase } from "../../../../../lib/supabase";
@@ -20,9 +21,12 @@ export async function GET(
       { status: 401, headers },
     );
   }
-  const { data, error } = await supabase.rpc("my_purchase_receipt", {
-    receipt: receiptId,
-  });
+  const { data, error } = await supabase.rpc(
+    marketplaceEnabled() ? "market_receipt" : "my_purchase_receipt",
+    {
+      receipt: receiptId,
+    },
+  );
   if (error)
     return Response.json(
       { error: "Receipt unavailable" },

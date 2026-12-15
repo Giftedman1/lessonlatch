@@ -180,3 +180,23 @@ export function privateMarketStorage() {
     },
   }).storage.from("lessonlatch-marketplace");
 }
+
+const sponsoredBudget = z.object({
+  limit: z.string().regex(/^\d+$/).nullable(),
+  held: z.string().regex(/^\d+$/),
+  settled: z.string().regex(/^\d+$/),
+  available: z.string().regex(/^\d+$/),
+  maximum: z.string().regex(/^\d+$/),
+  authorized: z.boolean(),
+});
+export async function marketCheckoutState(course: string) {
+  const client = await marketClient();
+  if (!client) return undefined;
+  const [availability, budget] = await Promise.all([
+    client.rpc("market_checkout_available", { course }),
+    client.rpc("market_learning_budget"),
+  ]);
+  return availability.data === true && !budget.error
+    ? sponsoredBudget.safeParse(budget.data).data
+    : undefined;
+}

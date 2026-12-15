@@ -1,3 +1,4 @@
+import { marketplaceEnabled } from "../../../../lib/public-auth";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { serverSupabase } from "../../../../lib/supabase";
@@ -19,7 +20,13 @@ export default async function PaymentPage({
   if (!user) redirect("/sign-in");
   let order: unknown;
   try {
-    order = await simulationQuery("purchase", [user.id, purchaseId]);
+    if (marketplaceEnabled()) {
+      const result = await client?.rpc("market_purchase_status", {
+        purchase: purchaseId,
+      });
+      if (result?.error) throw new Error("Status unavailable");
+      order = result?.data;
+    } else order = await simulationQuery("purchase", [user.id, purchaseId]);
   } catch {
     return (
       <p role="alert" className="notice warning">

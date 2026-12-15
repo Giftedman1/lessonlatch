@@ -53,6 +53,28 @@ export interface Database {
         Returns: Json;
       };
       market_owned_routes: { Args: Record<never, never>; Returns: Json };
+      record_market_lesson: {
+        Args: { part: string; lesson_key: string; finished?: boolean };
+        Returns: boolean;
+      };
+      market_lesson_progress: { Args: { part?: string }; Returns: Json };
+      market_authorize_budget: {
+        Args: { limit_shannons: string; consent: boolean };
+        Returns: Json;
+      };
+      market_learning_budget: { Args: Record<never, never>; Returns: Json };
+      market_quote: {
+        Args: { course: string; checkpoint?: string };
+        Returns: Json;
+      };
+      market_confirm: {
+        Args: { quote: string; request_key: string; accepted: boolean };
+        Returns: Json;
+      };
+      market_purchase_status: { Args: { purchase: string }; Returns: Json };
+      market_purchase_activity: { Args: Record<never, never>; Returns: Json };
+      market_receipt: { Args: { receipt: string }; Returns: Json };
+      market_checkout_available: { Args: { course: string }; Returns: boolean };
       demo_catalog: { Args: Record<never, never>; Returns: Json };
       my_checkout_mode: { Args: Record<never, never>; Returns: Json };
       my_pudge_educator_earnings: { Args: Record<never, never>; Returns: Json };

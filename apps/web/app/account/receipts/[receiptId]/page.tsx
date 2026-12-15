@@ -6,6 +6,7 @@ import { lessonHref, readReleaseById } from "../../../../lib/course-release";
 import { serverSupabase } from "../../../../lib/supabase";
 import { purchaseActivity } from "../../../../lib/account-data";
 import { ReceiptView } from "../../receipt-view";
+import { marketplaceEnabled } from "../../../../lib/public-auth";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Purchase receipt" };
@@ -19,14 +20,18 @@ export default async function ReceiptPage({
   if (!z.uuid().safeParse(receiptId).success) notFound();
   const client = await serverSupabase();
   if (!client || !(await client.auth.getUser()).data.user) redirect("/sign-in");
-  const response = await client.rpc("my_purchase_receipt", {
-    receipt: receiptId,
-  });
+  const market = marketplaceEnabled();
+  const response = await client.rpc(
+    market ? "market_receipt" : "my_purchase_receipt",
+    {
+      receipt: receiptId,
+    },
+  );
   const receipt = receiptSchema.safeParse(response.data).data;
   if (response.error || !receipt) notFound();
   const [library, orders, catalogue, release] = await Promise.all([
     client.rpc("my_learning_library"),
-    client.rpc("my_purchase_activity"),
+    client.rpc(market ? "market_purchase_activity" : "my_purchase_activity"),
     readCatalog(),
     readReleaseById(receipt.courseId),
   ]);

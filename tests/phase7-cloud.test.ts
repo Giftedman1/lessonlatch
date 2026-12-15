@@ -72,3 +72,84 @@ test("cloud readiness checks both identities and fails on channel state or unava
     ).probe(),
   );
 });
+
+test("bound cloud reconciliation never issues permits or replays a mutation after uncertain issuance", async () => {
+  const channel = "0x" + "1".repeat(64);
+  const outpoint = "0x" + "2".repeat(72);
+  const methods: string[] = [];
+  const config = {
+    ...env,
+    LESSONLATCH_CLOUD_CHANNEL: channel,
+    LESSONLATCH_CLOUD_OUTPOINT: outpoint,
+  };
+  function fixture(): typeof fetch {
+    return async (url, init) => {
+      const { method } = JSON.parse(String(init?.body));
+      methods.push(method);
+      const isPayer =
+        new URL(String(url)).hostname === "lessonlatch-payer.railway.internal";
+      const result =
+        method === "node_info"
+          ? {
+              version: "0.10.1",
+              chain_hash: pudge.genesis,
+              pubkey: isPayer ? payer : merchant,
+            }
+          : {
+              channels: [
+                {
+                  channel_id: channel,
+                  channel_outpoint: outpoint,
+                  pubkey: isPayer ? merchant : payer,
+                  enabled: true,
+                  is_public: false,
+                  funding_udt_type_script: null,
+                  state: { state_name: "ChannelReady" },
+                  pending_tlcs: [],
+                  offered_tlc_balance: "0x0",
+                  received_tlc_balance: "0x0",
+                  local_balance: isPayer ? "0x3b9aca00" : "0x0",
+                  remote_balance: isPayer ? "0x0" : "0x3b9aca00",
+                },
+              ],
+            };
+      return method === "get_invoice"
+        ? new Response(null, { status: 503 })
+        : Response.json({ jsonrpc: "2.0", id: 1, result });
+    };
+  }
+  const job = {
+    jobId: "1b197bf7-45a8-43f5-943b-e900587d5f98",
+    attemptId: "1b197bf7-45a8-43f5-943b-e900587d5f98",
+    generation: "1",
+    expiresAt: new Date(Date.now() + 60_000).toISOString(),
+    amountShannons: "2000000",
+    invoiceSeconds: 600,
+  };
+  const observations: unknown[] = [];
+  const report = async (_job: unknown, result: unknown) => {
+    observations.push(result);
+  };
+  const first = cloudObservation(config, fixture());
+  await assert.rejects(first.reconcile({ ...job, action: "issue" }, report));
+  assert.deepEqual(methods, []);
+  const hash = "0x" + "4".repeat(64);
+  await first.reconcile(
+    { ...job, action: "recover_issue", paymentHash: hash },
+    report,
+  );
+  await cloudObservation(config, fixture()).reconcile(
+    { ...job, generation: "2", action: "recover_issue", paymentHash: hash },
+    report,
+  );
+  assert.deepEqual(observations, [
+    { kind: "ambiguous", action: "recover_issue" },
+    { kind: "ambiguous", action: "recover_issue" },
+  ]);
+  assert.equal(methods.filter((method) => method === "get_invoice").length, 2);
+  assert.ok(
+    methods.every((method) =>
+      ["node_info", "list_channels", "get_invoice"].includes(method),
+    ),
+  );
+});

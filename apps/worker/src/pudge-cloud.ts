@@ -1,5 +1,14 @@
 import { FiberFault, type FiberRpc } from "@lessonlatch/fiber";
-import { independentPudgeRoute, pudge, type PudgeRoute } from "./pudge";
+import { workerJob } from "@lessonlatch/validation";
+import {
+  independentPudgeRoute,
+  inspectPudge,
+  pudge,
+  pudgeWriteAhead,
+  verifiedPudge,
+  type PudgeRoute,
+} from "./pudge";
+import { runLeasedJob, type WorkerApi } from "./worker";
 
 export function cloudObservation(env: NodeJS.ProcessEnv, request = fetch) {
   const roleConfig = (role: "payer" | "merchant") => {
@@ -105,6 +114,41 @@ export function cloudObservation(env: NodeJS.ProcessEnv, request = fetch) {
   return {
     rpc,
     binding,
+    async reconcile(input: unknown, observe: WorkerApi["observe"]) {
+      const job = workerJob.parse(input);
+      if (
+        !binding.channel ||
+        !binding.outpoint ||
+        (job.action !== "observe" && job.action !== "recover_issue")
+      )
+        throw new FiberFault("permit_window");
+      const deny = async () => {
+        throw new FiberFault("permit_window");
+      };
+      const writeAhead = pudgeWriteAhead(rpc, () => false, deny, deny, binding);
+      await runLeasedJob(
+        job,
+        {
+          authorize: deny,
+          async observe(request, observation) {
+            if (
+              observation.kind === "payer" &&
+              observation.state === "Success"
+            ) {
+              const channel = await inspectPudge(rpc, false, binding).catch(
+                () => null,
+              );
+              if (channel?.drained)
+                observation = { ...observation, drained: true };
+            }
+            await observe(request, observation);
+          },
+        },
+        verifiedPudge(rpc, binding),
+        Date.now,
+        writeAhead,
+      );
+    },
     async probe() {
       await Promise.all(
         (["payer", "merchant"] as const).map(async (role) => {

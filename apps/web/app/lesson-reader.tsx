@@ -1,3 +1,4 @@
+import { readLessonProgress } from "../lib/lesson-progress";
 import { completeOwnedCheckpoint } from "./account/actions";
 import { LearningWorkspace } from "./learning-workspace";
 import { ChurnLessonSupplement } from "./churn-lesson-supplement";
@@ -20,12 +21,13 @@ export async function LessonReader({
   checkpoint: CourseCheckpoint;
   result?: string;
 }) {
-  const [{ lessons, access }, curriculum, account, { courses }] =
+  const [{ lessons, access }, curriculum, account, { courses }, progress] =
     await Promise.all([
       readLessons(release, checkpoint),
       readCurriculum(release),
       accountData(),
       readCatalog(),
+      readLessonProgress(checkpoint.id),
     ]);
   if (!curriculum)
     return (
@@ -49,6 +51,11 @@ export async function LessonReader({
           : []
       }
       result={result}
+      lessonProgress={
+        account && progress
+          ? progress.filter((row) => row.completed).map((row) => row.lesson)
+          : undefined
+      }
       complete={accountWritesEnabled() ? completeOwnedCheckpoint : undefined}
       supplement={(id) => (
         <ChurnLessonSupplement

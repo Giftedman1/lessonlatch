@@ -23,12 +23,14 @@ try {
   'Disposable GoTrue healthy'
   $files=@((Get-Item tests/database/storage-fixture.sql))
   $files+=@(Get-ChildItem -File supabase/migrations -Filter '*.sql' | Sort-Object Name)
-  $files+=@(Get-Item supabase/proposed/202612120016_public_identity.sql,supabase/proposed/202612120017_marketplace_catalogue.sql,supabase/proposed/202612120018_marketplace_publication.sql,tests/database/phase7-public-identity.test.sql,tests/database/phase7-marketplace.test.sql)
+  $files+=@(Get-Item supabase/proposed/202612120016_public_identity.sql,supabase/proposed/202612120017_marketplace_catalogue.sql,supabase/proposed/202612120018_marketplace_publication.sql,tests/database/phase7-public-identity.test.sql,tests/database/phase7-marketplace.test.sql,supabase/proposed/202612120019_lesson_progress.sql,supabase/proposed/202612120020_sponsored_checkout.sql,tests/database/phase7-sponsored-learning.test.sql)
   foreach($f in $files){
     "Running $($f.Name)"
     [IO.File]::ReadAllText($f.FullName) | & $d exec -i $pg psql -X -q -1 -v ON_ERROR_STOP=1 -U supabase_admin -d postgres
     if($LASTEXITCODE -ne 0){throw "$($f.Name) failed"}
   }
+  node tests/phase7-global-cap.mjs $d $pg
+  if($LASTEXITCODE -ne 0){throw "Concurrent global-cap fixture failed"}
   'Disposable DB permissions passed'
   $probe=(Resolve-Path $(if($Immediate){"tests/phase7-immediate-auth-fixture.mjs"}else{"tests/phase7-mail-fixture.mjs"})).Path
   & $d run --rm --pull never --network $n --mount "type=bind,source=$probe,target=/probe.mjs,readonly" node:22.23.3-bookworm node /probe.mjs "http://${auth}:9999" "http://${mail}:8025"

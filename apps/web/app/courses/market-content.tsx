@@ -1,3 +1,7 @@
+import { SimulatedCheckout } from "../simulated-checkout";
+import type { marketCheckoutState } from "../../lib/marketplace";
+import { LessonProgress } from "../lesson-progress";
+import { readLessonProgress } from "../../lib/lesson-progress";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CourseArtwork } from "../course-artwork";
@@ -11,9 +15,15 @@ import {
 export async function MarketCourseOverview({
   slug,
   account,
+  learner,
+  email,
+  inlineBudget,
 }: {
   slug: string;
   account: readonly string[];
+  learner?: string;
+  email?: string;
+  inlineBudget?: Awaited<ReturnType<typeof marketCheckoutState>>;
 }) {
   const course = await readMarketCourse(slug);
   if (!course) return null;
@@ -22,6 +32,29 @@ export async function MarketCourseOverview({
     (sum, p) => sum + BigInt(p.shannons),
     0n,
   );
+  const offer = {
+    title: course.title,
+    checkpoints: course.parts
+      .filter((p) => !p.preview)
+      .map((p) => ({
+        id: p.id,
+        title: p.title,
+        owned: account.includes(p.id),
+        lessons: [],
+      })),
+  };
+  const checkout =
+    learner && inlineBudget
+      ? {
+          learnerId: learner,
+          inlineBudget,
+          courseId: course.id,
+          course: offer,
+          email,
+          available: inlineBudget.available,
+          returnTo: "/courses/" + slug,
+        }
+      : null;
   return (
     <section className="stack">
       <header className="panel stack">
@@ -55,11 +88,17 @@ export async function MarketCourseOverview({
           Full course · {dollars(cents.toString())} reference price ·{" "}
           {ckb(shannons.toString())} sponsored Testnet principal
         </p>
-        <p role="status">
-          {course.salesSuspended
-            ? "New purchases are suspended for this course."
-            : "Sponsored Testnet checkout is currently unavailable."}
-        </p>
+        {checkout ? (
+          offer.checkpoints.some((p) => !p.owned) && (
+            <SimulatedCheckout {...checkout} upgrade={account.length > 0} />
+          )
+        ) : (
+          <p role="status">
+            {course.salesSuspended
+              ? "New purchases are suspended for this course."
+              : "Sponsored Testnet checkout is currently unavailable."}
+          </p>
+        )}
         {course.parts.map((p) => (
           <article className="stack" key={p.id}>
             <h3>{p.title}</h3>
@@ -78,6 +117,9 @@ export async function MarketCourseOverview({
                 Testnet principal
               </p>
             )}
+            {checkout && !p.preview && !account.includes(p.id) && (
+              <SimulatedCheckout {...checkout} checkpointId={p.id} />
+            )}
           </article>
         ))}
       </section>
@@ -94,14 +136,15 @@ export async function MarketLesson({
 }) {
   const client = await marketClient();
   if (!client) notFound();
-  if (!checkpoint)
-    checkpoint = (await readMarketCourse(slug))?.parts.find(
-      (p) => p.preview,
-    )?.id;
-  if (!checkpoint) notFound();
-  const reply = await client.rpc("market_content", { slug, part: checkpoint });
+  const partId =
+    checkpoint ??
+    (await readMarketCourse(slug))?.parts.find((p) => p.preview)?.id;
+  if (!partId) notFound();
+  const reply = await client.rpc("market_content", { slug, part: partId });
   const part = marketPart.safeParse(reply.data).data;
   if (reply.error || !part) notFound();
+  const user = (await client.auth.getUser()).data.user;
+  const progress = user ? await readLessonProgress(partId) : null;
   return (
     <section className="stack">
       <header className="panel stack">
@@ -115,9 +158,18 @@ export async function MarketLesson({
         </Link>
       </header>
       {part.lessons.map((lesson, i) => (
-        <article className="panel stack" key={i}>
+        <article id={"lesson-" + (i + 1)} className="panel stack" key={i}>
           <h2>{lesson.title}</h2>
           <p className="market-prose">{lesson.body}</p>
+          {progress && (
+            <LessonProgress
+              checkpoint={partId}
+              lesson={"lesson-" + (i + 1)}
+              completed={progress.some(
+                (row) => row.lesson === "lesson-" + (i + 1) && row.completed,
+              )}
+            />
+          )}
         </article>
       ))}
       {part.files.length > 0 && (

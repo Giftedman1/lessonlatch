@@ -1,3 +1,5 @@
+import { marketCheckoutState } from "../../../lib/marketplace";
+import { marketplaceEnabled } from "../../../lib/public-auth";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { readCatalog } from "../../../lib/catalog";
@@ -52,7 +54,13 @@ export default async function CoursePage({
     );
   const course = catalogue.courses.find((item) => item.slug === slug);
   if (!course) notFound();
+  const inlineBudget = account
+    ? await marketCheckoutState(course.id)
+    : undefined;
   const authored = await MarketCourseOverview({
+    learner: account?.userId,
+    email: account?.email,
+    inlineBudget,
     slug,
     account:
       account?.library
@@ -64,13 +72,17 @@ export default async function CoursePage({
   const release = resolved?.course.id === course.id ? resolved : null;
   const curriculum = release ? await readCurriculum(release) : null;
   const published = catalogue.source === "database";
-  const checkout = courseCheckout({
-    courseId: course.id,
-    published,
-    accountMode: account?.checkoutMode,
-    simulationOpen: simulationEnabled(),
-    pudgeOpen: pudgeEnabled(),
-  });
+  const checkout = marketplaceEnabled()
+    ? inlineBudget
+      ? "pudge"
+      : "paused"
+    : courseCheckout({
+        courseId: course.id,
+        published,
+        accountMode: account?.checkoutMode,
+        simulationOpen: simulationEnabled(),
+        pudgeOpen: pudgeEnabled(),
+      });
   return (
     <CourseDetails
       course={course}
@@ -81,6 +93,7 @@ export default async function CoursePage({
       published={published}
       progress={query.progress}
       budgetSaved={query.budget === "saved"}
+      inlineBudget={inlineBudget}
     />
   );
 }

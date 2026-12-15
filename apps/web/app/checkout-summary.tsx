@@ -40,6 +40,7 @@ export function CheckoutSummary({
   available,
   authorized,
   returnTo,
+  budget,
 }: {
   quote: z.infer<typeof quoteSchema>;
   course: CheckoutCourse;
@@ -47,6 +48,7 @@ export function CheckoutSummary({
   available: string;
   authorized?: boolean;
   returnTo: string;
+  budget?: { held: string; settled: string; limit: string | null };
 }) {
   const included = new Set(quote.uncoveredCheckpointIds);
   const short = BigInt(available) < BigInt(quote.maxDebitShannons);
@@ -101,8 +103,24 @@ export function CheckoutSummary({
             <dd className="figure">
               <strong>{ckb(quote.maxDebitShannons)}</strong>
             </dd>
+            {budget && (
+              <>
+                <dt>Authorized total</dt>
+                <dd>{budget.limit === null ? "None" : ckb(budget.limit)}</dd>
+                <dt>Reserved</dt>
+                <dd>{ckb(budget.held)}</dd>
+                <dt>Settled spending</dt>
+                <dd>{ckb(budget.settled)}</dd>
+              </>
+            )}
             <dt>Available learning budget</dt>
             <dd className="figure">{ckb(available)}</dd>
+            {budget && (
+              <>
+                <dt>Available after maximum charge</dt>
+                <dd>{ckb(remaining(available, quote.maxDebitShannons))}</dd>
+              </>
+            )}
             <dt>Credit toward the full course</dt>
             <dd className="figure">{dollars(quote.referenceCreditCents)}</dd>
             <dt>Course price remaining before purchase (USD reference)</dt>
@@ -182,7 +200,7 @@ export function CheckoutSummary({
         </time>
         . If it expires, get a fresh quote and review it before confirming.
       </p>
-      {(authorized === false || short) && (
+      {!budget && (authorized === false || short) && (
         <p className="notice warning" role="status">
           {authorized === false
             ? "Authorize a learning budget before confirming this purchase."

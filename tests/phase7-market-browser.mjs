@@ -239,7 +239,7 @@ try {
     .sort())
     sql(await readFile("supabase/migrations/" + file, "utf8"));
   for (const file of (await readdir("supabase/proposed"))
-    .filter((f) => /^20261212001[678]_/.test(f))
+    .filter((f) => /^2026121200(?:1[6-9]|20)_/.test(f))
     .sort())
     sql(await readFile("supabase/proposed/" + file, "utf8"));
   container("rest", "public.ecr.aws/supabase/postgrest:v16.5", 3000, {
@@ -579,6 +579,68 @@ try {
   );
   assert.equal((await fetch(app + appState.resource)).status, 404);
   assert.equal((await fetch(app + "/auth/recovery")).status, 404);
+  stage = "authored progress and inline budget";
+  const learner = "phase7-progress@example.com";
+  await signup(learner, false);
+  await signIn(learner, "/sign-in");
+  await nav("/courses/browser-writing/preview", "Public browser lesson");
+  await button("Mark lesson complete");
+  try {
+    await text("Lesson completed");
+  } catch (cause) {
+    const saved = sql(
+      "select exists(select from lessonlatch.lesson_progress where lesson='lesson-1' and completed)",
+    );
+    const current = await js(() => location.pathname + location.search);
+    throw Error("Progress render failed: " + current + " saved=" + saved, {
+      cause,
+    });
+  }
+  await noBrowserSession();
+  await signIn(learner, "/sign-in");
+  await nav("/account", "Resume learning");
+  assert.equal(
+    await js(
+      () =>
+        document.querySelector(
+          'a[href="/courses/browser-writing/preview#lesson-1"]',
+        ) !== null,
+    ),
+    true,
+  );
+  sql(`
+    insert into lessonlatch.programs(name,mode,checkout_enabled,genesis,payer_identity,merchant_identity,channel_id)
+      values ('Marketplace sponsored Pudge','pudge',true,'0x10639e0895502b5688a6be8cf69460d76541bfa4821629d86d62ba0aae3f9606',
+        'fixture-payer','fixture-merchant','fixture-channel');
+    update lessonlatch.market_control set payment_open=true,program_id=(select id from lessonlatch.programs where name='Marketplace sponsored Pudge');
+  `);
+  await nav("/courses/browser-writing", "Buy checkpoint");
+  await button("Buy checkpoint");
+  await text("Authorize a learning budget");
+  const disabled = (label) =>
+    js(
+      (label) =>
+        [...document.querySelectorAll("dialog button")].find(
+          (el) => el.textContent.trim() === label && el.closest("dialog").open,
+        )?.disabled,
+      label,
+    );
+  assert.equal(await disabled("Save budget and refresh quote"), true);
+  assert.equal(await disabled("Confirm Testnet purchase"), true);
+  await js(() =>
+    document.querySelector("dialog[open] input[type=checkbox]").click(),
+  );
+  await button("Save budget and refresh quote");
+  await until(
+    async () => (await disabled("Confirm Testnet purchase")) === false,
+    "Refreshed quote with separate confirmation",
+  );
+  assert.match(
+    sql(
+      "select case when count(*)=0 then 'no_order' else 'unexpected_order' end from lessonlatch.intents;",
+    ),
+    /no_order/,
+  );
   console.log(
     "Edge browser marketplace passed at 390px and 1440px using disposable Auth, Database and Storage.",
   );

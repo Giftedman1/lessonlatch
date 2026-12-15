@@ -1,3 +1,4 @@
+import { LessonProgress } from "./lesson-progress";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { accountData } from "../lib/account-data";
@@ -52,6 +53,7 @@ export function LearningWorkspace({
   account,
   result,
   complete,
+  lessonProgress,
   supplement,
 }: {
   curriculum: Curriculum;
@@ -63,6 +65,7 @@ export function LearningWorkspace({
   account: Account;
   result?: string;
   complete?: (form: FormData) => Promise<void>;
+  lessonProgress?: string[];
   supplement?: (id: string) => ReactNode;
 }) {
   const preview = checkpoint.key === curriculum.previewKey;
@@ -241,6 +244,13 @@ export function LearningWorkspace({
                 {lesson.explanation.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
+                {lessonProgress && (
+                  <LessonProgress
+                    checkpoint={checkpoint.id}
+                    lesson={lesson.id}
+                    completed={lessonProgress.includes(lesson.id)}
+                  />
+                )}
                 {supplement?.(lesson.id)}
                 <div className="lesson-exercise">
                   <h3>Practical exercise</h3>

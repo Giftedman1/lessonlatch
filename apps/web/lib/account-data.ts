@@ -6,6 +6,7 @@ import { librarySchema } from "./library";
 import { remaining } from "./money";
 import { serverSupabase } from "./supabase";
 import { educatorReports } from "./educator";
+import { marketplaceEnabled } from "./public-auth";
 
 import { purchaseStatus } from "./purchase-view";
 export const purchaseActivity = z.array(
@@ -34,6 +35,7 @@ export async function accountData(includeEarnings = false) {
     data: { user },
   } = await client.auth.getUser();
   if (!user) return null;
+  const marketplace = marketplaceEnabled();
   const [
     budgetResponse,
     libraryResponse,
@@ -42,10 +44,12 @@ export async function accountData(includeEarnings = false) {
     educator,
     modeResponse,
   ] = await Promise.all([
-    client.rpc("my_budget"),
+    client.rpc(marketplace ? "market_learning_budget" : "my_budget"),
     client.rpc("my_learning_library"),
     client.rpc("my_learning_progress"),
-    client.rpc("my_purchase_activity"),
+    client.rpc(
+      marketplace ? "market_purchase_activity" : "my_purchase_activity",
+    ),
     includeEarnings ? educatorReports(client) : null,
     client.rpc("my_checkout_mode"),
   ]);

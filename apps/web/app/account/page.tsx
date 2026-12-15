@@ -1,3 +1,4 @@
+import { readLessonProgress } from "../../lib/lesson-progress";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { accountData } from "../../lib/account-data";
@@ -44,7 +45,8 @@ export default async function Account({
   const authored =
     ownedRoutes.safeParse((await marketplace?.rpc("market_owned_routes"))?.data)
       .data ?? [];
-  const canUpdateAccount = accountWritesEnabled();
+  const lessonProgress = await readLessonProgress();
+  const canUpdateAccount = !marketplace && accountWritesEnabled();
   const previews = courses.flatMap((course) =>
     course.checkpoints
       .filter((part) => part.preview)
@@ -70,9 +72,12 @@ export default async function Account({
       for (let index = 0; index < courseReceipts.length; index += 8)
         await Promise.all(
           courseReceipts.slice(index, index + 8).map(async (receipt) => {
-            const response = await client.rpc("my_purchase_receipt", {
-              receipt,
-            });
+            const response = await client.rpc(
+              marketplace ? "market_receipt" : "my_purchase_receipt",
+              {
+                receipt,
+              },
+            );
             const parsed = receiptSchema.safeParse(response.data);
             if (!response.error && parsed.success)
               kinds[receipt] = parsed.data.kind;
@@ -122,6 +127,29 @@ export default async function Account({
           </Link>
         </nav>
       </header>
+      {lessonProgress?.length ? (
+        <section className="panel stack">
+          <h2>Resume learning</h2>
+          <Link href={lessonProgress[0]!.href}>
+            {lessonProgress[0]!.title} · {lessonProgress[0]!.checkpointTitle}
+          </Link>
+          <p>
+            {lessonProgress.filter((row) => row.completed).length} lessons
+            completed
+          </p>
+          <ul>
+            {lessonProgress
+              .filter((row) => row.completed)
+              .map((row) => (
+                <li key={row.href}>
+                  <Link href={row.href}>
+                    {row.checkpointTitle} · {row.lesson}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ) : null}
       <LearningLibrary
         account={account}
         courses={courses}

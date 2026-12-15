@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { simulationQuery } from "@lessonlatch/database/connection";
 import { accountWritesEnabled } from "../../lib/config";
+import { marketplaceEnabled } from "../../lib/public-auth";
 import { sandboxMember } from "../../lib/simulation";
 import {
   budgetAccountHref,
@@ -31,7 +32,10 @@ export async function signOut(form?: FormData) {
 export async function authorizeBudget(form: FormData) {
   const next = budgetReturnCourse(form.get("next"));
   const accountWritable = accountWritesEnabled();
-  if (!accountWritable && checkoutSandbox().mode !== "sandbox")
+  if (
+    marketplaceEnabled() ||
+    (!accountWritable && checkoutSandbox().mode !== "sandbox")
+  )
     redirect(budgetAccountHref(next, "closed"));
   const limit = submittedLearningBudget(form);
   if (form.get("authorized") !== "yes" || limit === null)
@@ -51,7 +55,8 @@ export async function authorizeBudget(form: FormData) {
 }
 
 export async function completeOwnedCheckpoint(form: FormData) {
-  if (!accountWritesEnabled()) redirect("/account?progress=closed#progress");
+  if (marketplaceEnabled() || !accountWritesEnabled())
+    redirect("/account?progress=closed#progress");
   const checkpoint = z.uuid().safeParse(form.get("checkpoint"));
   const slug = z
     .string()

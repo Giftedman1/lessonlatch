@@ -11,7 +11,8 @@ insert into fixture_state values('draft',(public.market_author('new')->>'id'));
 select public.market_author('save',(select value::uuid from fixture_state where key='draft'),1,
   '{"slug":"fiction-workshop","title":"Fiction workshop","summary":"Write a short story for a portfolio.","category":"Creative writing","difficulty":"Beginner","objectives":"Draft a convincing character and scene.","parts":[
     {"key":"71000000-0000-4000-8000-000000000001","title":"Introduction","summary":"Set a writing goal.","preview":true,"cents":"0","shannons":"0","lessons":[{"title":"Welcome","body":"Start with a character and a goal."}]},
-    {"key":"71000000-0000-4000-8000-000000000002","title":"First scene","summary":"Draft the opening.","preview":false,"cents":"200","shannons":"2000000","lessons":[{"title":"Draft a scene","body":"PRIVATE SCENE EXERCISE"}]}]}');
+    {"key":"71000000-0000-4000-8000-000000000002","title":"First scene","summary":"Draft the opening.","preview":false,"cents":"200","shannons":"2000000","lessons":[{"title":"Draft a scene","body":"PRIVATE SCENE EXERCISE"}]},
+    {"key":"71000000-0000-4000-8000-000000000003","title":"Revision","summary":"Revise the opening.","preview":false,"cents":"300","shannons":"3000000","lessons":[{"title":"Revise a scene","body":"PRIVATE REVISION EXERCISE"}]}]}');
 do $$
 begin
   begin perform public.market_moderate('approve',(select value::uuid from fixture_state where key='draft'),2,'Self approval');
@@ -63,7 +64,7 @@ select set_config('request.jwt.claim.sub','70000000-0000-4000-8000-000000000003'
 insert into fixture_state values('course',public.market_moderate('approve',(select value::uuid from fixture_state where key='draft'),8,'Revision reviewed.')->>'courseId');
 reset role;
 insert into fixture_state select case when is_preview then 'preview' else 'paid' end,id::text
-  from lessonlatch.checkpoints where course_id=(select value::uuid from fixture_state where key='course');
+  from lessonlatch.checkpoints where course_id=(select value::uuid from fixture_state where key='course') and ordinal<3;
 set local role anon;
 select set_config('request.jwt.claim.sub','',true);
 do $$

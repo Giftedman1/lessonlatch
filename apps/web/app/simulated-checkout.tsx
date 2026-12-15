@@ -1,4 +1,5 @@
 "use client";
+import { InlineCheckoutBudget } from "./inline-checkout-budget";
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -11,9 +12,24 @@ import {
 } from "./checkout-summary";
 import { purchaseStatus } from "../lib/purchase-view";
 
+const budgetReply = z.object({
+  limit: z.string().nullable(),
+  held: z.string(),
+  settled: z.string(),
+  available: z.string(),
+  maximum: z.string(),
+  authorized: z.boolean(),
+});
 const submissionSchema = z.object({ key: z.uuid(), quoteId: z.uuid() });
 const errorSchema = z.object({ error: z.object({ code: z.string() }) });
 const errors: Record<string, string> = {
+  budget_rejected:
+    "Enter a permitted sponsored budget and confirm your consent.",
+  rate_limited: "Too many requests. Wait a moment and try again.",
+  liquidity_unavailable:
+    "The sponsored payment route does not have enough available liquidity.",
+  global_limit: "The sponsored payment limit has been reached.",
+  request_key_conflict: "This submission key belongs to a different quote.",
   already_owned: "You already have access to these lessons.",
   sign_in_required: "Sign in to continue.",
   budget_exceeded:
@@ -76,6 +92,7 @@ export function SimulatedCheckout({
   available,
   returnTo,
   upgrade,
+  inlineBudget,
 }: {
   courseId: string;
   learnerId: string;
@@ -86,6 +103,14 @@ export function SimulatedCheckout({
   available: string;
   returnTo: string;
   upgrade?: boolean;
+  inlineBudget?: {
+    limit: string | null;
+    held: string;
+    settled: string;
+    available: string;
+    maximum: string;
+    authorized: boolean;
+  };
 }) {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -102,6 +127,10 @@ export function SimulatedCheckout({
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [savedBudget, setSavedBudget] = useState<typeof inlineBudget>();
+  const budget = savedBudget ?? inlineBudget;
+  const currentAvailable = budget?.available ?? available;
+  const currentAuthorization = budget?.authorized ?? authorized;
 
   useEffect(() => {
     const read = () => setUncertain(Boolean(saved(storageKey)));
@@ -125,7 +154,7 @@ export function SimulatedCheckout({
     return () => clearTimeout(timer);
   }, [quote]);
 
-  async function requestQuote() {
+  async function requestQuote(refreshedBudget = false) {
     if (running.current) return;
     if (saved(storageKey) || inMemory.current) {
       setUncertain(true);
@@ -143,6 +172,8 @@ export function SimulatedCheckout({
           : { kind: "course_access" },
       });
       if (!result.ok) {
+        if (refreshedBudget)
+          setError("Budget saved. A new quote is temporarily unavailable.");
         setMessage(
           errors[result.code ?? ""] ??
             "A quote is unavailable. Try again shortly.",
@@ -161,10 +192,44 @@ export function SimulatedCheckout({
       setQuote(next);
     } catch {
       setMessage("A quote is temporarily unavailable.");
+      if (refreshedBudget)
+        setError("Budget saved. A new quote is temporarily unavailable.");
     } finally {
       running.current = false;
       setBusy(false);
     }
+  }
+
+  async function authorizeInline(value: string) {
+    if (running.current) return;
+    running.current = true;
+    setBusy(true);
+    setError("");
+    let changed = false;
+    try {
+      const response = await post("/api/v1/marketplace/budget", {
+        limitCkb: value,
+        consent: true,
+      });
+      if (!response.ok) {
+        setError(
+          errors[response.code ?? ""] ??
+            "Budget authorization is temporarily unavailable.",
+        );
+        return;
+      }
+      setSavedBudget(budgetReply.parse(response.body));
+      setExpired(true);
+      changed = true;
+    } catch {
+      setError(
+        "Budget authorization could not be verified. Reload before trying again.",
+      );
+    } finally {
+      running.current = false;
+      setBusy(false);
+    }
+    if (changed) await requestQuote(true);
   }
 
   async function submit(recover = false) {
@@ -259,7 +324,7 @@ export function SimulatedCheckout({
             className="btn"
             aria-busy={busy}
             disabled={busy}
-            onClick={requestQuote}
+            onClick={() => requestQuote()}
           >
             {busy
               ? "Getting quote…"
@@ -301,8 +366,9 @@ export function SimulatedCheckout({
               quote={quote}
               course={course}
               email={email}
-              authorized={authorized}
-              available={available}
+              authorized={currentAuthorization}
+              available={currentAvailable}
+              budget={budget}
               returnTo={returnTo}
             />
             <div className="row">
@@ -327,6 +393,25 @@ export function SimulatedCheckout({
                 in routing fees.
               </p>
             )}
+            {budget &&
+              (!currentAuthorization ||
+                BigInt(currentAvailable) < BigInt(quote.maxDebitShannons)) && (
+                <InlineCheckoutBudget
+                  minimum={(
+                    BigInt(budget.held) +
+                    BigInt(budget.settled) +
+                    BigInt(quote.maxDebitShannons)
+                  ).toString()}
+                  maximum={budget.maximum}
+                  initial={
+                    budget.limit
+                      ? ckb(budget.limit).replace(" CKB", "")
+                      : "0.15"
+                  }
+                  busy={busy}
+                  save={authorizeInline}
+                />
+              )}
             <div className="row checkout-actions">
               <button
                 type="button"
@@ -341,7 +426,7 @@ export function SimulatedCheckout({
                   type="button"
                   className="btn"
                   disabled={busy}
-                  onClick={requestQuote}
+                  onClick={() => requestQuote()}
                 >
                   Get fresh quote
                 </button>
@@ -352,8 +437,8 @@ export function SimulatedCheckout({
                   aria-busy={busy}
                   disabled={
                     busy ||
-                    authorized === false ||
-                    BigInt(available) < BigInt(quote.maxDebitShannons)
+                    currentAuthorization === false ||
+                    BigInt(currentAvailable) < BigInt(quote.maxDebitShannons)
                   }
                   onClick={() => submit()}
                 >
