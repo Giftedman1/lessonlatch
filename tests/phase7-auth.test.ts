@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { publicAuthEnabled } from "../apps/web/lib/public-auth";
+import {
+  authEmailWorkflows,
+  marketplaceEnabled,
+  publicAuthEnabled,
+} from "../apps/web/lib/public-auth";
 import { authToken } from "../apps/web/lib/email-token";
 
 const project = "abcdefghijklmnopqrst";
@@ -61,15 +65,21 @@ test("the production opt-in requires the approved project and excludes simulatio
     LESSONLATCH_SIMULATION_ENABLED: "0",
   };
   assert.equal(publicAuthEnabled(production), true);
+  assert.equal(authEmailWorkflows(production), false);
+  const emailPilot = { ...production, LESSONLATCH_AUTH_EMAIL_WORKFLOWS: "1" };
+  assert.equal(authEmailWorkflows(emailPilot), true);
+  assert.equal(marketplaceEnabled(emailPilot), true);
   for (const change of [
     { LESSONLATCH_MARKETPLACE_PRODUCTION: undefined },
     { LESSONLATCH_SIMULATION_ENABLED: "1" },
     { LESSONLATCH_SANDBOX_PROJECT_REF: project },
     { LESSONLATCH_MARKETPLACE: "0" },
     { LESSONLATCH_HOSTED_READ_ONLY: "1" },
-    { LESSONLATCH_AUTH_EMAIL_WORKFLOWS: "1" },
+    { LESSONLATCH_DATABASE_URL: "postgresql://test.invalid" },
     { LESSONLATCH_PUBLIC_AUTH_PROJECT: "jrnwogugiyeofmuzmwtx" },
     { NEXT_PUBLIC_SUPABASE_URL: "https://jrnwogugiyeofmuzmwtx.supabase.co" },
-  ])
+  ]) {
     assert.equal(publicAuthEnabled({ ...production, ...change }), false);
+    assert.equal(authEmailWorkflows({ ...emailPilot, ...change }), false);
+  }
 });

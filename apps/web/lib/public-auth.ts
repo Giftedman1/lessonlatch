@@ -23,8 +23,7 @@ export function publicAuthEnabled(env = process.env) {
       env.NEXT_PUBLIC_SUPABASE_URL ===
         "https://" + productionProject + ".supabase.co" &&
       env.LESSONLATCH_MARKETPLACE === "1" &&
-      env.LESSONLATCH_SIMULATION_ENABLED === "0" &&
-      env.LESSONLATCH_AUTH_EMAIL_WORKFLOWS !== "1"
+      env.LESSONLATCH_SIMULATION_ENABLED === "0"
     : validPublicAuthProject(
         env.LESSONLATCH_PUBLIC_AUTH_PROJECT,
         env.NEXT_PUBLIC_SUPABASE_URL,
