@@ -1,4 +1,5 @@
-param([switch]$Immediate,[switch]$FixedPrice)
+param([switch]$Immediate,[switch]$FixedPrice,[switch]$PublicMarketplace)
+if($PublicMarketplace){ $FixedPrice=$true }
 $ErrorActionPreference='Stop'
 $d=Join-Path (Get-Process com.docker.backend | Select-Object -First 1 -ExpandProperty Path | Split-Path) 'bin/docker.exe'
 $n='lessonlatch-phase7-auth-'+[guid]::NewGuid().ToString('N').Substring(0,8)
@@ -45,6 +46,17 @@ try {
     node tests/phase7-global-cap.mjs $d $pg
   }
   if($LASTEXITCODE -ne 0){throw "Concurrent global-cap fixture failed"}
+  if($PublicMarketplace){
+    $marketFiles=Get-Item supabase/proposed/202612120026_marketplace_qa_window.sql,tests/database/marketplace-qa-window.test.sql,supabase/proposed/202612120027_marketplace_qa_upgrade.sql,tests/database/marketplace-qa-upgrade.test.sql,supabase/proposed/202612120028_marketplace_public_window.sql,tests/database/marketplace-public-window.test.sql
+    foreach($file in $marketFiles){
+      [IO.File]::ReadAllText($file.FullName) | & $d exec -i $pg psql -X -q -1 -v ON_ERROR_STOP=1 -U supabase_admin -d postgres
+      if($LASTEXITCODE -ne 0){ throw "$($file.Name) failed" }
+    }
+    "update lessonlatch.programs set name='Earlier cap fixture' where name='Prior exposure fixture';" | & $d exec -i $pg psql -X -q -v ON_ERROR_STOP=1 -U supabase_admin -d postgres
+    if($LASTEXITCODE -ne 0){ throw 'Previous cap fixture cleanup failed' }
+    node tests/phase7-global-cap.mjs $d $pg fixed-price
+    if($LASTEXITCODE -ne 0){ throw 'Concurrent public policy test failed' }
+  }
   'Disposable DB permissions passed'
   $probe=(Resolve-Path $(if($Immediate){"tests/phase7-immediate-auth-fixture.mjs"}else{"tests/phase7-mail-fixture.mjs"})).Path
   & $d run --rm --pull never --network $n --mount "type=bind,source=$probe,target=/probe.mjs,readonly" node:22.23.3-bookworm node /probe.mjs "http://${auth}:9999" "http://${mail}:8025"
