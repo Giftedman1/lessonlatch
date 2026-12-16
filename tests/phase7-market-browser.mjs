@@ -438,7 +438,14 @@ try {
     await text("If registration succeeded, you can sign in now.");
   }
   async function signIn(email, path) {
-    await nav(path, "Welcome back");
+    await nav(
+      path,
+      path.includes("%2Feducator")
+        ? "Educator sign-in"
+        : path.includes("%2Fadmin")
+          ? "Administrator sign-in"
+          : "Welcome back",
+    );
     await field("Email", email);
     await field("Password", password);
     await button("Sign in");
@@ -447,7 +454,7 @@ try {
         page: location.pathname,
         error: document.querySelector("#auth-error")?.textContent?.trim(),
       }));
-      return state.page !== "/sign-in" || state.error ? state : null;
+      return !state.page.startsWith("/sign-in") || state.error ? state : null;
     }, "Sign-in response missing").then((state) => {
       if (state.error) throw Error(state.error);
     });
@@ -461,7 +468,7 @@ try {
   stage = "public educator signup";
   await signup(educator, true);
   await signIn(educator, "/sign-in?next=%2Feducator");
-  await text("Educator access required");
+  await text("My learning");
   await nav("/educator/onboarding", "Create your educator profile");
   await field("Display name", "Browser Writer");
   await button("Create educator profile");
@@ -739,8 +746,8 @@ try {
   sql(
     "insert into lessonlatch.market_admins select id from auth.users where email='phase7-admin@example.com';",
   );
-  await signIn(admin, "/sign-in");
-  await text("My learning");
+  await signIn(admin, "/sign-in?next=%2Fadmin");
+  await text("Marketplace administration");
   await nav("/admin", "Marketplace administration");
   await text("Browser workshop");
   await nav(draft + "?preview=1", "PRIVATE BROWSER LESSON");

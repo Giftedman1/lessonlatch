@@ -2,7 +2,7 @@ import { SimulatedCheckout } from "../simulated-checkout";
 import { LessonProgress } from "../lesson-progress";
 import { readLessonProgress } from "../../lib/lesson-progress";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { CourseArtwork } from "../course-artwork";
 import { ckb, dollars } from "../../lib/catalog";
 import {
@@ -63,7 +63,13 @@ export async function MarketCourseOverview({
         <h1>{course.title}</h1>
         <p>{course.summary}</p>
         <p>By {course.educator}</p>
-        <CourseArtwork source={"/api/v1/marketplace/files/" + course.cover} />
+        <CourseArtwork
+          source={
+            course.cover
+              ? "/api/v1/marketplace/files/" + course.cover
+              : undefined
+          }
+        />
         <div className="row">
           <Link className="btn" href={"/courses/" + slug + "/preview"}>
             Read the free preview
@@ -135,6 +141,23 @@ export async function MarketLesson({
 }) {
   const client = await marketClient();
   if (!client) notFound();
+  const {
+    data: { user },
+    error,
+  } = await client.auth.getUser();
+  if (
+    checkpoint &&
+    !user &&
+    (!error || error.name === "AuthSessionMissingError")
+  ) {
+    const course = await readMarketCourse(slug);
+    if (!course?.parts.some((part) => part.id === checkpoint && !part.preview))
+      notFound();
+    redirect(
+      "/sign-in?next=" +
+        encodeURIComponent("/courses/" + slug + "/learn/" + checkpoint),
+    );
+  }
   const partId =
     checkpoint ??
     (await readMarketCourse(slug))?.parts.find((p) => p.preview)?.id;
@@ -142,7 +165,6 @@ export async function MarketLesson({
   const reply = await client.rpc("market_content", { slug, part: partId });
   const part = marketPart.safeParse(reply.data).data;
   if (reply.error || !part) notFound();
-  const user = (await client.auth.getUser()).data.user;
   const progress = user ? await readLessonProgress(partId) : null;
   return (
     <section className="stack">

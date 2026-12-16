@@ -4,7 +4,11 @@ import { createClient } from "@supabase/supabase-js";
 import { supabaseConfig } from "../../lib/config";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { authEmailWorkflows, publicAuthEnabled } from "../../lib/public-auth";
+import {
+  authEmailWorkflows,
+  publicAuthEnabled,
+  publicRegistrationEnabled,
+} from "../../lib/public-auth";
 import { authToken } from "../../lib/email-token";
 import { serverSupabase } from "../../lib/supabase";
 
@@ -33,7 +37,10 @@ function ephemeralAuth() {
 }
 
 export async function registerPublic(form: FormData) {
-  if (!publicAuthEnabled()) redirect("/sign-in");
+  if (!publicRegistrationEnabled())
+    redirect(
+      form.get("as") === "educator" ? "/sign-in?next=%2Feducator" : "/sign-in",
+    );
   const email = emailSchema.safeParse(form.get("email"));
   const password = passwordSchema.safeParse(form.get("password"));
   if (!email.success || !password.success) redirect("/register?status=invalid");

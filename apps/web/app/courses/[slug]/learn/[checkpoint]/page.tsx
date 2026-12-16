@@ -1,6 +1,7 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { MarketLesson } from "../../../market-content";
 import { z } from "zod";
+import { serverSupabase } from "../../../../../lib/supabase";
 import { LessonReader } from "../../../../lesson-reader";
 import { readCourseRelease } from "../../../../../lib/course-release";
 
@@ -28,6 +29,17 @@ export default async function Page({
   if (!release && z.uuid().safeParse(checkpoint).success)
     return <MarketLesson slug={slug} checkpoint={checkpoint} />;
   if (!release || slug !== release.course.slug || !lesson) notFound();
+  const client = await serverSupabase();
+  const auth = await client?.auth.getUser();
+  if (
+    auth &&
+    !auth.data.user &&
+    (!auth.error || auth.error.name === "AuthSessionMissingError")
+  )
+    redirect(
+      "/sign-in?next=" +
+        encodeURIComponent("/courses/" + slug + "/learn/" + checkpoint),
+    );
   return (
     <LessonReader
       release={release}

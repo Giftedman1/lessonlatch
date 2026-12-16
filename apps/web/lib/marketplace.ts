@@ -119,7 +119,7 @@ const publicCourse = z.object({
   bio: z.string(),
   expertise: z.string(),
   salesSuspended: z.boolean(),
-  cover: z.uuid(),
+  cover: z.uuid().nullish(),
   parts: z.array(
     z.object({
       id: z.uuid(),

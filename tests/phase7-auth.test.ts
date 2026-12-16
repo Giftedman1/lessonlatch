@@ -4,8 +4,13 @@ import {
   authEmailWorkflows,
   marketplaceEnabled,
   publicAuthEnabled,
+  publicRegistrationEnabled,
 } from "../apps/web/lib/public-auth";
 import { authToken } from "../apps/web/lib/email-token";
+import {
+  authorizedSignInDestination,
+  requestedSignInDestination,
+} from "../apps/web/lib/sign-in-destination";
 
 const project = "abcdefghijklmnopqrst";
 const enabled = {
@@ -65,6 +70,15 @@ test("the production opt-in requires the approved project and excludes simulatio
     LESSONLATCH_SIMULATION_ENABLED: "0",
   };
   assert.equal(publicAuthEnabled(production), true);
+  assert.equal(publicRegistrationEnabled(enabled), true);
+  assert.equal(publicRegistrationEnabled(production), false);
+  assert.equal(
+    publicRegistrationEnabled({
+      ...production,
+      LESSONLATCH_PUBLIC_REGISTRATION: "1",
+    }),
+    true,
+  );
   assert.equal(authEmailWorkflows(production), false);
   const emailPilot = { ...production, LESSONLATCH_AUTH_EMAIL_WORKFLOWS: "1" };
   assert.equal(authEmailWorkflows(emailPilot), true);
@@ -82,4 +96,42 @@ test("the production opt-in requires the approved project and excludes simulatio
     assert.equal(publicAuthEnabled({ ...production, ...change }), false);
     assert.equal(authEmailWorkflows({ ...emailPilot, ...change }), false);
   }
+});
+
+test("post-sign-in destinations honor verified roles and safe course return paths", () => {
+  const learner = { admin: false, educator: false };
+  const educator = { admin: false, educator: true };
+  const admin = { admin: true, educator: false };
+  const lesson =
+    "/courses/qa-course/learn/c465c477-956b-4417-a71d-8f6e53b376d8";
+  assert.equal(
+    authorizedSignInDestination(requestedSignInDestination("/admin"), learner),
+    "/account",
+  );
+  assert.equal(
+    authorizedSignInDestination(
+      requestedSignInDestination("/educator"),
+      learner,
+    ),
+    "/account",
+  );
+  assert.equal(
+    authorizedSignInDestination(requestedSignInDestination("/admin"), educator),
+    "/educator",
+  );
+  assert.equal(authorizedSignInDestination(undefined, educator), "/educator");
+  assert.equal(authorizedSignInDestination(undefined, admin), "/admin");
+  assert.equal(
+    authorizedSignInDestination(requestedSignInDestination(lesson), learner),
+    lesson,
+  );
+  for (const path of [
+    "//outside.invalid",
+    "https://outside.invalid",
+    "/courses/../admin",
+    "/courses/a?next=/admin",
+    "/courses/%2f%2foutside.invalid",
+    "/admin?next=//outside.invalid",
+  ])
+    assert.equal(requestedSignInDestination(path), undefined);
 });

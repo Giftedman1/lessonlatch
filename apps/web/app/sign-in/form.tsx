@@ -3,19 +3,26 @@
 import { createBrowserClient } from "@supabase/ssr";
 import { signInInput } from "@lessonlatch/validation";
 import { useRouter } from "next/navigation";
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import type { Database } from "@lessonlatch/database";
+
+const subscribeToHydration = () => () => {};
 
 export function SignInForm({
   url,
   publishableKey,
-  next = "/account",
+  next,
 }: {
   url: string;
   publishableKey: string;
   next?: string;
 }) {
   const router = useRouter();
+  const hydrated = useSyncExternalStore(
+    subscribeToHydration,
+    () => true,
+    () => false,
+  );
   const alert = useRef<HTMLParagraphElement>(null);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
@@ -25,7 +32,7 @@ export function SignInForm({
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (pending) return;
+    if (!hydrated || pending) return;
     const form = new FormData(event.currentTarget);
     const credentials = signInInput.safeParse({
       email: form.get("email"),
@@ -44,7 +51,9 @@ export function SignInForm({
         reject("Sign-in failed. Check your email address and password.");
         return;
       }
-      router.replace(next);
+      router.replace(
+        "/sign-in/continue" + (next ? "?next=" + encodeURIComponent(next) : ""),
+      );
       router.refresh();
     } catch {
       reject("Sign-in is temporarily unavailable.");
@@ -53,7 +62,7 @@ export function SignInForm({
     }
   }
   return (
-    <form onSubmit={submit} className="stack" aria-busy={pending}>
+    <form method="post" onSubmit={submit} className="stack" aria-busy={pending}>
       <p
         id="auth-error"
         className={error ? "notice error" : ""}
@@ -83,7 +92,7 @@ export function SignInForm({
         aria-describedby={error ? "auth-error" : undefined}
       />
       <div>
-        <button disabled={pending} type="submit" className="btn">
+        <button disabled={!hydrated || pending} type="submit" className="btn">
           {pending ? "Signing in…" : "Sign in"}
         </button>
       </div>

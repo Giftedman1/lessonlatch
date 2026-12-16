@@ -8,7 +8,7 @@ import { OwnershipDemo } from "./ownership-demo";
 
 const description =
   "Explore courses, try a free lesson, and use eligible checkpoint purchases as credit toward the full course.";
-import { publicAuthEnabled } from "../lib/public-auth";
+import { publicRegistrationEnabled } from "../lib/public-auth";
 
 export const metadata: Metadata = {
   title: { absolute: "LessonLatch — Unlock knowledge. Pay as you progress." },
@@ -103,7 +103,7 @@ export default async function Landing() {
             <a className="btn alt" href="#learn-to-own">
               How it works
             </a>
-            {publicAuthEnabled() && (
+            {publicRegistrationEnabled() && (
               <Link className="btn alt" href="/register">
                 Create a learner account
               </Link>
@@ -300,10 +300,10 @@ export default async function Landing() {
             those purchases toward full ownership. Your educator workspace shows
             sales and your share of each settled purchase.
           </p>
-          <Link className="inline-link" href="/educator">
-            Open educator workspace
+          <Link className="inline-link" href="/sign-in?next=%2Feducator">
+            Already registered? Sign in
           </Link>
-          {publicAuthEnabled() ? (
+          {publicRegistrationEnabled() ? (
             <p>
               <Link className="inline-link" href="/register?as=educator">
                 Register as an educator

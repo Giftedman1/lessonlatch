@@ -21,19 +21,10 @@ export function DiscoveryCourseCard({
   );
   const Heading = heading;
   return (
-    <article
-      className={
-        "discovery-card" + (course.cover ? "" : " discovery-card-text")
-      }
-    >
-      {course.cover && (
-        <div className="discovery-cover">
-          <CourseArtwork
-            source={course.cover}
-            variant={course.artworkVariant}
-          />
-        </div>
-      )}
+    <article className="discovery-card">
+      <div className="discovery-cover">
+        <CourseArtwork source={course.cover} variant={course.artworkVariant} />
+      </div>
       <div className="discovery-card-body">
         {course.previewHref && (
           <span className="tag discovery-preview-tag">Free preview</span>

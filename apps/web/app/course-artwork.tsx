@@ -1,5 +1,6 @@
 import Image from "next/image";
 import "./course-artwork.css";
+import { MarketCourseCover } from "./market-course-cover";
 
 // Derived from the five synthetic rows in the published v1.0.0 public preview.
 const publicSample = [
@@ -15,20 +16,15 @@ export function CourseArtwork({
   variant,
   compact = false,
 }: {
-  source: string;
+  source?: string;
   variant?: "telecom-case";
   compact?: boolean;
 }) {
+  if (!source || source.startsWith("/api/v1/marketplace/files/"))
+    return <MarketCourseCover source={source} />;
+
   if (variant !== "telecom-case")
-    return (
-      <Image
-        src={source}
-        width={480}
-        height={270}
-        alt=""
-        unoptimized={source.startsWith("/api/v1/marketplace/files/")}
-      />
-    );
+    return <Image src={source} width={480} height={270} alt="" />;
 
   // The cover is supplementary to the complete course title in the adjacent HTML.
   return (

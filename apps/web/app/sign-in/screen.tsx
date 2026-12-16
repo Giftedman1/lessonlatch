@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { supabaseConfig } from "../../lib/config";
-import { authEmailWorkflows, publicAuthEnabled } from "../../lib/public-auth";
+import {
+  authEmailWorkflows,
+  publicRegistrationEnabled,
+} from "../../lib/public-auth";
 import { registerPublic } from "../auth/actions";
 import { SignInForm } from "./form";
+import { requestedSignInDestination } from "../../lib/sign-in-destination";
 
 export function AuthScreen({
   register = false,
@@ -16,40 +20,48 @@ export function AuthScreen({
   next?: string;
 }) {
   const config = supabaseConfig();
-  const publicAuth = publicAuthEnabled();
-  if (register && !publicAuth)
+  const registrationOpen = publicRegistrationEnabled();
+  const destination = requestedSignInDestination(next);
+  const isAdmin = destination === "/admin";
+  const isEducator = educator || destination === "/educator";
+  const educatorSignIn = "/sign-in?next=%2Feducator";
+  if (register && !registrationOpen)
     return (
       <p>
-        Accounts are issued by invitation. <Link href="/sign-in">Sign in</Link>
+        Accounts are issued by invitation.{" "}
+        <Link href={isEducator ? educatorSignIn : "/sign-in"}>Sign in</Link>
       </p>
     );
-
-  const destination =
-    typeof next === "string" &&
-    (/^\/courses\/[a-z0-9-]+(?:\/learn\/[a-z0-9-]+)?$/.test(next) ||
-      next === "/educator")
-      ? next
-      : "/account";
 
   return (
     <section className="panel auth-layout">
       <div className="stack">
         <p className="eyebrow">
-          {educator || destination === "/educator"
-            ? "For educators"
-            : "For learners"}
+          {isAdmin
+            ? "For administrators"
+            : isEducator
+              ? "For educators"
+              : "For learners"}
         </p>
         <h1>
           {register
             ? educator
               ? "Register as an educator"
               : "Create your learner account"
-            : "Welcome back"}
+            : isAdmin
+              ? "Administrator sign-in"
+              : isEducator
+                ? "Educator sign-in"
+                : "Welcome back"}
         </h1>
         <p className="muted">
           {register
             ? "Use one account to learn and teach. Register, then sign in with your email and password."
-            : "Sign in with the account you use for your courses, purchases and receipts."}
+            : isAdmin
+              ? "Sign in with your authorized marketplace administrator account."
+              : isEducator
+                ? "Sign in to manage courses, submit checkpoints for review and see your earnings."
+                : "Sign in with the account you use for your courses, purchases and receipts."}
         </p>
         {register ? (
           <>
@@ -89,7 +101,10 @@ export function AuthScreen({
                 <button className="btn">Create account</button>
               </div>
             </form>
-            <Link className="inline-link" href="/sign-in">
+            <Link
+              className="inline-link"
+              href={isEducator ? educatorSignIn : "/sign-in"}
+            >
               Already registered? Sign in
             </Link>
           </>
@@ -105,18 +120,18 @@ export function AuthScreen({
               publishableKey={config.key}
               next={destination}
             />
-            {publicAuth && (
+            {!isAdmin && (
               <div className="row">
-                <Link
-                  className="inline-link"
-                  href={
-                    destination === "/educator"
-                      ? "/register?as=educator"
-                      : "/register"
-                  }
-                >
-                  Create an account
-                </Link>
+                {registrationOpen && (
+                  <Link
+                    className="inline-link"
+                    href={isEducator ? "/register?as=educator" : "/register"}
+                  >
+                    {isEducator
+                      ? "Register as an educator"
+                      : "Create a learner account"}
+                  </Link>
+                )}
                 {authEmailWorkflows() ? (
                   <Link className="inline-link" href="/auth/recovery">
                     Forgot your password?

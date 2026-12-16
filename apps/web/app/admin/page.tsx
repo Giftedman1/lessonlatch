@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { adminView, marketClient } from "../../lib/marketplace";
 import { moderate } from "./actions";
 
@@ -49,6 +49,13 @@ export default async function Admin({
 }) {
   const client = await marketClient();
   if (!client) notFound();
+  const {
+    data: { user },
+    error,
+  } = await client.auth.getUser();
+  if (!user && (!error || error.name === "AuthSessionMissingError"))
+    redirect("/sign-in?next=%2Fadmin");
+  if (!user) notFound();
   const result = await client.rpc("market_workspace", { kind: "admin" });
   const view = adminView.safeParse(result.data).data;
   if (result.error || !view) notFound();

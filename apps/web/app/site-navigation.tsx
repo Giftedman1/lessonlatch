@@ -15,9 +15,11 @@ const links = [
 export function SiteNavigation({
   email,
   signedIn,
+  registrationOpen,
 }: {
   email?: string;
   signedIn: boolean;
+  registrationOpen: boolean;
 }) {
   const menu = useRef<HTMLDetailsElement>(null);
   const pathname = usePathname();
@@ -71,9 +73,11 @@ export function SiteNavigation({
             <Link href="/sign-in" className="nav-link" onClick={close}>
               Sign in
             </Link>
-            <Link href="/register" className="btn" onClick={close}>
-              Get started
-            </Link>
+            {registrationOpen && (
+              <Link href="/register" className="btn" onClick={close}>
+                Get started
+              </Link>
+            )}
           </>
         )}
       </>

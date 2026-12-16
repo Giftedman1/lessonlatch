@@ -44,3 +44,11 @@ export function authEmailWorkflows(env = process.env) {
 export function marketplaceEnabled(env = process.env) {
   return publicAuthEnabled(env) && env.LESSONLATCH_MARKETPLACE === "1";
 }
+
+export function publicRegistrationEnabled(env = process.env) {
+  return (
+    publicAuthEnabled(env) &&
+    (env.LESSONLATCH_MARKETPLACE_PRODUCTION !== "1" ||
+      env.LESSONLATCH_PUBLIC_REGISTRATION === "1")
+  );
+}

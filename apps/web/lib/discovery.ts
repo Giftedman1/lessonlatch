@@ -41,7 +41,9 @@ export const readDiscovery = cache(async () => {
                 ...course,
                 ...(market && {
                   category: market.category,
-                  cover: "/api/v1/marketplace/files/" + market.cover,
+                  cover: market.cover
+                    ? "/api/v1/marketplace/files/" + market.cover
+                    : undefined,
                   previewHref: "/courses/" + course.slug + "/preview",
                 }),
                 displayTitle: curriculum?.course.title ?? course.title,

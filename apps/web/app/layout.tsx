@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import "./discovery.css";
+import { publicRegistrationEnabled } from "../lib/public-auth";
 import { readDiscovery } from "../lib/discovery";
 import { serverSupabase } from "../lib/supabase";
 import { CourseSearch } from "./course-search";
@@ -73,7 +74,11 @@ export default async function Layout({
                 }),
               )}
             />
-            <SiteNavigation signedIn={Boolean(user)} email={user?.email} />
+            <SiteNavigation
+              signedIn={Boolean(user)}
+              email={user?.email}
+              registrationOpen={publicRegistrationEnabled()}
+            />
           </div>
         </header>
         <main className="shell page" id="content" tabIndex={-1}>
