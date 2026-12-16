@@ -592,10 +592,29 @@ try {
     assert.ok(path, "Fixture object key exists");
     return path;
   }
+  function metadata(key, token) {
+    return storageCall(
+      "object/info/authenticated/" + storageBucket + "/" + key,
+      token,
+    );
+  }
+
   const ownerToken = await passwordToken(educator);
   const paidKey = storageKey("exercise.txt");
   const coverKey = storageKey("cover.png");
   const previewKey = storageKey("preview.txt");
+  await denied(
+    metadata(paidKey, ownerToken),
+    "Reproduce live metadata failure with migration 023",
+  );
+  sql(
+    await readFile(
+      "supabase/proposed/202612120024_marketplace_storage_metadata_preflight.sql",
+      "utf8",
+    ),
+  );
+  assert.equal((await metadata(paidKey, ownerToken)).status, 200);
+  await denied(metadata(paidKey, anon), "Anonymous metadata preflight");
   const objectPath = "object/" + storageBucket + "/";
   assert.equal(
     await (await download(paidKey, ownerToken)).text(),
@@ -757,6 +776,7 @@ try {
     "Published preview fixture",
   );
   assert.equal((await download(coverKey, anon)).status, 200);
+  assert.equal((await metadata(previewKey, anon)).status, 200);
   await denied(
     download(paidKey, anon),
     "Anonymous private download after publication",
@@ -876,6 +896,7 @@ try {
     [learnerToken, "unentitled learner"],
   ]) {
     await denied(download(paidKey, token), label + " protected download");
+    await denied(metadata(paidKey, token), label + " protected metadata");
     await denied(
       storageCall(objectPath + forgedKey, token, "POST", "unapproved", {
         "Content-Type": "text/plain",
