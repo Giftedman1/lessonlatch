@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FragmentLink } from "./fragment-link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import { signOut } from "./account/actions";
@@ -27,17 +28,28 @@ export function SiteNavigation({
   function entries() {
     return (
       <>
-        {links.map(([href, label]) => (
-          <Link
-            key={href}
-            href={href}
-            className="nav-link"
-            aria-current={pathname === href ? "page" : undefined}
-            onClick={close}
-          >
-            {label}
-          </Link>
-        ))}
+        {links.map(([href, label]) =>
+          href.includes("#") ? (
+            <FragmentLink
+              key={href}
+              href={href}
+              className="nav-link"
+              onClick={close}
+            >
+              {label}
+            </FragmentLink>
+          ) : (
+            <Link
+              key={href}
+              href={href}
+              className="nav-link"
+              aria-current={pathname === href ? "page" : undefined}
+              onClick={close}
+            >
+              {label}
+            </Link>
+          ),
+        )}
         {signedIn ? (
           <>
             <Link

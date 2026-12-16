@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FragmentLink } from "../fragment-link";
 import { checkoutSandbox } from "@lessonlatch/database/checkout-sandbox";
 import { redirect } from "next/navigation";
 import { readDiscovery } from "../../lib/discovery";
@@ -38,9 +39,9 @@ export default async function EducatorPage() {
               Create an educator profile
             </Link>
           )}
-          <Link className="inline-link" href="/#educators">
+          <FragmentLink className="inline-link" href="/#educators">
             For educators
-          </Link>
+          </FragmentLink>
         </div>
       </section>
     );

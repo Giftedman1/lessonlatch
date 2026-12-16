@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FragmentLink } from "./fragment-link";
 import Image from "next/image";
 import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
@@ -91,8 +92,8 @@ export default async function Layout({
             <nav aria-label="Footer navigation">
               <Link href="/catalogue">Explore courses</Link>
               <Link href="/how-it-works">How it works</Link>
-              <Link href="/#educators">For educators</Link>
-              <Link href="/#faq">FAQ</Link>
+              <FragmentLink href="/#educators">For educators</FragmentLink>
+              <FragmentLink href="/#faq">FAQ</FragmentLink>
               <Link href="/support">Support</Link>
               <Link href="/support#terms">Terms</Link>
               <Link href="/support#privacy">Privacy</Link>

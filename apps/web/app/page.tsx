@@ -293,11 +293,12 @@ export default async function Landing() {
       <section className="landing-section landing-educators" id="educators">
         <div>
           <p className="landing-eyebrow">For educators</p>
-          <h2>Give learners more ways to start</h2>
+          <h2>Sell your course one checkpoint at a time</h2>
           <p>
-            Let learners try a free lesson before buying. They can purchase one
-            checkpoint at a time and apply eligible purchases toward the price
-            of the full course.
+            Build a course with a free preview and paid checkpoints, then submit
+            it for review. Learners can buy individual checkpoints and apply
+            those purchases toward full ownership. Your educator workspace shows
+            sales and your share of each settled purchase.
           </p>
           <Link className="inline-link" href="/educator">
             Open educator workspace
@@ -311,7 +312,7 @@ export default async function Landing() {
           ) : (
             <p className="micro muted">
               The workspace is available to existing educators. Public educator
-              registration and course publishing are unavailable.
+              registration is closed.
             </p>
           )}
         </div>
