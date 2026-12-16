@@ -239,7 +239,7 @@ try {
     .sort())
     sql(await readFile("supabase/migrations/" + file, "utf8"));
   for (const file of (await readdir("supabase/proposed"))
-    .filter((f) => /^2026121200(?:1[6-9]|2[0-3])_/.test(f))
+    .filter((f) => /^2026121200(?:1[6-9]|2[0-35])_/.test(f))
     .sort())
     sql(await readFile("supabase/proposed/" + file, "utf8"));
   container("rest", "public.ecr.aws/supabase/postgrest:v16.5", 3000, {
@@ -784,7 +784,7 @@ try {
   assert.equal((await fetch(app + "/auth/recovery")).status, 404);
   await nav("/support", "LessonLatch support");
   await text("Automated email recovery is currently unavailable.");
-  stage = "authored progress and inline budget";
+  stage = "authored progress and fixed-price checkout";
   const learner = "phase7-progress@example.com";
   await signup(learner, false);
   await signIn(learner, "/sign-in");
@@ -836,21 +836,30 @@ try {
     mobile: true,
   });
   await button("Buy checkpoint");
-  await text("Authorize a learning budget");
-  assert.equal(
-    await js(() => {
-      const dialog = document.querySelector("dialog[open]");
-      if (!dialog) return false;
-      const bounds = dialog.getBoundingClientRect();
-      return (
-        bounds.left >= 0 &&
-        bounds.right <= window.innerWidth &&
-        dialog.scrollWidth <= dialog.clientWidth
-      );
-    }),
-    true,
-    "Inline budget dialog fits at 390 px",
-  );
+  await text("This confirmation applies only to the purchase shown.");
+  for (const width of [390, 1440]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width,
+      height: 900,
+      deviceScaleFactor: 1,
+      mobile: width === 390,
+    });
+    assert.equal(
+      await js(() => {
+        const dialog = document.querySelector("dialog[open]");
+        if (!dialog) return false;
+        const bounds = dialog.getBoundingClientRect();
+        return (
+          bounds.left >= 0 &&
+          bounds.right <= window.innerWidth &&
+          dialog.scrollWidth <= dialog.clientWidth &&
+          !dialog.querySelector('input[type="checkbox"]')
+        );
+      }),
+      true,
+      "Purchase-only dialog fits at " + width + "px",
+    );
+  }
   const disabled = (label) =>
     js(
       (label) =>
@@ -859,19 +868,11 @@ try {
         )?.disabled,
       label,
     );
-  assert.equal(await disabled("Save budget and refresh quote"), true);
-  assert.equal(await disabled("Confirm Testnet purchase"), true);
-  await js(() =>
-    document.querySelector("dialog[open] input[type=checkbox]").click(),
-  );
-  await button("Save budget and refresh quote");
-  await until(
-    async () => (await disabled("Confirm Testnet purchase")) === false,
-    "Refreshed quote with separate confirmation",
-  );
+  assert.equal(await disabled("Save budget and refresh quote"), undefined);
+  assert.equal(await disabled("Confirm Testnet purchase"), false);
   assert.match(
     sql(
-      "select case when count(*)=0 then 'no_order' else 'unexpected_order' end from lessonlatch.intents;",
+      "select case when not exists(select from lessonlatch.intents) and not exists(select from lessonlatch.budgets) then 'no_order' else 'unexpected_order' end;",
     ),
     /no_order/,
   );
@@ -913,6 +914,8 @@ try {
       "select program_id into p from lessonlatch.market_control; " +
       "select id into v from lessonlatch.price_versions where course_id=c; " +
       "select id into q from lessonlatch.quotes where learner_id=l and course_id=c order by expires_at desc limit 1; " +
+      "insert into lessonlatch.budgets(learner_id,program_id,limit_shannons,authorized_at) " +
+      "values(l,p,15000000,clock_timestamp()); " +
       "insert into lessonlatch.intents(quote_id,learner_id,program_id,course_id,idempotency_key,status) " +
       "values(q,l,p,c,'storage-only-fixture','fulfilled') returning id into i; " +
       "insert into lessonlatch.receipts(intent_id,learner_id,course_id,educator_id,price_version_id,genesis,payment_hash,merchant_identity,reference_cents,principal,commission_cents,commission_shannons,payer_fee) " +

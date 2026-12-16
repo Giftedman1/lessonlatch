@@ -1,5 +1,4 @@
 import { SimulatedCheckout } from "../simulated-checkout";
-import type { marketCheckoutState } from "../../lib/marketplace";
 import { LessonProgress } from "../lesson-progress";
 import { readLessonProgress } from "../../lib/lesson-progress";
 import Link from "next/link";
@@ -17,13 +16,13 @@ export async function MarketCourseOverview({
   account,
   learner,
   email,
-  inlineBudget,
+  sponsored,
 }: {
   slug: string;
   account: readonly string[];
   learner?: string;
   email?: string;
-  inlineBudget?: Awaited<ReturnType<typeof marketCheckoutState>>;
+  sponsored?: boolean;
 }) {
   const course = await readMarketCourse(slug);
   if (!course) return null;
@@ -44,14 +43,14 @@ export async function MarketCourseOverview({
       })),
   };
   const checkout =
-    learner && inlineBudget
+    learner && sponsored
       ? {
           learnerId: learner,
-          inlineBudget,
+          sponsored,
           courseId: course.id,
           course: offer,
           email,
-          available: inlineBudget.available,
+          available: "0",
           returnTo: "/courses/" + slug,
         }
       : null;

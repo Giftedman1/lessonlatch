@@ -3,7 +3,7 @@ import { execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { promisify } from "node:util";
 
-const [docker, container] = process.argv.slice(2);
+const [docker, container, mode] = process.argv.slice(2);
 if (!docker || !/^lessonlatch-phase7-auth-[a-f0-9]{8}-db$/.test(container))
   throw Error("An isolated Phase 7 fixture database is required");
 const execute = promisify(execFile);
@@ -45,9 +45,11 @@ const asBuyer = (id) =>
   "set role authenticated; set request.jwt.claim.sub='" + id + "';";
 const quoteIds = await Promise.all(
   buyerIds.map(async (buyer) => {
-    await sql(
-      asBuyer(buyer) + "select public.market_authorize_budget(15000000,true);",
-    );
+    if (mode !== "fixed-price")
+      await sql(
+        asBuyer(buyer) +
+          "select public.market_authorize_budget(15000000,true);",
+      );
     return sql(
       asBuyer(buyer) +
         `select public.market_quote(c.id,k.id)->>'quoteId'

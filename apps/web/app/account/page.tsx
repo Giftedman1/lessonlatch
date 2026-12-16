@@ -114,9 +114,11 @@ export default async function Account({
           <Link className="inline-link" href="#history">
             Purchase history
           </Link>
-          <Link className="inline-link" href="#budget">
-            Learning budget
-          </Link>
+          {!marketplace && (
+            <Link className="inline-link" href="#budget">
+              Learning budget
+            </Link>
+          )}
           {(earnings || pudgeEarnings) && (
             <Link className="inline-link" href="/educator">
               Educator workspace
@@ -157,18 +159,20 @@ export default async function Account({
         authored={authored}
       />
       <PurchaseHistory orders={activity} kinds={kinds} />
-      <div className="split two section">
-        <SpendingBudget
-          account={account}
-          authorize={
-            canUpdateAccount || account.canUseSandbox
-              ? authorizeBudget
-              : undefined
-          }
-          next={query.next}
-          result={query.budget}
-          courseHref={featured && "/courses/" + featured.slug}
-        />
+      <div className={marketplace ? "section" : "split two section"}>
+        {!marketplace && (
+          <SpendingBudget
+            account={account}
+            authorize={
+              canUpdateAccount || account.canUseSandbox
+                ? authorizeBudget
+                : undefined
+            }
+            next={query.next}
+            result={query.budget}
+            courseHref={featured && "/courses/" + featured.slug}
+          />
+        )}
         <section id="progress" className="panel stack">
           <h2>Learning progress</h2>
           <p className="muted">
@@ -242,9 +246,11 @@ export default async function Account({
           <Link className="inline-link" href="#history">
             Purchase history
           </Link>
-          <Link className="inline-link" href="#budget">
-            Learning budget
-          </Link>
+          {!marketplace && (
+            <Link className="inline-link" href="#budget">
+              Learning budget
+            </Link>
+          )}
         </nav>
         <form action={signOut}>
           <button type="submit" className="btn alt">

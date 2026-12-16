@@ -54,13 +54,11 @@ export default async function CoursePage({
     );
   const course = catalogue.courses.find((item) => item.slug === slug);
   if (!course) notFound();
-  const inlineBudget = account
-    ? await marketCheckoutState(course.id)
-    : undefined;
+  const sponsored = account ? await marketCheckoutState(course.id) : false;
   const authored = await MarketCourseOverview({
     learner: account?.userId,
     email: account?.email,
-    inlineBudget,
+    sponsored,
     slug,
     account:
       account?.library
@@ -73,7 +71,7 @@ export default async function CoursePage({
   const curriculum = release ? await readCurriculum(release) : null;
   const published = catalogue.source === "database";
   const checkout = marketplaceEnabled()
-    ? inlineBudget
+    ? sponsored
       ? "pudge"
       : "paused"
     : courseCheckout({
@@ -92,8 +90,8 @@ export default async function CoursePage({
       curriculum={curriculum}
       published={published}
       progress={query.progress}
-      budgetSaved={query.budget === "saved"}
-      inlineBudget={inlineBudget}
+      budgetSaved={!marketplaceEnabled() && query.budget === "saved"}
+      sponsored={sponsored}
     />
   );
 }

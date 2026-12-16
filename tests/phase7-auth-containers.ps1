@@ -1,4 +1,4 @@
-param([switch]$Immediate)
+param([switch]$Immediate,[switch]$FixedPrice)
 $ErrorActionPreference='Stop'
 $d=Join-Path (Get-Process com.docker.backend | Select-Object -First 1 -ExpandProperty Path | Split-Path) 'bin/docker.exe'
 $n='lessonlatch-phase7-auth-'+[guid]::NewGuid().ToString('N').Substring(0,8)
@@ -34,7 +34,16 @@ try {
     [IO.File]::ReadAllText($f.FullName) | & $d exec -i $pg psql -X -q -1 -v ON_ERROR_STOP=1 -U supabase_admin -d postgres
     if($LASTEXITCODE -ne 0){throw "$($f.Name) failed"}
   }
-  node tests/phase7-global-cap.mjs $d $pg
+  if($FixedPrice) {
+    foreach($f in @(Get-Item supabase/proposed/202612120025_marketplace_purchase_only.sql,tests/database/phase7-fixed-price.test.sql)) {
+      "Running $($f.Name)"
+      [IO.File]::ReadAllText($f.FullName) | & $d exec -i $pg psql -X -q -1 -v ON_ERROR_STOP=1 -U supabase_admin -d postgres
+      if($LASTEXITCODE -ne 0){throw "$($f.Name) failed"}
+    }
+    node tests/phase7-global-cap.mjs $d $pg fixed-price
+  } else {
+    node tests/phase7-global-cap.mjs $d $pg
+  }
   if($LASTEXITCODE -ne 0){throw "Concurrent global-cap fixture failed"}
   'Disposable DB permissions passed'
   $probe=(Resolve-Path $(if($Immediate){"tests/phase7-immediate-auth-fixture.mjs"}else{"tests/phase7-mail-fixture.mjs"})).Path

@@ -1,6 +1,5 @@
 import "server-only";
 import { z } from "zod";
-import { learningBudgetShannons } from "./learning-budget";
 import { marketClient } from "./marketplace";
 import { sameOrigin } from "./config";
 import { json } from "./simulation";
@@ -17,13 +16,9 @@ const confirmInput = z.strictObject({
   quoteId: uuid,
   accepted: z.literal(true),
 });
-const budgetInput = z.strictObject({
-  limitCkb: z.string().max(32),
-  consent: z.literal(true),
-});
 const errors: Record<string, number> = {
-  budget_rejected: 422,
-  budget_exceeded: 422,
+  allowance_exceeded: 422,
+  price_version_unavailable: 409,
   already_owned: 409,
   quote_stale: 409,
   coverage_busy: 409,
@@ -44,6 +39,7 @@ export async function sponsoredCheckout(
   const fail = (code: string, status: number) =>
     json({ error: { code } }, status);
   if (!sameOrigin(request)) return fail("invalid_origin", 403);
+  if (operation === "budget") return fail("checkout_paused", 403);
   const client = await marketClient();
   if (!client) return fail("checkout_paused", 503);
   if (!(await client.auth.getUser()).data.user)
@@ -57,15 +53,7 @@ export async function sponsoredCheckout(
     return fail("invalid_request", 400);
   }
   let result;
-  if (operation === "budget") {
-    const input = budgetInput.safeParse(data).data;
-    const limit = input && learningBudgetShannons(input.limitCkb);
-    if (!limit) return fail("budget_rejected", 422);
-    result = await client.rpc("market_authorize_budget", {
-      limit_shannons: limit,
-      consent: true,
-    });
-  } else if (operation === "quote") {
+  if (operation === "quote") {
     const input = quoteInput.safeParse(data).data;
     if (!input) return fail("invalid_quote_request", 400);
     result = await client.rpc("market_quote", {
@@ -93,8 +81,5 @@ export async function sponsoredCheckout(
     .data?.error;
   if (code && Object.hasOwn(errors, code)) return fail(code, errors[code]!);
   if (code) return fail("checkout_paused", 503);
-  return json(
-    result.data,
-    operation === "confirm" ? 202 : operation === "quote" ? 201 : 200,
-  );
+  return json(result.data, operation === "confirm" ? 202 : 201);
 }

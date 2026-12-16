@@ -60,8 +60,8 @@ const questions = [
     "An upgrade unlocks the remaining checkpoints. Eligible purchases reduce the course price. Checkout shows the maximum routing fee separately.",
   ],
   [
-    "What does a learning budget authorize?",
-    "You set a maximum for eligible purchases and routing fees. Authorizing a learning budget does not charge you. You confirm each purchase separately.",
+    "What does purchase confirmation authorize?",
+    "You confirm the specific checkpoint, upgrade, or full course at the price shown. Testnet sponsorship is subject to eligibility and availability.",
   ],
   [
     "Are the payments and USD prices real money?",

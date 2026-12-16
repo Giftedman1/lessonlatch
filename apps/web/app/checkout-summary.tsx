@@ -40,7 +40,7 @@ export function CheckoutSummary({
   available,
   authorized,
   returnTo,
-  budget,
+  sponsored = false,
 }: {
   quote: z.infer<typeof quoteSchema>;
   course: CheckoutCourse;
@@ -48,7 +48,7 @@ export function CheckoutSummary({
   available: string;
   authorized?: boolean;
   returnTo: string;
-  budget?: { held: string; settled: string; limit: string | null };
+  sponsored?: boolean;
 }) {
   const included = new Set(quote.uncoveredCheckpointIds);
   const short = BigInt(available) < BigInt(quote.maxDebitShannons);
@@ -81,9 +81,9 @@ export function CheckoutSummary({
       <div className="checkout-columns">
         <section
           className="panel stack checkout-amounts"
-          aria-label="Price and learning budget"
+          aria-label="Purchase price"
         >
-          <h3>Price and learning budget</h3>
+          <h3>Purchase price</h3>
           <dl className="details-list micro">
             <dt>USD reference price</dt>
             <dd className="figure">{dollars(quote.referencePriceCents)} USD</dd>
@@ -103,24 +103,14 @@ export function CheckoutSummary({
             <dd className="figure">
               <strong>{ckb(quote.maxDebitShannons)}</strong>
             </dd>
-            {budget && (
+            {!sponsored && (
               <>
-                <dt>Authorized total</dt>
-                <dd>{budget.limit === null ? "None" : ckb(budget.limit)}</dd>
-                <dt>Reserved</dt>
-                <dd>{ckb(budget.held)}</dd>
-                <dt>Settled spending</dt>
-                <dd>{ckb(budget.settled)}</dd>
+                <dt>Available learning budget</dt>
+                <dd className="figure">{ckb(available)}</dd>
               </>
             )}
-            <dt>Available learning budget</dt>
-            <dd className="figure">{ckb(available)}</dd>
-            {budget && (
-              <>
-                <dt>Available after maximum charge</dt>
-                <dd>{ckb(remaining(available, quote.maxDebitShannons))}</dd>
-              </>
-            )}
+            <dt>Full course price (USD reference)</dt>
+            <dd className="figure">{dollars(quote.referenceFullCents)}</dd>
             <dt>Credit toward the full course</dt>
             <dd className="figure">{dollars(quote.referenceCreditCents)}</dd>
             <dt>Course price remaining before purchase (USD reference)</dt>
@@ -200,7 +190,13 @@ export function CheckoutSummary({
         </time>
         . If it expires, get a fresh quote and review it before confirming.
       </p>
-      {!budget && (authorized === false || short) && (
+      {sponsored && (
+        <p className="micro muted">
+          LessonLatch sponsors eligible Fiber Testnet purchases. This
+          confirmation applies only to the purchase shown.
+        </p>
+      )}
+      {!sponsored && (authorized === false || short) && (
         <p className="notice warning" role="status">
           {authorized === false
             ? "Authorize a learning budget before confirming this purchase."

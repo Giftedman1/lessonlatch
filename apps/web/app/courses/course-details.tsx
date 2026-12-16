@@ -1,6 +1,6 @@
-import type { marketCheckoutState } from "../../lib/marketplace";
 import { accountWritesEnabled } from "../../lib/config";
 import { budgetAccountHref } from "../../lib/learning-budget";
+import { marketplaceEnabled } from "../../lib/public-auth";
 import { CourseArtwork } from "../course-artwork";
 import Link from "next/link";
 import type { accountData } from "../../lib/account-data";
@@ -29,7 +29,7 @@ export function CourseDetails({
   published,
   progress,
   budgetSaved,
-  inlineBudget,
+  sponsored,
 }: {
   course: Course;
   account: Awaited<ReturnType<typeof accountData>>;
@@ -39,7 +39,7 @@ export function CourseDetails({
   published: boolean;
   progress?: string;
   budgetSaved?: boolean;
-  inlineBudget?: Awaited<ReturnType<typeof marketCheckoutState>>;
+  sponsored?: boolean;
 }) {
   const profile = curriculum?.profile;
   const title = curriculum?.course.title ?? course.title;
@@ -69,7 +69,7 @@ export function CourseDetails({
   const known = !account || Boolean(account.library);
   const checkoutAvailable = checkout === "simulation" || checkout === "pudge";
   const canPurchase = Boolean(
-    account && checkoutAvailable && (inlineBudget || statusReady) && !pending,
+    account && checkoutAvailable && statusReady && !pending,
   );
   const returnTo = "/courses/" + course.slug;
   const signIn = "/sign-in?next=" + encodeURIComponent(returnTo);
@@ -241,7 +241,7 @@ export function CourseDetails({
                   </div>
                 ) : canPurchase && account ? (
                   <SimulatedCheckout
-                    inlineBudget={inlineBudget}
+                    sponsored={sponsored}
                     courseId={course.id}
                     learnerId={account.userId}
                     course={offerCourse}
@@ -257,11 +257,14 @@ export function CourseDetails({
               }
             />
           )}
-          {account && !entry?.fullCoverage && !pending && (
-            <Link className="inline-link" href={budgetAccountHref(returnTo)}>
-              Manage learning budget
-            </Link>
-          )}
+          {account &&
+            !marketplaceEnabled() &&
+            !entry?.fullCoverage &&
+            !pending && (
+              <Link className="inline-link" href={budgetAccountHref(returnTo)}>
+                Manage learning budget
+              </Link>
+            )}
           {account &&
             !checkoutAvailable &&
             !pending &&
@@ -432,7 +435,7 @@ export function CourseDetails({
                             <Price cents={cp.cents} shannons={cp.shannons} />
                             {canPurchase && account && (
                               <SimulatedCheckout
-                                inlineBudget={inlineBudget}
+                                sponsored={sponsored}
                                 courseId={course.id}
                                 learnerId={account.userId}
                                 checkpointId={cp.id}
