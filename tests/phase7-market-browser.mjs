@@ -239,7 +239,7 @@ try {
     .sort())
     sql(await readFile("supabase/migrations/" + file, "utf8"));
   for (const file of (await readdir("supabase/proposed"))
-    .filter((f) => /^2026121200(?:1[6-9]|2[0-2])_/.test(f))
+    .filter((f) => /^2026121200(?:1[6-9]|2[0-3])_/.test(f))
     .sort())
     sql(await readFile("supabase/proposed/" + file, "utf8"));
   container("rest", "public.ecr.aws/supabase/postgrest:v16.5", 3000, {
@@ -283,7 +283,6 @@ try {
         LESSONLATCH_PUBLIC_AUTH: "1",
         LESSONLATCH_PUBLIC_AUTH_PROJECT: "local",
         LESSONLATCH_MARKETPLACE: "1",
-        LESSONLATCH_MARKETPLACE_STORAGE_KEY: service,
         LESSONLATCH_AUTH_EMAIL_WORKFLOWS: "0",
         LESSONLATCH_DATABASE_URL: "",
         LESSONLATCH_HOSTED_READ_ONLY: "0",
@@ -535,6 +534,14 @@ try {
     "text/plain",
     Buffer.from("Private fixture resource").toString("base64"),
   );
+  await js(() => {
+    document.querySelector("select[name=slot]").selectedIndex = 1;
+  });
+  await upload(
+    "preview.txt",
+    "text/plain",
+    Buffer.from("Published preview fixture").toString("base64"),
+  );
   const resource = await js(
     () =>
       [...document.querySelectorAll("a")].find(
@@ -542,6 +549,169 @@ try {
       ).pathname,
   );
   appState.resource = resource;
+
+  const storageBucket = "lessonlatch-marketplace";
+  async function passwordToken(email) {
+    const response = await fetch(api + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { apikey: anon, "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    assert.equal(response.status, 200, "Disposable Auth password grant");
+    return (await response.json()).access_token;
+  }
+  function storageCall(path, token, method = "GET", body, headers = {}) {
+    return fetch(api + "/storage/v1/" + path, {
+      method,
+      headers: { apikey: anon, Authorization: "Bearer " + token, ...headers },
+      body,
+    });
+  }
+  function download(key, token) {
+    return storageCall(
+      "object/authenticated/" + storageBucket + "/" + key,
+      token,
+    );
+  }
+  async function denied(response, label) {
+    const result = await response;
+    assert.ok(
+      result.status >= 400 && result.status < 500,
+      label + " " + result.status,
+    );
+  }
+  function storageKey(filename) {
+    const key = sql(
+      "select object_key from lessonlatch.market_files where name='" +
+        filename +
+        "';",
+    );
+    const path = key.match(
+      /^\s*([a-f0-9-]+\/[a-f0-9-]+\/[a-f0-9-]+\.(?:txt|png))\s*$/m,
+    )?.[1];
+    assert.ok(path, "Fixture object key exists");
+    return path;
+  }
+  const ownerToken = await passwordToken(educator);
+  const paidKey = storageKey("exercise.txt");
+  const coverKey = storageKey("cover.png");
+  const previewKey = storageKey("preview.txt");
+  const objectPath = "object/" + storageBucket + "/";
+  assert.equal(
+    await (await download(paidKey, ownerToken)).text(),
+    "Private fixture resource",
+  );
+  await denied(download(paidKey, anon), "Anonymous draft read");
+  await denied(download(coverKey, anon), "Anonymous draft cover");
+  await denied(
+    storageCall(objectPath + paidKey, ownerToken, "PUT", "replace", {
+      "Content-Type": "text/plain",
+    }),
+    "Educator overwrite",
+  );
+  await denied(
+    storageCall(
+      "object/sign/" + storageBucket + "/" + paidKey,
+      ownerToken,
+      "POST",
+      JSON.stringify({ expiresIn: 3600 }),
+      { "Content-Type": "application/json" },
+    ),
+    "Owner signed download",
+  );
+  const forgedKey = paidKey.replace(
+    /\/[a-f0-9-]+\/([^/]+)$/,
+    "/" + randomUUID() + "/$1",
+  );
+  await denied(
+    storageCall(objectPath + forgedKey, ownerToken, "POST", "unapproved", {
+      "Content-Type": "text/plain",
+    }),
+    "Unpermitted upload by owner",
+  );
+  const listed = await storageCall(
+    "object/list/" + storageBucket,
+    ownerToken,
+    "POST",
+    JSON.stringify({ prefix: draft.split("/").at(-1), limit: 100 }),
+    { "Content-Type": "application/json" },
+  );
+  assert.equal(listed.status, 200);
+  assert.deepEqual(
+    await listed.json(),
+    [],
+    "Direct enumeration leaked objects",
+  );
+
+  const draftId = draft.split("/").at(-1);
+  const permitResponse = await fetch(
+    api + "/rest/v1/rpc/market_prepare_upload",
+    {
+      method: "POST",
+      headers: {
+        apikey: anon,
+        Authorization: "Bearer " + ownerToken,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        draft: draftId,
+        expected: 5,
+        file: randomUUID(),
+        slot: "cover",
+        filename: "reserved.png",
+        mime: "image/png",
+        size: 68,
+        checksum: "d".repeat(64),
+      }),
+    },
+  );
+  assert.equal(permitResponse.status, 200, "Exact draft upload permit");
+  const pendingKey = await permitResponse.json();
+  await denied(
+    storageCall(
+      "object/upload/sign/" + storageBucket + "/" + pendingKey,
+      ownerToken,
+      "POST",
+      "{}",
+      {
+        "Content-Type": "application/json",
+      },
+    ),
+    "Even a valid upload permit cannot mint a signed upload URL",
+  );
+  await denied(
+    storageCall(
+      objectPath + pendingKey.replace(draftId + "/", draftId + "/%2e%2e%2f"),
+      ownerToken,
+      "POST",
+      Buffer.from(png, "base64"),
+      { "Content-Type": "image/png" },
+    ),
+    "Encoded traversal cannot use the draft upload permit",
+  );
+  const other = "phase7-other-educator@example.com";
+  const otherSignup = await fetch(api + "/auth/v1/signup", {
+    method: "POST",
+    headers: { apikey: anon, "Content-Type": "application/json" },
+    body: JSON.stringify({ email: other, password }),
+  });
+  assert.equal(otherSignup.status, 200);
+  sql(
+    "insert into lessonlatch.educators(auth_user_id,name) select id,'Other educator' from auth.users where email='" +
+      other +
+      "';",
+  );
+  const otherToken = await passwordToken(other);
+  await denied(
+    storageCall(
+      objectPath + pendingKey,
+      otherToken,
+      "POST",
+      Buffer.from(png, "base64"),
+      { "Content-Type": "image/png" },
+    ),
+    "Another educator cannot upload to a copied permit path",
+  );
   await button("Submit saved revision for review");
   await text("submitted");
   stage = "administrator publication";
@@ -555,6 +725,10 @@ try {
   await nav("/admin", "Marketplace administration");
   await text("Browser workshop");
   await nav(draft + "?preview=1", "PRIVATE BROWSER LESSON");
+  assert.equal(
+    await (await download(paidKey, await passwordToken(admin))).text(),
+    "Private fixture resource",
+  );
   await nav("/admin", "Marketplace administration");
   await field("Reason or feedback", "Checked curriculum, cover and price.");
   await button("Approve and publish");
@@ -578,6 +752,15 @@ try {
     false,
   );
   assert.equal((await fetch(app + appState.resource)).status, 404);
+  assert.equal(
+    await (await download(previewKey, anon)).text(),
+    "Published preview fixture",
+  );
+  assert.equal((await download(coverKey, anon)).status, 200);
+  await denied(
+    download(paidKey, anon),
+    "Anonymous private download after publication",
+  );
   assert.equal((await fetch(app + "/auth/recovery")).status, 404);
   await nav("/support", "LessonLatch support");
   await text("Automated email recovery is currently unavailable.");
@@ -671,6 +854,89 @@ try {
       "select case when count(*)=0 then 'no_order' else 'unexpected_order' end from lessonlatch.intents;",
     ),
     /no_order/,
+  );
+
+  stage = "Storage authorization and retention";
+  const learnerToken = await passwordToken(learner);
+  const adminToken = await passwordToken(admin);
+  await denied(
+    storageCall(
+      objectPath + pendingKey,
+      ownerToken,
+      "POST",
+      Buffer.from(png, "base64"),
+      { "Content-Type": "image/png" },
+    ),
+    "Submitted draft cannot consume a stale permit",
+  );
+  for (const [token, label] of [
+    [anon, "anonymous"],
+    [otherToken, "other educator"],
+    [adminToken, "admin after review"],
+    [learnerToken, "unentitled learner"],
+  ]) {
+    await denied(download(paidKey, token), label + " protected download");
+    await denied(
+      storageCall(objectPath + forgedKey, token, "POST", "unapproved", {
+        "Content-Type": "text/plain",
+      }),
+      label + " unauthorized upload",
+    );
+  }
+  // Seed only the disposable fixture after the no-order UI assertion.
+  sql(
+    "do $$ declare c uuid; k uuid; l uuid; p uuid; q uuid; v uuid; i uuid; begin " +
+      "select id into c from lessonlatch.courses where slug='browser-writing'; " +
+      "select id into k from lessonlatch.checkpoints where course_id=c and not is_preview; " +
+      "select id into l from auth.users where email='phase7-progress@example.com'; " +
+      "select program_id into p from lessonlatch.market_control; " +
+      "select id into v from lessonlatch.price_versions where course_id=c; " +
+      "select id into q from lessonlatch.quotes where learner_id=l and course_id=c order by expires_at desc limit 1; " +
+      "insert into lessonlatch.intents(quote_id,learner_id,program_id,course_id,idempotency_key,status) " +
+      "values(q,l,p,c,'storage-only-fixture','fulfilled') returning id into i; " +
+      "insert into lessonlatch.receipts(intent_id,learner_id,course_id,educator_id,price_version_id,genesis,payment_hash,merchant_identity,reference_cents,principal,commission_cents,commission_shannons,payer_fee) " +
+      "select i,l,c,educator_id,v,'storage-fixture','0x'||repeat('c',64),'fixture-merchant',200,2000000,24,240000,0 from lessonlatch.courses where id=c; " +
+      "insert into lessonlatch.entitlements(learner_id,checkpoint_id,course_id,receipt_id) values(l,k,c,i); " +
+      "update lessonlatch.market_control set payment_open=false; " +
+      "update lessonlatch.courses set published=false where id=c; end $$;",
+  );
+  assert.equal(
+    await (await download(paidKey, learnerToken)).text(),
+    "Private fixture resource",
+  );
+  await denied(download(previewKey, anon), "Delisted public preview");
+  await denied(
+    storageCall(
+      "object/sign/" + storageBucket + "/" + paidKey,
+      learnerToken,
+      "POST",
+      JSON.stringify({ expiresIn: 3600 }),
+      { "Content-Type": "application/json" },
+    ),
+    "Entitled user cannot mint a bearer URL",
+  );
+  const deleteResponse = await storageCall(
+    "object/" + storageBucket,
+    ownerToken,
+    "DELETE",
+    JSON.stringify({ prefixes: [paidKey] }),
+    { "Content-Type": "application/json" },
+  );
+  if (deleteResponse.ok) assert.deepEqual(await deleteResponse.json(), []);
+  assert.equal(
+    await (await download(paidKey, learnerToken)).text(),
+    "Private fixture resource",
+  );
+  assert.equal(
+    await js(async (route) => (await fetch(route)).text(), resource),
+    "Private fixture resource",
+  );
+  sql(
+    "update lessonlatch.learner_profiles set suspended_at=now() where auth_user_id=(select id from auth.users where email='phase7-progress@example.com');",
+  );
+  await denied(
+    download(paidKey, learnerToken),
+    "Suspended learner with existing JWT",
   );
   console.log(
     "Edge browser marketplace passed at 390px and 1440px using disposable Auth, Database and Storage.",

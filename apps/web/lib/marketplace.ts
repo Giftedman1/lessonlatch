@@ -1,8 +1,6 @@
 import "server-only";
-import { createClient } from "@supabase/supabase-js";
 import { cache } from "react";
 import { z } from "zod";
-import { supabaseConfig } from "./config";
 import { marketplaceEnabled } from "./public-auth";
 import { serverSupabase } from "./supabase";
 
@@ -167,19 +165,6 @@ export const readMarketCourse = cache(async (slug: string) => {
   const result = await client?.rpc("market_content", { slug });
   return result?.error ? undefined : publicCourse.safeParse(result?.data).data;
 });
-
-export function privateMarketStorage() {
-  const url = supabaseConfig()?.url;
-  const key = process.env.LESSONLATCH_MARKETPLACE_STORAGE_KEY;
-  if (!marketplaceEnabled() || !url || !key) return null;
-  return createClient(url, key, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-      detectSessionInUrl: false,
-    },
-  }).storage.from("lessonlatch-marketplace");
-}
 
 const sponsoredBudget = z.object({
   limit: z.string().regex(/^\d+$/).nullable(),

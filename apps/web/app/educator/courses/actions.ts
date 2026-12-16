@@ -7,7 +7,6 @@ import {
   marketClient,
   draftDocument,
   draftView,
-  privateMarketStorage,
 } from "../../../lib/marketplace";
 import { validateMarketUpload } from "../../../lib/marketplace-file-input";
 import type { Json } from "@lessonlatch/database";
@@ -70,12 +69,10 @@ export async function uploadResource(form: FormData) {
   if (!id || !expected) redirect(base + "?status=invalid");
   const url = base + "/" + id;
   const client = await marketClient();
-  const storage = privateMarketStorage();
   const file = form.get("file");
   const slot = form.get("slot");
   if (
     !client ||
-    !storage ||
     !(file instanceof File) ||
     file.size > 512000 ||
     (slot !== "cover" && !draftId.safeParse(slot).success)
@@ -104,23 +101,7 @@ export async function uploadResource(form: FormData) {
   );
   if (!checked) redirect(url + "?status=upload");
   const resource = randomUUID();
-  const key =
-    id +
-    "/" +
-    resource +
-    "/" +
-    checked.sha256 +
-    "-" +
-    data.length +
-    "." +
-    checked.extension;
-  const uploaded = await storage.upload(key, data, {
-    contentType: checked.mime,
-    upsert: false,
-    cacheControl: "0",
-  });
-  if (uploaded.error) redirect(url + "?status=upload");
-  const attached = await client.rpc("market_attach", {
+  const metadata = {
     draft: id,
     expected,
     file: resource,
@@ -129,7 +110,18 @@ export async function uploadResource(form: FormData) {
     mime: checked.mime,
     size: data.length,
     checksum: checked.sha256,
-  });
+  };
+  const prepared = await client.rpc("market_prepare_upload", metadata);
+  if (prepared.error || !prepared.data) redirect(url + "?status=upload");
+  const uploaded = await client.storage
+    .from("lessonlatch-marketplace")
+    .upload(prepared.data, data, {
+      contentType: checked.mime,
+      upsert: false,
+      cacheControl: "0",
+    });
+  if (uploaded.error) redirect(url + "?status=upload");
+  const attached = await client.rpc("market_attach", metadata);
   // An ambiguous attachment may already have committed. Retain its object for audited cleanup.
   if (attached.error) redirect(url + "?status=upload");
   redirect(url + "?status=saved");

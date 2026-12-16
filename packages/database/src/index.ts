@@ -25,6 +25,10 @@ export interface Database {
         };
         Returns: Json;
       };
+      market_prepare_upload: {
+        Args: Database["public"]["Functions"]["market_attach"]["Args"];
+        Returns: string;
+      };
       market_attach: {
         Args: {
           draft: string;

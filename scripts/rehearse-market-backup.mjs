@@ -989,6 +989,30 @@ async function restore() {
           "\ncommit;",
       );
     }
+    stage = "marketplace Storage policy preservation rehearsal";
+    const preservationSql = `
+      select jsonb_build_array(
+        (select to_jsonb(b)-'file_size_limit'-'allowed_mime_types'
+          from storage.buckets b where id='lessonlatch-marketplace'),
+        (select jsonb_agg(to_jsonb(b) order by id)
+          from storage.buckets b where id<>'lessonlatch-marketplace'),
+        (select jsonb_agg(to_jsonb(o) order by id) from storage.objects o),
+        (select jsonb_agg(to_jsonb(r) order by intent_id) from lessonlatch.receipts r),
+        (select jsonb_agg(to_jsonb(e) order by learner_id,checkpoint_id)
+          from lessonlatch.entitlements e),
+        (select jsonb_agg(to_jsonb(u) order by id) from auth.users u),
+        (select jsonb_agg(to_jsonb(i) order by id) from auth.identities i),
+        (select to_jsonb(c) from lessonlatch.market_control c)
+      );
+    `;
+    const beforeStorage = digest(psql(preservationSql));
+    const marketplaceStorage = await readFile(
+      "supabase/proposed/202612120023_marketplace_storage_access.sql",
+      "utf8",
+    );
+    psql("begin;\n" + marketplaceStorage + "\ncommit;");
+    if (digest(psql(preservationSql)) !== beforeStorage)
+      throw Error("Storage migration changed preserved rows");
     stage = "combined transition authorization tests";
     const evidence = psql(
       await readFile(

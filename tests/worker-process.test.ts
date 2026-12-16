@@ -129,7 +129,8 @@ test(
           throw new Error("First worker did not report");
         }),
       ]);
-      first.kill();
+      // Leave the lock behind to exercise recovery from an abrupt process exit.
+      first.kill("SIGKILL");
       await completed.get(first);
       const restored = new SimulatedFiber(
         Date.now,

@@ -3,7 +3,6 @@ import { z } from "zod";
 import {
   marketClient,
   marketResource,
-  privateMarketStorage,
 } from "../../../../../../lib/marketplace";
 
 export async function GET(
@@ -19,9 +18,9 @@ export async function GET(
   });
   const file = marketResource.safeParse(result.data).data;
   if (!file || result.error) return new Response(null, { status: 404 });
-  const storage = privateMarketStorage();
-  if (!storage) return new Response(null, { status: 503 });
-  const read = await storage.download(file.key);
+  const read = await client.storage
+    .from("lessonlatch-marketplace")
+    .download(file.key);
   if (read.error || !read.data || read.data.size !== file.bytes)
     return new Response(null, { status: 503 });
   const bytes = await read.data.arrayBuffer();
