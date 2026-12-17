@@ -1,0 +1,39 @@
+{
+  "scope": "Historical application acceptance with local Fiber nodes. No Railway settlement.",
+  "network": "CKB Pudge Testnet",
+  "fiber_version": "0.10.1",
+  "channel_funding_transaction": "0x2dab92b58b358c3cabd7343f3304a3d935a78a18f70e0c3104dd55d80ffed060",
+  "total_principal_shannons": 24000000,
+  "settlements": [
+    {
+      "purchase_model": "checkpoint",
+      "payment_hash": "0xc7376e016cf6845dfad25e16911a8016f0b0b76b1e2caf409c779f6f118f6612",
+      "principal_shannons": 3000000,
+      "routing_fee_shannons": 0,
+      "payer_status": "Success",
+      "merchant_status": "Paid",
+      "payer_session_ms": 276,
+      "application_confirmation_to_merchant_paid_ms": 16404
+    },
+    {
+      "purchase_model": "learn_to_own",
+      "payment_hash": "0xf55f9b55c5e8ce0406ab9e05dcef2f540c9eca408d20e4184edf050c09635e87",
+      "principal_shannons": 9000000,
+      "routing_fee_shannons": 0,
+      "payer_status": "Success",
+      "merchant_status": "Paid",
+      "payer_session_ms": 215,
+      "application_confirmation_to_merchant_paid_ms": 15346
+    },
+    {
+      "purchase_model": "full_course",
+      "payment_hash": "0x4eacc78b8dde940ebb3ffb63617a88d7c116af2d73773f259a6bc0338f05f00f",
+      "principal_shannons": 12000000,
+      "routing_fee_shannons": 0,
+      "payer_status": "Success",
+      "merchant_status": "Paid",
+      "payer_session_ms": 161,
+      "application_confirmation_to_merchant_paid_ms": 16824
+    }
+  ]
+}

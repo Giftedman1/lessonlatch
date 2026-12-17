@@ -1,0 +1,67 @@
+{
+  "scope": "Sanitized record of controlled hosted QA. Public chain transaction and off-chain payment observations.",
+  "network": "CKB Pudge Testnet",
+  "fiberVersion": "0.10.1",
+  "funding": {
+    "transactionHash": "0x361d10f8530f1a13d2ce1a6eaa8ba89b2047831f256607968e6bf5fc19d8fe3a",
+    "blockHeight": 23410004,
+    "grossCapacityCkb": 300,
+    "payerContributionCkb": 200,
+    "merchantContributionCkb": 100,
+    "minerFeeShannons": 710,
+    "bothChannelReady": true,
+    "pendingTlcs": 0,
+    "initialSpendablePayerCkb": 100,
+    "initialSpendableMerchantCkb": 0
+  },
+  "settlements": [
+    {
+      "model": "checkpoint",
+      "purchaseId": "e76c776b-a5e5-4c3d-b9c8-6c1dc0cebe6e",
+      "receiptId": "e76c776b-a5e5-4c3d-b9c8-6c1dc0cebe6e",
+      "referenceCents": 200,
+      "principalShannons": 2000000,
+      "routingFeeShannons": 0,
+      "paymentHash": "0xd411d160d7fbb08295281cf1978f8bd852de5013715af52f331c796636d08da4",
+      "persistedExpectedHash": "0xd411d160d7fbb08295281cf1978f8bd852de5013715af52f331c796636d08da4",
+      "payerStatus": "Success",
+      "payerObservedAt": "2026-12-16T22:21:21.246Z",
+      "merchantStatus": "Paid",
+      "merchantObservedAt": "2026-12-16T22:21:21.142Z",
+      "issuancePermits": 1,
+      "sendPermits": 1,
+      "applicationSettlementObservationMs": 9137,
+      "remainingAllowanceShannons": 13000000,
+      "ownershipCreditCents": 200,
+      "retainedAccessOnFreshSignIn": true
+    },
+    {
+      "model": "learn_to_own",
+      "purchaseId": "d0381a19-7714-40bd-bc94-f05964fed35f",
+      "receiptId": "d0381a19-7714-40bd-bc94-f05964fed35f",
+      "referenceCents": 300,
+      "principalShannons": 3000000,
+      "routingFeeShannons": 0,
+      "paymentHash": "0x21f78242937920543ed87b5a888319e19adfef1e1d14b73ce268f04a1cecff9c",
+      "persistedExpectedHash": "0x21f78242937920543ed87b5a888319e19adfef1e1d14b73ce268f04a1cecff9c",
+      "payerStatus": "Success",
+      "payerObservedAt": "2026-12-16T23:12:51.441Z",
+      "merchantStatus": "Paid",
+      "merchantObservedAt": "2026-12-16T23:12:51.334Z",
+      "issuancePermits": 1,
+      "sendPermits": 1,
+      "applicationSettlementObservationMs": 11687,
+      "remainingAllowanceShannons": 10000000,
+      "ownershipCreditCents": 500,
+      "retainedAccessOnFreshSignIn": true
+    }
+  ],
+  "retainedOwnership": {
+    "ownedCheckpoints": 2,
+    "remainingReferenceCents": 0,
+    "outstandingReservedShannons": 0,
+    "retainedAfterDelisting": true,
+    "duplicateReturnedOriginal": true,
+    "crossAccountReceiptDenied": true
+  }
+}
