@@ -65,11 +65,11 @@ const questions = [
   ],
   [
     "Are the payments and USD prices real money?",
-    "Current payments use CKB Testnet for demonstration. USD amounts are illustrative reference prices. They are neither a USD charge nor an exchange rate.",
+    "Eligible purchases use sponsored CKB Testnet payments when checkout is available. USD amounts are illustrative reference prices. You do not need an external wallet or real money.",
   ],
   [
     "How is educator revenue reported?",
-    "The report shows an illustrative split of 88% for the educator and 12% for LessonLatch. The demo does not transfer commission or pay out to educators.",
+    "The report shows an illustrative split of 88% for the educator and 12% for LessonLatch. Testnet earnings and commission are illustrative. Educator payouts are unavailable.",
   ],
 ];
 const timing = [
@@ -339,10 +339,12 @@ export default async function Landing() {
         aria-labelledby="fiber-heading"
       >
         <div>
-          <h2 id="fiber-heading">How the Testnet payment demo works</h2>
+          <h2 id="fiber-heading">How sponsored Testnet checkout works</h2>
           <p>
-            The demo uses Fiber for small payments on CKB Testnet. LessonLatch
-            verifies that the merchant received payment before unlocking access.
+            LessonLatch sponsors eligible Fiber payments on CKB Testnet. Each
+            learner has a 0.15 CKB allowance across courses, within a shared 10
+            CKB sponsorship limit. LessonLatch verifies that the merchant
+            received payment before unlocking access.
           </p>
           <p className="micro">
             These three payments used one private Pudge Testnet channel and had

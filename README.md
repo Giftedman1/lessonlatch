@@ -17,10 +17,10 @@ LessonLatch uses a private Fiber v0.10.1 channel on CKB Pudge Testnet. Railway h
 
 The private Railway channel has 300 CKB gross capacity. Funding transaction `0x361d10f8530f1a13d2ce1a6eaa8ba89b2047831f256607968e6bf5fc19d8fe3a` committed on Pudge with a 710-shannon miner fee.
 
-| Hosted purchase | Testnet principal | Routing fee | Fiber payment hash |
-| --- | ---: | ---: | --- |
-| QA checkpoint at $2.00 reference | 2,000,000 shannons | 0 | `0xd411d160d7fbb08295281cf1978f8bd852de5013715af52f331c796636d08da4` |
-| QA Learn-to-Own upgrade at $3.00 reference | 3,000,000 shannons | 0 | `0x21f78242937920543ed87b5a888319e19adfef1e1d14b73ce268f04a1cecff9c` |
+| Hosted purchase                            |  Testnet principal | Routing fee | Fiber payment hash                                                   |
+| ------------------------------------------ | -----------------: | ----------: | -------------------------------------------------------------------- |
+| QA checkpoint at $2.00 reference           | 2,000,000 shannons |           0 | `0xd411d160d7fbb08295281cf1978f8bd852de5013715af52f331c796636d08da4` |
+| QA Learn-to-Own upgrade at $3.00 reference | 3,000,000 shannons |           0 | `0x21f78242937920543ed87b5a888319e19adfef1e1d14b73ce268f04a1cecff9c` |
 
 Both settled with matching merchant and payer evidence. The upgrade completed $5 of ownership and left the QA learner 0.10 CKB from the initial 0.15 CKB sponsored allowance. The QA course is delisted. Its settled ownership and receipts remain valid. The founder’s submission bundle includes sanitized evidence and the original 94-second walkthrough, which shows earlier UI and historical local-node settlements.
 
@@ -31,7 +31,7 @@ Both settled with matching merchant and payer evidence. The upgrade completed $5
 3. Open the receipt and purchased course in [My learning](https://lessonlatch.netlify.app/account). Sign back in to verify ownership persists.
 4. Use [educator registration](https://lessonlatch.netlify.app/register?as=educator) to try the other side of the marketplace. Create an educator profile, then draft a preview and checkpoints. Publication requires administrator moderation.
 
-Dollar amounts are reference prices. Eligible purchases use platform-sponsored Pudge CKB within 0.15 CKB per learner across courses and 10 CKB total, with a 1,000-shannon maximum fee reserve per purchase. Checkout can close when the funded route, authorization window, worker or allowance is unavailable. Browsing and previously purchased lessons remain available.
+Dollar amounts are reference prices. Eligible purchases use platform-sponsored Pudge CKB within 0.15 CKB per learner across courses and 10 CKB total, with a 1,000-shannon maximum fee reserve per purchase. Checkout can close when the funded route, worker or allowance is unavailable, or an administrator pauses payments. Sponsored checkout has no scheduled end, and the allowance and shared budget do not automatically replenish. Browsing and previously purchased lessons remain available.
 
 The release defers email verification, SMTP, email-based recovery, mainnet, real-money deposits and withdrawals, educator payouts, and educational video delivery. Email serves as an account identifier and mailbox ownership is unverified.
 

@@ -19,9 +19,10 @@ export default function Support() {
       <section id="payments" className="panel stack">
         <h2>Payments and course access</h2>
         <p>
-          When checkout is available, sponsored payments use CKB Testnet. USD
-          prices are references. Authorizing a learning budget sets a limit and
-          does not submit a purchase.
+          LessonLatch sponsors eligible CKB Testnet purchases within a 0.15 CKB
+          allowance per learner and a shared 10 CKB limit. The allowance does
+          not automatically renew. Review the reference price and maximum
+          routing fee before confirming a purchase.
         </p>
         <p>
           If a payment is under review, keep the payment reference and check

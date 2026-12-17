@@ -14,8 +14,9 @@ export default function HowItWorks() {
         <p className="muted">
           Start with a free preview. A checkpoint is a group of lessons you can
           buy together. Eligible checkpoint purchases reduce the remaining
-          course price. The payment demo uses CKB Testnet, with USD prices for
-          reference.
+          course price. LessonLatch sponsors eligible CKB Testnet purchases.
+          Prices in USD are for reference. Check the price and maximum routing
+          fee before confirming a purchase.
         </p>
       </header>
       <LearningModel />
