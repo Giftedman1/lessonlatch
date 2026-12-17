@@ -473,6 +473,14 @@ try {
   await field("Display name", "Browser Writer");
   await button("Create educator profile");
   await text("Manage courses");
+  assert.equal(
+    await js(() =>
+      [...document.querySelectorAll(".desktop-nav a")].some((link) =>
+        link.textContent.includes("Educator dashboard · Browser Writer"),
+      ),
+    ),
+    true,
+  );
   stage = "authoring";
   await nav("/educator/courses?view=profile", "My profile");
   assert.equal(

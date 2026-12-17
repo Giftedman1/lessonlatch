@@ -2,6 +2,7 @@
 
 import { createClient } from "@supabase/supabase-js";
 import { supabaseConfig } from "../../lib/config";
+import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import {
@@ -131,6 +132,7 @@ export async function createEducator(form: FormData) {
     display_name: name.data,
   });
   if (!result || result.error) redirect("/educator/onboarding?status=invalid");
+  refresh();
   redirect("/educator");
 }
 
