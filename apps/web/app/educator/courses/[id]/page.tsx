@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { FragmentLink as Link } from "../../../fragment-link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import {
@@ -8,6 +8,7 @@ import {
   marketClient,
 } from "../../../../lib/marketplace";
 import { manageCourse, uploadResource } from "../actions";
+import { PendingSubmit } from "../../../pending-submit";
 import { CourseEditor } from "../editor";
 
 export const dynamic = "force-dynamic";
@@ -43,13 +44,17 @@ export default async function Draft({
         {draft.feedback && <p>Review feedback · {draft.feedback}</p>}
         {query.status && (
           <p role="status">
-            {query.status === "saved"
-              ? "Changes saved."
-              : query.status === "stale"
-                ? "This draft changed. Review the latest revision."
-                : query.status === "upload"
-                  ? "The resource was not attached. Check its type, size and draft revision."
-                  : "Save a complete draft with a cover, a unique URL, priced checkpoints and one free preview before submitting."}
+            {query.status === "uploaded"
+              ? "Resource uploaded and attached."
+              : query.status === "saved"
+                ? "Changes saved."
+                : query.status === "slug"
+                  ? "That course URL is already in use. Choose a different slug and try again."
+                  : query.status === "stale"
+                    ? "This draft changed. Review the latest revision."
+                    : query.status === "upload"
+                      ? "The resource was not attached. Check its type, size and draft revision."
+                      : "Save a complete draft with a cover, a unique URL, priced checkpoints and one free preview before submitting."}
           </p>
         )}
         <Link href={query.preview ? "?" : "?preview=1"}>
@@ -129,7 +134,9 @@ export default async function Draft({
               KiB per file.
             </p>
             <div>
-              <button className="btn alt">Upload resource</button>
+              <PendingSubmit className="btn alt" busy="Uploading resource…">
+                Upload resource
+              </PendingSubmit>
             </div>
           </form>
         )}
@@ -139,7 +146,9 @@ export default async function Draft({
           <input type="hidden" name="id" value={id} />
           <input type="hidden" name="revision" value={draft.revision} />
           <input type="hidden" name="op" value="submit" />
-          <button className="btn">Submit saved revision for review</button>
+          <PendingSubmit busy="Submitting for review…">
+            Submit saved revision for review
+          </PendingSubmit>
         </form>
       )}
     </section>

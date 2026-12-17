@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { FragmentLink } from "./fragment-link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
@@ -13,11 +12,13 @@ const links = [
 ] as const;
 
 export function SiteNavigation({
-  email,
+  educator,
+  displayName,
   signedIn,
   registrationOpen,
 }: {
-  email?: string;
+  educator: boolean;
+  displayName?: string;
   signedIn: boolean;
   registrationOpen: boolean;
 }) {
@@ -30,38 +31,40 @@ export function SiteNavigation({
   function entries() {
     return (
       <>
-        {links.map(([href, label]) =>
-          href.includes("#") ? (
-            <FragmentLink
-              key={href}
-              href={href}
-              className="nav-link"
-              onClick={close}
-            >
-              {label}
-            </FragmentLink>
-          ) : (
-            <Link
-              key={href}
-              href={href}
-              className="nav-link"
-              aria-current={pathname === href ? "page" : undefined}
-              onClick={close}
-            >
-              {label}
-            </Link>
-          ),
-        )}
+        {(educator
+          ? [
+              [
+                "/educator",
+                displayName
+                  ? "Educator dashboard · " + displayName
+                  : "Educator dashboard",
+              ],
+              ["/educator/courses", "My courses"],
+              ["/educator#revenue", "Sales and earnings"],
+              ["/educator/courses?view=profile", "My profile"],
+              ["/account/security", "Account settings"],
+            ]
+          : signedIn
+            ? [
+                ...links.filter(([href]) => href !== "/#educators"),
+                ["/account", "My learning"],
+                ["/account#history", "Purchase history"],
+                ["/account/security", "Account settings"],
+              ]
+            : links
+        ).map(([href, label]) => (
+          <FragmentLink
+            key={href}
+            href={href}
+            className="nav-link"
+            aria-current={pathname === href ? "page" : undefined}
+            onClick={close}
+          >
+            {label}
+          </FragmentLink>
+        ))}
         {signedIn ? (
           <>
-            <Link
-              href="/account"
-              className="nav-link member-link"
-              onClick={close}
-            >
-              My learning
-              {email && <span title={email}>{email}</span>}
-            </Link>
             <form action={signOut}>
               <button className="nav-link" type="submit">
                 Sign out
@@ -70,13 +73,13 @@ export function SiteNavigation({
           </>
         ) : (
           <>
-            <Link href="/sign-in" className="nav-link" onClick={close}>
+            <FragmentLink href="/sign-in" className="nav-link" onClick={close}>
               Sign in
-            </Link>
+            </FragmentLink>
             {registrationOpen && (
-              <Link href="/register" className="btn" onClick={close}>
+              <FragmentLink href="/register" className="btn" onClick={close}>
                 Get started
-              </Link>
+              </FragmentLink>
             )}
           </>
         )}

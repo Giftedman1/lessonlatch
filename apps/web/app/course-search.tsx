@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type KeyboardEvent } from "react";
-import { useRouter } from "next/navigation";
+
 import { searchCourses, type SearchableCourse } from "../lib/course-search";
 
 export function CourseSearch({
@@ -12,7 +12,7 @@ export function CourseSearch({
   available: boolean;
 }) {
   const id = useId();
-  const router = useRouter();
+
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -23,7 +23,9 @@ export function CourseSearch({
   };
   const select = (course: SearchableCourse) => {
     close();
-    router.push("/courses/" + course.slug);
+    // Use document navigation to show the browser loading indicator.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.href = "/courses/" + course.slug;
   };
 
   function keys(event: KeyboardEvent<HTMLInputElement>) {

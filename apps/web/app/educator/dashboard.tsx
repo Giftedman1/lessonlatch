@@ -1,11 +1,11 @@
 import { checkoutSandbox } from "@lessonlatch/database/checkout-sandbox";
 import { CourseArtwork } from "../course-artwork";
-import Link from "next/link";
+import { FragmentLink as Link } from "../fragment-link";
 import { courseDuration } from "../../lib/course-profile";
 import type { DiscoveryCourse } from "../../lib/discovery";
 import type { EducatorEarnings } from "../../lib/educator";
 import { ckb, dollars } from "../../lib/money";
-import { signOut } from "../account/actions";
+
 import "./educator.css";
 
 type Report = { kind: "testnet" | "simulated"; totals?: EducatorEarnings };
@@ -241,11 +241,9 @@ function PublishedCourses({
 }
 
 export function EducatorDashboard({
-  email,
   catalogue,
   modes,
 }: {
-  email?: string;
   catalogue?: DiscoveryCourse[];
   modes: Report[];
 }) {
@@ -260,34 +258,7 @@ export function EducatorDashboard({
   return (
     <div className="educator-shell stack">
       <header className="educator-header stack">
-        <h1>Educator workspace</h1>
-        {email && (
-          <p className="muted educator-identity">
-            Signed in as <strong>{email}</strong>.
-          </p>
-        )}
-        <nav
-          className="row educator-nav"
-          aria-label="Educator workspace sections"
-        >
-          <Link className="inline-link" href="#courses">
-            Published courses
-          </Link>
-          <Link className="inline-link" href="#revenue">
-            Revenue attribution
-          </Link>
-          <Link className="inline-link" href="#sales">
-            Settled purchases by type
-          </Link>
-          <Link className="inline-link" href="/account">
-            My learning
-          </Link>
-          <form action={signOut}>
-            <button className="inline-link" type="submit">
-              Sign out
-            </button>
-          </form>
-        </nav>
+        <h1>Educator dashboard</h1>
       </header>
       <section id="revenue" className="stack" aria-labelledby="revenue-title">
         <h2 id="revenue-title">Revenue attribution</h2>

@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import { FragmentLink as Link } from "../../../fragment-link";
 import { useEffect, useState } from "react";
 import { MoneyDetails } from "../../payment-details";
 import "../../purchase-experience.css";

@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { publicAuthEnabled } from "../../../lib/public-auth";
 import { serverSupabase } from "../../../lib/supabase";
+import { PendingSubmit } from "../../pending-submit";
 import { createEducator } from "../../auth/actions";
 
 export const dynamic = "force-dynamic";
@@ -19,14 +20,19 @@ export default async function Onboarding({
   const user = await client?.auth.getUser();
   if (!user?.data.user || user.data.user.is_anonymous)
     redirect("/sign-in?next=%2Feducator");
+  const role = await client?.rpc("market_workspace", { kind: "role" });
+  if (
+    role?.data &&
+    typeof role.data === "object" &&
+    "educator" in role.data &&
+    role.data.educator === true
+  )
+    redirect("/educator");
   const { status } = await searchParams;
   return (
     <section className="panel stack auth-layout">
       <h1>Create your educator profile</h1>
-      <p>
-        Use the same account for learning and teaching. Choose the name learners
-        will see on your courses.
-      </p>
+      <p>Choose the name learners will see on your courses.</p>
       {status === "invalid" && (
         <p role="alert">
           Your profile could not be created. Check the display name and try
@@ -44,7 +50,9 @@ export default async function Onboarding({
           autoComplete="nickname"
         />
         <div>
-          <button className="btn">Create educator profile</button>
+          <PendingSubmit busy="Saving profile…">
+            Create educator profile
+          </PendingSubmit>
         </div>
       </form>
     </section>

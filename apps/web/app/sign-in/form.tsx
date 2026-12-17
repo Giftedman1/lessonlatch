@@ -2,7 +2,7 @@
 
 import { createBrowserClient } from "@supabase/ssr";
 import { signInInput } from "@lessonlatch/validation";
-import { useRouter } from "next/navigation";
+
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import type { Database } from "@lessonlatch/database";
 
@@ -17,7 +17,6 @@ export function SignInForm({
   publishableKey: string;
   next?: string;
 }) {
-  const router = useRouter();
   const hydrated = useSyncExternalStore(
     subscribeToHydration,
     () => true,
@@ -51,10 +50,9 @@ export function SignInForm({
         reject("Sign-in failed. Check your email address and password.");
         return;
       }
-      router.replace(
+      window.location.replace(
         "/sign-in/continue" + (next ? "?next=" + encodeURIComponent(next) : ""),
       );
-      router.refresh();
     } catch {
       reject("Sign-in is temporarily unavailable.");
     } finally {

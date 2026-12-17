@@ -57,10 +57,21 @@ export async function manageCourse(form: FormData) {
   });
   if (result.error)
     redirect(
-      url + "?status=" + (result.error.code === "40001" ? "stale" : "rejected"),
+      (op.data === "profile"
+        ? base + "?view=profile&status="
+        : url + "?status=") +
+        (result.error.code === "40001"
+          ? "stale"
+          : result.error.code === "23505"
+            ? "slug"
+            : "rejected"),
     );
   const next = z.object({ id: draftId }).safeParse(result.data).data?.id;
-  redirect((next ? base + "/" + next : base) + "?status=saved");
+  redirect(
+    op.data === "profile"
+      ? base + "?view=profile&status=saved"
+      : (next ? base + "/" + next : base) + "?status=saved",
+  );
 }
 
 export async function uploadResource(form: FormData) {
@@ -124,5 +135,5 @@ export async function uploadResource(form: FormData) {
   const attached = await client.rpc("market_attach", metadata);
   // An ambiguous attachment may already have committed. Retain its object for audited cleanup.
   if (attached.error) redirect(url + "?status=upload");
-  redirect(url + "?status=saved");
+  redirect(url + "?status=uploaded");
 }

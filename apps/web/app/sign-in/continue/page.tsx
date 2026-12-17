@@ -17,11 +17,21 @@ export default async function ContinueSignIn({
 }) {
   const next = requestedSignInDestination((await searchParams).next);
   const client = await serverSupabase();
-  if (!client || !(await client.auth.getUser()).data.user)
+  const user = (await client?.auth.getUser())?.data.user;
+  if (!client || !user)
     redirect("/sign-in" + (next ? "?next=" + encodeURIComponent(next) : ""));
 
   if (marketplaceEnabled()) {
     const result = await client.rpc("market_workspace", { kind: "role" });
+    const role = marketRole.safeParse(result.data).data;
+    if (
+      role &&
+      !role.admin &&
+      !role.educator &&
+      (next === "/educator" ||
+        (!next && user.user_metadata.lessonlatch_workspace === "educator"))
+    )
+      redirect("/educator/onboarding");
     redirect(
       authorizedSignInDestination(
         next,

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { DraftDocument } from "../../../lib/marketplace";
+import { PendingSubmit } from "../../pending-submit";
 import { manageCourse } from "./actions";
 
 export function CourseEditor({
@@ -14,6 +15,26 @@ export function CourseEditor({
   initial: DraftDocument;
 }) {
   const [doc, setDoc] = useState(initial);
+  const [suggestSlug, setSuggestSlug] = useState(!initial.slug);
+  function changeTitle(title: string) {
+    const slug = (
+      title
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .match(/[a-z0-9]+/g) ?? []
+    )
+      .slice(0, 5)
+      .map((word) => word.slice(0, 24))
+      .join("-")
+      .slice(0, 70)
+      .replace(/-$/, "");
+    setDoc((previous) => ({
+      ...previous,
+      title,
+      slug: suggestSlug ? (slug.length > 1 ? slug : "") : previous.slug,
+    }));
+  }
   const update = <K extends keyof DraftDocument>(
     key: K,
     value: DraftDocument[K],
@@ -55,7 +76,7 @@ export function CourseEditor({
           Title
           <input
             value={doc.title}
-            onChange={(e) => update("title", e.target.value)}
+            onChange={(e) => changeTitle(e.target.value)}
             maxLength={120}
           />
         </label>
@@ -63,15 +84,21 @@ export function CourseEditor({
           Course URL slug
           <input
             value={doc.slug}
-            onChange={(e) => update("slug", e.target.value)}
+            onChange={(e) => {
+              setSuggestSlug(false);
+              update("slug", e.target.value);
+            }}
             maxLength={70}
             placeholder="example-course"
+            pattern="[a-z0-9]{2,24}(-[a-z0-9]{1,24}){0,4}"
+            title="Use lowercase letters, numbers and hyphens"
           />
         </label>
         <label>
           Description
           <textarea
             rows={4}
+            placeholder="Describe what learners will gain."
             value={doc.summary}
             onChange={(e) => update("summary", e.target.value)}
             maxLength={4000}
@@ -105,6 +132,7 @@ export function CourseEditor({
           Learning objectives
           <textarea
             rows={4}
+            placeholder="Describe what learners will gain."
             value={doc.objectives}
             onChange={(e) => update("objectives", e.target.value)}
             maxLength={4000}
@@ -300,7 +328,7 @@ export function CourseEditor({
         </p>
       </section>
       <div>
-        <button className="btn">Save draft</button>
+        <PendingSubmit busy="Saving draft…">Save draft</PendingSubmit>
       </div>
     </form>
   );

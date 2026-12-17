@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { FragmentLink as Link } from "./fragment-link";
 import Image from "next/image";
 import { flagshipCourse } from "../lib/course-registry";
 import { readDiscovery } from "../lib/discovery";
@@ -8,6 +8,7 @@ import { OwnershipDemo } from "./ownership-demo";
 
 const description =
   "Explore courses, try a free lesson, and use eligible checkpoint purchases as credit toward the full course.";
+import { serverSupabase } from "../lib/supabase";
 import { publicRegistrationEnabled } from "../lib/public-auth";
 
 export const metadata: Metadata = {
@@ -79,6 +80,9 @@ const timing = [
 ];
 
 export default async function Landing() {
+  const signedIn = Boolean(
+    (await (await serverSupabase())?.auth.getUser())?.data.user,
+  );
   const { courses, source } = await readDiscovery();
   const featured = courses.find(
     (course) => course.slug === flagshipCourse.slug,
@@ -103,7 +107,7 @@ export default async function Landing() {
             <a className="btn alt" href="#learn-to-own">
               How it works
             </a>
-            {publicRegistrationEnabled() && (
+            {!signedIn && publicRegistrationEnabled() && (
               <Link className="btn alt" href="/register">
                 Create a learner account
               </Link>
@@ -300,21 +304,24 @@ export default async function Landing() {
             those purchases toward full ownership. Your educator workspace shows
             sales and your share of each settled purchase.
           </p>
-          <Link className="inline-link" href="/sign-in?next=%2Feducator">
-            Already registered? Sign in
-          </Link>
-          {publicRegistrationEnabled() ? (
-            <p>
-              <Link className="inline-link" href="/register?as=educator">
-                Register as an educator
-              </Link>
-            </p>
-          ) : (
-            <p className="micro muted">
-              The workspace is available to existing educators. Public educator
-              registration is closed.
-            </p>
+          {!signedIn && (
+            <Link className="inline-link" href="/sign-in?next=%2Feducator">
+              Already registered? Sign in
+            </Link>
           )}
+          {!signedIn &&
+            (publicRegistrationEnabled() ? (
+              <p>
+                <Link className="inline-link" href="/register?as=educator">
+                  Register as an educator
+                </Link>
+              </p>
+            ) : (
+              <p className="micro muted">
+                The workspace is available to existing educators. Public
+                educator registration is closed.
+              </p>
+            ))}
         </div>
         <div className="landing-educator-share">
           <dl>

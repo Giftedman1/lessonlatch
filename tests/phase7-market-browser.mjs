@@ -17,7 +17,9 @@ const secret = randomBytes(40).toString("hex"),
 const api = "http://127.0.0.1:54321",
   app = "http://127.0.0.1:33923";
 const targets = new Map();
-const edge = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
+const edge =
+  process.env.LESSONLATCH_BROWSER_EXE ??
+  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const appState = {};
 const educator = "phase7-writer@example.com",
   admin = "phase7-admin@example.com";
@@ -435,7 +437,7 @@ try {
     await field("Email", email);
     await field("Password", password);
     await button("Create account");
-    await text("If registration succeeded, you can sign in now.");
+    await text(asEducator ? "Create your educator profile" : "My learning");
   }
   async function signIn(email, path) {
     await nav(
@@ -467,23 +469,42 @@ try {
   });
   stage = "public educator signup";
   await signup(educator, true);
-  await signIn(educator, "/sign-in?next=%2Feducator");
-  await text("My learning");
-  await nav("/educator/onboarding", "Create your educator profile");
+  assert.equal(await js(() => location.pathname), "/educator/onboarding");
   await field("Display name", "Browser Writer");
   await button("Create educator profile");
   await text("Manage courses");
   stage = "authoring";
-  await nav("/educator/courses", "Manage courses");
+  await nav("/educator/courses?view=profile", "My profile");
+  assert.equal(
+    await js(() => {
+      const field = document.querySelector("textarea");
+      const style = getComputedStyle(field);
+      return (
+        style.borderTopStyle === "solid" &&
+        field.getBoundingClientRect().height >= 100
+      );
+    }),
+    true,
+  );
   await field("Biography", "Independent writing teacher.");
   await field("Areas of expertise", "Writing");
   await button("Save profile");
   await text("Changes saved.");
+  await nav("/educator/courses", "Manage courses");
   await button("Create course draft");
   await text("Untitled draft");
   const draft = await js(() => location.pathname);
   assert.match(draft, /\/educator\/courses\/[a-f0-9-]+$/);
   await field("Title", "Browser workshop");
+  assert.equal(
+    await js(
+      () =>
+        [...document.querySelectorAll("input")].find(
+          (input) => input.placeholder === "example-course",
+        )?.value,
+    ),
+    "browser-workshop",
+  );
   await field("Course URL slug", "browser-writing");
   await field("Description", "Learn to draft a convincing short scene.");
   await field("Category", "Creative writing");
@@ -746,6 +767,7 @@ try {
   sql(
     "insert into lessonlatch.market_admins select id from auth.users where email='phase7-admin@example.com';",
   );
+  await noBrowserSession();
   await signIn(admin, "/sign-in?next=%2Fadmin");
   await text("Marketplace administration");
   await nav("/admin", "Marketplace administration");
@@ -794,7 +816,20 @@ try {
   stage = "authored progress and fixed-price checkout";
   const learner = "phase7-progress@example.com";
   await signup(learner, false);
-  await signIn(learner, "/sign-in");
+  assert.equal(await js(() => location.pathname), "/account");
+  assert.equal(
+    await js(() =>
+      Boolean(document.querySelector(".desktop-nav a[href*=educator]")),
+    ),
+    false,
+  );
+  await js(() => {
+    window.lessonlatchDocumentMarker = true;
+    document.querySelector(".desktop-nav a[href='/catalogue']").click();
+  });
+  await text("Explore courses");
+  assert.equal(await js(() => window.lessonlatchDocumentMarker), undefined);
+  await nav("/account", "My learning");
   await nav("/courses/browser-writing/preview", "Public browser lesson");
   await button("Mark lesson complete");
   try {

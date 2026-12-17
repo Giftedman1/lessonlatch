@@ -1,9 +1,13 @@
-import Link from "next/link";
+import { FragmentLink as Link } from "../fragment-link";
 import { FragmentLink } from "../fragment-link";
 import { checkoutSandbox } from "@lessonlatch/database/checkout-sandbox";
 import { redirect } from "next/navigation";
 import { readDiscovery } from "../../lib/discovery";
 import { marketplaceEnabled, publicAuthEnabled } from "../../lib/public-auth";
+import { PendingSubmit } from "../pending-submit";
+import { manageCourse } from "./courses/actions";
+import { educatorView, marketClient } from "../../lib/marketplace";
+import { dollars } from "../../lib/money";
 import { educatorWorkspace } from "../../lib/educator";
 import { EducatorDashboard } from "./dashboard";
 import "./educator.css";
@@ -47,17 +51,61 @@ export default async function EducatorPage() {
     );
 
   const catalogue = await readDiscovery();
+  const market = await marketClient();
+  const view = educatorView.safeParse(
+    (await market?.rpc("market_workspace", { kind: "educator" }))?.data,
+  ).data;
   return (
     <div className="stack">
-      {marketplaceEnabled() && (
-        <div>
-          <Link className="btn" href="/educator/courses">
-            Manage courses
-          </Link>
-        </div>
+      {view && (
+        <section className="panel stack" aria-label="Educator overview">
+          <h2>{view.profile.name}</h2>
+          <div className="educator-overview">
+            <div className="panel">
+              Total courses <strong>{view.drafts.length}</strong>
+            </div>
+            <div className="panel">
+              Published{" "}
+              <strong>
+                {
+                  view.drafts.filter((d) => d.stage === "published" && d.listed)
+                    .length
+                }
+              </strong>
+            </div>
+            <div className="panel">
+              Drafts{" "}
+              <strong>
+                {
+                  view.drafts.filter(
+                    (d) => d.stage === "draft" || d.stage === "rejected",
+                  ).length
+                }
+              </strong>
+            </div>
+            {workspace.testnet && (
+              <div className="panel">
+                Illustrative earnings{" "}
+                <strong>
+                  {dollars(workspace.testnet.hypotheticalNetCents)}
+                </strong>
+              </div>
+            )}
+          </div>
+          <div>
+            <form action={manageCourse} className="row">
+              <input type="hidden" name="op" value="new" />
+              <PendingSubmit busy="Creating course…">
+                Create course
+              </PendingSubmit>
+            </form>
+            <Link className="inline-link" href="/educator/courses">
+              Manage courses
+            </Link>
+          </div>
+        </section>
       )}
       <EducatorDashboard
-        email={workspace.email}
         catalogue={
           catalogue.source === "database" ? catalogue.courses : undefined
         }

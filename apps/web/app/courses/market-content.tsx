@@ -1,7 +1,7 @@
 import { SimulatedCheckout } from "../simulated-checkout";
 import { LessonProgress } from "../lesson-progress";
 import { readLessonProgress } from "../../lib/lesson-progress";
-import Link from "next/link";
+import { FragmentLink as Link } from "../fragment-link";
 import { notFound, redirect } from "next/navigation";
 import { CourseArtwork } from "../course-artwork";
 import { ckb, dollars } from "../../lib/catalog";

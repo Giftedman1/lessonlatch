@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { FragmentLink as Link } from "./fragment-link";
 import { CourseArtwork } from "./course-artwork";
 import type { DiscoveryCourse } from "../lib/discovery";
 import { courseDuration } from "../lib/course-profile";

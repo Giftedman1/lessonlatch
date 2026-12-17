@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { FragmentLink as Link } from "../fragment-link";
 import type { z } from "zod";
 import type { purchaseActivity } from "../../lib/account-data";
 import { receiptKinds } from "../../lib/library";
@@ -28,7 +28,7 @@ export function PurchaseHistory({
           Purchase history is temporarily unavailable.
         </p>
       ) : orders.length === 0 ? (
-        <p className="panel">No purchases in this environment yet.</p>
+        <p className="panel">You haven’t purchased any courses yet.</p>
       ) : (
         <ul className="panel purchase-table">
           {orders.map((order) => {

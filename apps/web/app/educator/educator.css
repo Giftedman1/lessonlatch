@@ -156,3 +156,16 @@
     white-space: normal;
   }
 }
+
+.educator-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 12px;
+}
+.educator-overview strong {
+  display: block;
+  margin-top: 6px;
+}
+.educator-course-cover {
+  width: min(100%, 220px);
+}

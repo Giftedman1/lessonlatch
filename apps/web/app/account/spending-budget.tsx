@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { FragmentLink as Link } from "../fragment-link";
 import type { accountData } from "../../lib/account-data";
 import {
   budgetPresetAmounts,

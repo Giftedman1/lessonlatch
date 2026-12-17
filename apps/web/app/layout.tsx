@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { FragmentLink as Link } from "./fragment-link";
 import { FragmentLink } from "./fragment-link";
 import Image from "next/image";
 import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
@@ -7,6 +7,7 @@ import "./globals.css";
 import "./discovery.css";
 import { publicRegistrationEnabled } from "../lib/public-auth";
 import { readDiscovery } from "../lib/discovery";
+import { marketClient, marketRole, educatorView } from "../lib/marketplace";
 import { serverSupabase } from "../lib/supabase";
 import { CourseSearch } from "./course-search";
 import { SiteNavigation } from "./site-navigation";
@@ -43,6 +44,16 @@ export default async function Layout({
     serverSupabase(),
   ]);
   const user = supabase ? (await supabase.auth.getUser()).data.user : null;
+  const market = user ? await marketClient() : null;
+  const role = marketRole.safeParse(
+    (await market?.rpc("market_workspace", { kind: "role" }))?.data,
+  ).data;
+  const educator = Boolean(role?.educator && !role.admin);
+  const profile = educator
+    ? educatorView.safeParse(
+        (await market?.rpc("market_workspace", { kind: "educator" }))?.data,
+      ).data?.profile
+    : undefined;
   return (
     <html
       lang="en"
@@ -76,7 +87,8 @@ export default async function Layout({
             />
             <SiteNavigation
               signedIn={Boolean(user)}
-              email={user?.email}
+              educator={educator}
+              displayName={profile?.name}
               registrationOpen={publicRegistrationEnabled()}
             />
           </div>
@@ -97,7 +109,9 @@ export default async function Layout({
             <nav aria-label="Footer navigation">
               <Link href="/catalogue">Explore courses</Link>
               <Link href="/how-it-works">How it works</Link>
-              <FragmentLink href="/#educators">For educators</FragmentLink>
+              {!user && (
+                <FragmentLink href="/#educators">For educators</FragmentLink>
+              )}
               <FragmentLink href="/#faq">FAQ</FragmentLink>
               <Link href="/support">Support</Link>
               <Link href="/support#terms">Terms</Link>

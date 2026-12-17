@@ -1,10 +1,11 @@
-import Link from "next/link";
+import { FragmentLink as Link } from "../fragment-link";
 import { supabaseConfig } from "../../lib/config";
 import {
   authEmailWorkflows,
   publicRegistrationEnabled,
 } from "../../lib/public-auth";
 import { registerPublic } from "../auth/actions";
+import { PendingSubmit } from "../pending-submit";
 import { SignInForm } from "./form";
 import { requestedSignInDestination } from "../../lib/sign-in-destination";
 
@@ -56,7 +57,7 @@ export function AuthScreen({
         </h1>
         <p className="muted">
           {register
-            ? "Use one account to learn and teach. Register, then sign in with your email and password."
+            ? "Create an account with your email and password. Email-based password recovery is unavailable."
             : isAdmin
               ? "Sign in with your authorized marketplace administrator account."
               : isEducator
@@ -98,7 +99,9 @@ export function AuthScreen({
                 maxLength={72}
               />
               <div>
-                <button className="btn">Create account</button>
+                <PendingSubmit busy="Creating account…">
+                  Create account
+                </PendingSubmit>
               </div>
             </form>
             <Link
@@ -110,9 +113,11 @@ export function AuthScreen({
           </>
         ) : config ? (
           <>
-            {status === "submitted" && (
+            {status === "continue" && (
               <p role="status">
-                If registration succeeded, you can sign in now.
+                We could not sign you in automatically. If you already have an
+                account, sign in below. If your account was not created, return
+                to registration and check your details.
               </p>
             )}
             <SignInForm

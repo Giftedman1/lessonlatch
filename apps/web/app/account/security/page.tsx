@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { FragmentLink as Link } from "../../fragment-link";
 import { notFound, redirect } from "next/navigation";
 import {
   authEmailWorkflows,

@@ -1,5 +1,5 @@
 import { readLessonProgress } from "../../lib/lesson-progress";
-import Link from "next/link";
+import { FragmentLink as Link } from "../fragment-link";
 import { redirect } from "next/navigation";
 import { accountData } from "../../lib/account-data";
 import { readCatalog } from "../../lib/catalog";
@@ -27,7 +27,7 @@ export default async function Account({
     searchParams,
   ]);
   if (!account) redirect("/sign-in");
-  const { library, activity, earnings, pudgeEarnings } = account;
+  const { library, activity } = account;
   const marketplace = await marketClient();
   const role = marketRole.safeParse(
     (await marketplace?.rpc("market_workspace", { kind: "role" }))?.data,
@@ -42,6 +42,8 @@ export default async function Account({
         </form>
       </section>
     );
+  if (role?.educator && !role.admin && query.next !== "library")
+    redirect("/educator");
   const authored =
     ownedRoutes.safeParse((await marketplace?.rpc("market_owned_routes"))?.data)
       .data ?? [];
@@ -103,11 +105,6 @@ export default async function Account({
             <Link href="/account/security">Change password</Link>
           )}
           {role?.admin && <Link href="/admin">Administration</Link>}
-          {publicAuthEnabled() && (
-            <Link className="inline-link" href="/educator">
-              Educator workspace
-            </Link>
-          )}
           <Link className="inline-link" href="#library">
             Courses
           </Link>
@@ -117,11 +114,6 @@ export default async function Account({
           {!marketplace && (
             <Link className="inline-link" href="#budget">
               Learning budget
-            </Link>
-          )}
-          {(earnings || pudgeEarnings) && (
-            <Link className="inline-link" href="/educator">
-              Educator workspace
             </Link>
           )}
           <Link className="inline-link" href="#settings">
@@ -217,21 +209,6 @@ export default async function Account({
           )}
         </section>
       </div>
-      {(earnings || pudgeEarnings) && (
-        <section id="earnings" className="section panel stack">
-          <h2>Educator workspace</h2>
-          <p id="testnet-earnings" className="muted">
-            {pudgeEarnings
-              ? "Review published courses and separate reports for Fiber Testnet and simulated sales."
-              : "Review published courses and simulated sales."}
-          </p>
-          <div>
-            <Link className="btn alt" href="/educator">
-              Open educator workspace
-            </Link>
-          </div>
-        </section>
-      )}
       <section id="settings" className="section panel stack">
         <h2>Account settings</h2>
         {account.email && (

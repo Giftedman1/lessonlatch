@@ -178,7 +178,8 @@ button:disabled {
 }
 .control,
 input:not([type="checkbox"]),
-select {
+select,
+textarea {
   max-width: 100%;
   min-height: 46px;
   border: 1.5px solid var(--ll-border-control);
@@ -526,4 +527,25 @@ input[type="checkbox"] {
 .market-prose {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+textarea {
+  display: block;
+  min-height: 7rem;
+  margin-top: 0.35rem;
+  resize: vertical;
+  color: var(--ll-ink);
+  font: inherit;
+}
+label:has(> textarea) {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+textarea:focus-visible {
+  outline: 2px solid var(--ll-action);
+  outline-offset: 2px;
+}
+fieldset {
+  min-width: 0;
 }

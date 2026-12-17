@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { FragmentLink as Link } from "../fragment-link";
 
 export const metadata = { title: "Support, terms and privacy" };
 

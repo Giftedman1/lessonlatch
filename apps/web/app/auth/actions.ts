@@ -43,23 +43,33 @@ export async function registerPublic(form: FormData) {
     );
   const email = emailSchema.safeParse(form.get("email"));
   const password = passwordSchema.safeParse(form.get("password"));
-  if (!email.success || !password.success) redirect("/register?status=invalid");
-  const client = ephemeralAuth();
-  if (client) {
-    const result = await client.auth
-      .signUp({ email: email.data, password: password.data })
-      .catch(() => null);
-    // Account creation and sign-in are separate. Discard any signup session.
-    if (result?.data.session) await client.auth.signOut({ scope: "local" });
-  }
-  if (authEmailWorkflows()) redirect("/register?status=check-email");
+  const educator = form.get("as") === "educator";
+  const registration = educator ? "/register?as=educator&" : "/register?";
+  if (!email.success || !password.success)
+    redirect(registration + "status=invalid");
+  const client = await serverSupabase();
+  if ((await client?.auth.getUser())?.data.user) redirect("/sign-in/continue");
+  const result = await client?.auth
+    .signUp({
+      email: email.data,
+      password: password.data,
+      options: {
+        data: { lessonlatch_workspace: educator ? "educator" : "learner" },
+      },
+    })
+    .catch(() => null);
+  if (
+    !result?.error &&
+    result?.data.session &&
+    (await client?.auth.getUser())?.data.user
+  )
+    redirect(educator ? "/educator/onboarding" : "/account");
+  if (authEmailWorkflows() && result?.data.user && !result.error)
+    redirect(registration + "status=check-email");
   redirect(
-    form.get("as") === "educator"
-      ? "/sign-in?registration=submitted&next=%2Feducator"
-      : "/sign-in?registration=submitted",
+    "/sign-in?registration=continue" + (educator ? "&next=%2Feducator" : ""),
   );
 }
-
 export async function requestRecovery(form: FormData) {
   if (!authEmailWorkflows()) redirect("/sign-in");
   const email = emailSchema.safeParse(form.get("email"));

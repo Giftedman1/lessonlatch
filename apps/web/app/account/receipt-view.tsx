@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { FragmentLink as Link } from "../fragment-link";
 import type { z } from "zod";
 import { receiptKinds, type receiptSchema } from "../../lib/library";
 import { dollars } from "../../lib/money";

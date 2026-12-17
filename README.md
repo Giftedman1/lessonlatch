@@ -29,7 +29,7 @@ Both settled with matching merchant and payer evidence. The upgrade completed $5
 1. Open [Customer Churn Analysis](https://lessonlatch.netlify.app/courses/customer-churn-analysis) or [Fiber Payment Channels](https://lessonlatch.netlify.app/courses/fiber-micropayments), then open the free preview.
 2. [Register](https://lessonlatch.netlify.app/register) and sign in. When sponsored Testnet checkout is open, review a checkpoint price and maximum fee before deciding whether to confirm. After owning a checkpoint, review the remaining Learn-to-Own price.
 3. Open the receipt and purchased course in [My learning](https://lessonlatch.netlify.app/account). Sign back in to verify ownership persists.
-4. Use [educator registration](https://lessonlatch.netlify.app/register?as=educator) to try the other side of the marketplace. Create an educator profile, then draft a preview and checkpoints. Publication requires administrator moderation.
+4. Use [educator registration](https://lessonlatch.netlify.app/register?as=educator) to try the other side of the marketplace. Registration signs you in automatically. Create an educator profile, then draft a preview and checkpoints. Publication requires administrator moderation.
 
 Dollar amounts are reference prices. Eligible purchases use platform-sponsored Pudge CKB within 0.15 CKB per learner across courses and 10 CKB total, with a 1,000-shannon maximum fee reserve per purchase. Checkout can close when the funded route, worker or allowance is unavailable, or an administrator pauses payments. Sponsored checkout has no scheduled end, and the allowance and shared budget do not automatically replenish. Browsing and previously purchased lessons remain available.
 

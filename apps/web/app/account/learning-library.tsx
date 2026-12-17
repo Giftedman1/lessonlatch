@@ -1,5 +1,5 @@
 import { CourseArtwork } from "../course-artwork";
-import Link from "next/link";
+import { FragmentLink as Link } from "../fragment-link";
 import type { accountData } from "../../lib/account-data";
 import type { readCatalog } from "../../lib/catalog";
 import {

@@ -214,7 +214,9 @@ export function SimulatedCheckout({
         save(storageKey);
         setUncertain(false);
         dialog.current?.close();
-        router.push("/account/payments/" + payment.purchaseId);
+        // Navigate only after the existing checkout call returns a purchase ID.
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+        window.location.href = "/account/payments/" + payment.purchaseId;
         return;
       }
       const rejection = errors[result.code ?? ""];

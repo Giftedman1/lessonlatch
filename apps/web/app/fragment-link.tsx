@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 
-// Let the browser load the destination document before scrolling to its fragment.
+// Use document navigation so the browser supplies native loading feedback.
 export function FragmentLink(props: ComponentProps<"a">) {
   return <a {...props} />;
 }
